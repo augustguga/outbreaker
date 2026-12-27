@@ -109,3 +109,5 @@ h4{margin:14px 0 6px;font-weight:400;font-size:19px;color:var(--amb)}h4:first-ch
 #panel{width:min(1200px,95vw)}#panel.small{width:min(620px,94vw)}#panel.side{width:min(400px,94vw)}.tabs{flex-wrap:nowrap}.tabs button{padding:4px 7px;font-size:19px;white-space:nowrap}.ph{flex-wrap:nowrap}.ph [data-x]{flex:none}
 @media(max-width:1180px){.tabs{overflow-x:auto}.tabs kbd{display:none}}
 #hd{white-space:nowrap}
+
+#trkb{position:fixed;right:18px;bottom:16px;z-index:30;opacity:.85}#trkb[hidden]{display:none}
