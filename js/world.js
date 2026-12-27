@@ -18,6 +18,8 @@ class World{
   if(ed<=4){if(!ed)return[G5,13];if(ed==3&&hash2(x,y,s+3)<.22)return[G5,15];if(ed==2&&hash2(x,y,s+3)<.12)return[G5,8];return[G5,0]}
   // ruinas com bau
   const rx=Math.floor(x/34),ry=Math.floor(y/34);if(hash2(rx,ry,s+60)<.45&&d>20){const cx=rx*34+10+Math.floor(hash2(rx,ry,s+61)*14),cy=ry*34+10+Math.floor(hash2(rx,ry,s+62)*14),q=Math.max(Math.abs(x-cx),Math.abs(y-cy));if(q<=4){if(!q)return[11,12];if(x==cx&&y==cy-2&&hash2(rx,ry,s+66)<.5)return[11,44];if(q==4){if(x==cx)return[11,0];return[11,hash2(x,y,s+63)<.5?21:hash2(x,y,s+64)<.25?14:0]}return[hash2(x,y,s+65)<.75?11:G5,0]}}
+  // pedra cantante: uma por regiao, ensina a musica do bioma
+  const sx=Math.floor(x/52),sy=Math.floor(y/52);if(x==sx*52+8+Math.floor(hash2(sx,sy,s+71)*36)&&y==sy*52+8+Math.floor(hash2(sx,sy,s+72)*36)&&d>14)return[G5,60];
   const r=hash2(x,y,s+7),f=fbm(x/11,y/11,s+77);let o=0;if(d<5)return[G5,0];
   if(r>.9955&&d>14)o=6;else if(r>.9945&&d>18&&b<3)o=41;else if(r>.9935&&d>18&&b<2)o=43;else if(r>.988&&b<3)o=42;
   else if(b==0){if(r<(f>.55?.13:.03))o=1;else if(r>.985)o=3;else if(r>.955)o=7;else if(r>.95&&d>30)o=4}
@@ -38,13 +40,18 @@ class World{
    if(isB){const bx=wh[boss];let X=q[0],Y=q[1];if(sx)X=sx>0?bx[0]-1:bx[0]+bx[2];else Y=sy>0?bx[1]-1:bx[1]+bx[3];at(X,Y,32)}}
   D={t,W,H,start:ctr(start),boss:ctr(boss),spawns,seed:Math.floor(hash2(gx,gy,this.seed+778)*1e6)+1};this.dun.set(k,D);return D}
  dungeonTile(x,y){const[gx,gy]=this.slotAt(x,y);if(gy<-200)return[8,99];const[ox,oy]=this.slotOrigin(gx,gy),D=this.dungeon(gx,gy),i=x-ox,j=y-oy;if(i>=D.W||j>=D.H)return[8,99];return[8,D.t[j*D.W+i]]}
- chunk(cx,cy){const k=cx+','+cy;let c=this.ch.get(k);if(c)return c;if(this.ch.size>420){for(const q of this.ch.keys()){this.ch.delete(q);if(this.ch.size<300)break}}c={g:new Uint8Array(256),o:new Uint8Array(256),img:null};for(let j=0;j<16;j++)for(let i=0;i<16;i++){const b=this.base(cx*16+i,cy*16+j);c.g[j*16+i]=b[0];c.o[j*16+i]=b[1]}
-  const e=this.edits[k];if(e)for(const i in e){if(e[i][0]!=null)c.g[i]=e[i][0];if(e[i][1]!=null)c.o[i]=e[i][1]}this.ch.set(k,c);return c}
+ chunk(cx,cy){const k=cx+','+cy;let c=this.ch.get(k);if(c)return c;if(this.ch.size>420){for(const q of this.ch.keys()){this.ch.delete(q);if(this.ch.size<300)break}}c={g:new Uint8Array(256),o:new Uint8Array(256),t:new Uint8Array(256),img:null};for(let j=0;j<16;j++)for(let i=0;i<16;i++){const b=this.base(cx*16+i,cy*16+j);c.g[j*16+i]=b[0];c.o[j*16+i]=b[1]}
+  const e=this.edits[k];if(e)for(const i in e){if(e[i][0]!=null)c.g[i]=e[i][0];if(e[i][1]!=null)c.o[i]=e[i][1];if(e[i][2])c.t[i]=e[i][2]}this.ch.set(k,c);return c}
  g(x,y){return this.chunk(x>>4,y>>4).g[(y&15)*16+(x&15)]}
  o(x,y){return this.chunk(x>>4,y>>4).o[(y&15)*16+(x&15)]}
+ t(x,y){return this.chunk(x>>4,y>>4).t[(y&15)*16+(x&15)]}
+ roof(x,y,v,net=true){const k=(x>>4)+','+(y>>4),i=(y&15)*16+(x&15),e=this.edits[k]||(this.edits[k]={}),p=e[i]||[null,null];this.chunk(x>>4,y>>4).t[i]=v;p[2]=v;e[i]=p;if(net){this.dirty.add(k);Net.send('roof',{x,y,v})}}
+ shallow(x,y){return this.g(x,y)==0&&(this.g(x-1,y)>0||this.g(x+1,y)>0||this.g(x,y-1)>0||this.g(x,y+1)>0)}
+ shallowOnly(x,y){return this.g(x,y)==0}
+ held(x,y){for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const q=OBJ[this.o(x+i,y+j)];if(q&&q.w)return true}return false}
  set(x,y,g,o,net=true){const cx=x>>4,cy=y>>4,k=cx+','+cy,i=(y&15)*16+(x&15),c=this.chunk(cx,cy),e=this.edits[k]||(this.edits[k]={}),p=e[i]||[null,null];if(g!=null){c.g[i]=g;p[0]=g;c.img=null;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=this.ch.get((cx+a)+','+(cy+b));if(q)q.img=null}}if(o!=null){c.o[i]=o;p[1]=o}e[i]=p;if(net){this.dirty.add(k);Net.send('edit',{x,y,g,o})}}
- solid(x,y,who){if(this.g(x,y)==0)return true;const o=this.o(x,y);if(!o)return false;const q=OBJ[o];if(!q)return false;if(q.door)return who=='mob';return!!q.s}
+ solid(x,y,who){if(this.g(x,y)==0){if(who=='mob'||who=='net')return true;if(!this.shallow(x,y))return who!='jump'}const o=this.o(x,y);if(!o)return false;const q=OBJ[o];if(!q)return false;if(q.door)return who=='mob'||(who=='thief'&&!!q.iron);if(who=='jump'&&q.hop)return false;return!!q.s}
  // casa valida: area fechada com piso, cama, luz e porta
- house(x,y){const q=[[x,y]],seen=new Set([x+','+y]);let bed=null,light=0,door=0,floor=0;while(q.length){const[a,b]=q.pop();const o=this.o(a,b),O=OBJ[o];if(O&&O.w)continue;if(o==22){door++;continue}if(o==25)bed=[a,b];if(o==23||o==24)light++;const g=this.g(a,b);if(g==7||g==11)floor++;if(seen.size>110)return{ok:false,why:'aberta ou grande demais'};for(const[c,d]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(a+c)+','+(b+d);if(!seen.has(k)){seen.add(k);q.push([a+c,b+d])}}}
-  const why=!door?'falta uma porta':!bed?'falta uma cama':!light?'falta luz (lampião)':floor<6?'faltam pisos (6 no mínimo)':'';return{ok:!why,why,bed}}
+ house(x,y){const q=[[x,y]],seen=new Set([x+','+y]);let bed=null,light=0,door=0,floor=0,iron=0,roof=0,trap=0,cells=0;while(q.length){const[a,b]=q.pop();const o=this.o(a,b),O=OBJ[o];if(O&&O.w)continue;if(O&&O.door){door++;if(O.iron)iron++;continue}if(o==25)bed=[a,b];if(o==23||o==24)light++;const g=this.g(a,b);if(g==7||g==11)floor++;cells++;if(this.t(a,b))roof++;if(O&&O.trap)trap++;if(seen.size>110)return{ok:false,open:true,why:'aberta ou grande demais'};for(const[c,d]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(a+c)+','+(b+d);if(!seen.has(k)){seen.add(k);q.push([a+c,b+d])}}}
+  const why=!door?'falta uma porta':!bed?'falta uma cama':!light?'falta luz (lampião)':floor<6?'faltam pisos (6 no mínimo)':'';return{ok:!why,why,bed,door,iron,trap,cells,roof:roof/Math.max(1,cells),closed:door>0||cells<110}}
 }
