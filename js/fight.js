@@ -10,6 +10,12 @@ function heroUnit(d,id,name){const H=BAL.hero,C=CLS[d.cls]||CLS.guerreiro,a={},L
  a.pot+=(g.atk||0)*.4+(ps.pot||0);a.def+=(g.def||0)*.8+(ps.def||0);a.vel+=(g.vel||0)+(ps.vel||0)+(g.speed||0)*30;a.rit+=ps.rit||0;a.res+=(ps.res||0);
  const max=Math.round((H.hp+(L-1)*H.hpL+a.vida*H.hpV+(g.hp||0))*(1+(ps.hpp||0))),en=Math.round(H.en+a.en*H.enE+(ps.enm||0));
  return{id,side:'h',name,lvl:L,cls:d.cls,inst:d.inst,look:d.look,a,ps,max,hp:cl(Math.round(d.hp||max),1,max),enM:en,en,sh:Math.round((g.shield||0)*3),el:'n',wk:'',rs:'',cond:{},im:{},cd:{},hn:0,g:{dmg:cl(g.dmg||0,0,.4),crit:cl(g.crit||0,0,.2),critd:cl(g.critd||0,0,.6),elem:cl(g.elem||0,0,.5),leech:cl(g.leech||0,0,.1),heal:cl(g.heal||0,0,.5),rc:cl((g.solo||0)*.4,0,.12)},rep:(d.rep||[]).map(r=>r&&{...r}),dom:BAL.dom((d.dom||{})[d.inst]||0),dmgD:0,healD:0,hits:0}}
+// ficha que chega pela rede: so entram escolhas validas, e os numeros sao recalculados aqui
+function fichaSegura(b,id){if(!b||typeof b!='object'||!CLS[b.cls])return null;const I=(v,a,z)=>cl(Math.floor(+v)||0,a,z),L=I(b.lvl,1,BAL.maxLvl),d={lvl:L,cls:b.cls,inst:'gaud'.includes(b.inst)&&String(b.inst).length==1?b.inst:'a',look:b.look&&typeof b.look=='object'?{k:String(b.look.k||'').slice(0,12),c:I(b.look.c,0,9)}:{},attr:{},tree:{},gear:{},buffs:{},dom:{},rep:[]};
+ let pt=(L-1)*BAL.ptsAttr;for(const k in ATT){const n=I((b.attr||{})[k],0,pt);d.attr[k]=n;pt-=n}let tr=(L-1)*BAL.ptsTree;CLS[b.cls].tr.forEach((R,i)=>R.forEach((n,j)=>{const v=I((b.tree||{})[i+'-'+j],0,Math.min(n[3],tr));if(v){d.tree[i+'-'+j]=v;tr-=v}}));
+ for(const k of['inst','manto','amuleto']){const g=(b.gear||{})[k];if(!g||typeof g.st!='object')continue;const st={};for(const z in g.st)if(/^[a-z]{2,8}$/.test(z))st[z]=cl(+g.st[z]||0,0,(+g.st[z]>1?12:.3)+(+g.st[z]>1?L*4:0));d.gear[k]={st,plus:I(g.plus,0,10)}}
+ for(const k in d.dom)0;d.dom[d.inst]=cl(+((b.dom||{})[d.inst])||0,0,40000);d.rep=(Array.isArray(b.rep)?b.rep:[]).slice(0,4).map(r=>r&&SK[r.s]?{s:r.s,el:EL[r.el]?r.el:null,r:typeof r.r=='string'?r.r.slice(0,12):null}:null);
+ const u=heroUnit(d,id,String(b.nome||'Aliado').slice(0,16));u.hp=cl(Math.round(+b.hp)||u.max,1,u.max);return u}
 // ficha do monstro
 function monUnit(m,id){const M=BAL.mon,L=m.lvl,B=m.boss?{n:m.name,m:[2.7,1.5,1.15,1,1.5],...BOS[(m.seed||0)%6]}:m.reg?{...REG,m:[1.9,1.3,1.1,1.5,1.4]}:m.k=='gatuno'?{n:'Gatuno',m:[1,.95,.9,1.5,1],el:'n',wk:'L',rs:'',v:'corda',bpm:78,mo:'dorico',mel:'0.4 2.4 3.4 0.4|4.4 3.4 0.8',cd:'marca'}:BST[m.k],q=B.m,z=1+(m.inf?.12:0)+(m.mut?.18:0);
  const a={pot:(M.at+L*M.atL)*q[1]*z,def:(M.df+L*M.dfL)*q[2],vel:(M.vel+L*M.velL)*q[3]*(m.mut?1.1:1),pre:8+L*.4,rit:8,res:(M.res+L*M.resL)*q[4],vida:0,en:0},max=Math.round((M.hp+L*M.hpL)*q[0]*z*(m.hpm||1));
@@ -90,4 +96,4 @@ class Fight{
  flee(u){const f=this.side('m');if(f.some(m=>m.boss))return false;const mv=Math.max(...f.map(m=>this.vel(m))),ok=this.r()<cl(.55+(this.vel(u)-mv)*.02,.25,.95);this.e('flee',{u:u.id,ok});this.end(u);return ok}
  snap(){return{round:this.round,u:this.u.map(q=>({...q,ps:q.side=='h'?{tol:q.ps.tol}:{}})),q:this.order().map(o=>o.id),q2:this.order(false).map(o=>o.id)}}
 }
-if(typeof module!='undefined')module.exports={Fight,heroUnit,monUnit};
+if(typeof module!='undefined')module.exports={fichaSegura,Fight,heroUnit,monUnit};

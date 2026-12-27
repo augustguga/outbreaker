@@ -3,7 +3,13 @@
 const BAL={
  // qualidade da execucao: nota minima, dano recebido, forca do ataque, multiplicador da reacao, potencia da reacao
  grade:[{n:'Falha',q:0,take:1,atk:.3,rc:0,rp:0,c:'#ff6a6a'},{n:'Ruim',q:25,take:.85,atk:.5,rc:0,rp:0,c:'#ff9a6a'},{n:'Regular',q:45,take:.65,atk:.75,rc:.5,rp:.6,c:'#ffd27a'},{n:'Bom',q:65,take:.45,atk:1,rc:1,rp:1,c:'#8fe3c8'},{n:'Excelente',q:82,take:.28,atk:1.15,rc:1.25,rp:1.2,c:'#8fc8ff'},{n:'Perfeito',q:94,take:.15,atk:1.3,rc:1.6,rp:1.5,c:'#ffe9a8'}],
- score:{notas:.55,tempo:.35,seq:.10},
+ score:{notas:.55,tempo:.35,seq:.10,livre:.5,sobra:.3,piso:.4},
+ // folga de tempo em segundos: so o ritmo, normal, rigido
+ janela:[.2,.15,.11],
+ // corda anterior soando: quanto a nota nova precisa crescer, e quanto a antiga pode crescer
+ corda:{nova:1.3,velha:1.2,parada:1},
+ // rede: intervalo base entre envios de posicao, mais por pessoa, longe e em luta (ms)
+ rede:{base:160,pessoa:80,longe:1200,luta:1500,vivo:2500},
  xp:l=>Math.floor(80*Math.pow(l,1.8)),win:l=>14+l*9,ptsAttr:3,ptsTree:1,maxLvl:40,
  hero:{hp:62,hpL:6,hpV:3,en:34,enE:1.1,enReg:5,base:8,grow:.55,main:.35},
  mon:{hp:62,hpL:10,at:7,atL:3.6,df:4,dfL:.85,vel:9,velL:.5,res:6,resL:.7},

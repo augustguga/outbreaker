@@ -3,23 +3,23 @@
 const SCOL=['#ff7a6b','#ffb45a','#f3e07a','#7fd99a','#6fc7e8','#b99af5'];// cordas 6..1
 const UCOL=['#ff8a6b','#f3cf6a','#7fd99a','#8fc2f5'];
 const R={on:false,notes:[],fx:[],
- start(o){this.stop();Au.init();Object.assign(this,{on:true,o,notes:[],bars:[],fx:[],total:0,hits:0,perf:0,combo:0,best:0,sum:0,msg:null,inst:o.inst});In.inst=o.inst;const bpm=o.bpm();this.t0=Au.t+(o.lead??.35);const sp=60/bpm,cn=o.count||4;for(let i=0;i<cn;i++)Au.click(this.t0+i*sp,!i);this.count={t:this.t0,sp,n:cn};this.next=this.t0+cn*sp;this.bi=0;this.fill();this.lis=e=>this.input(e);In.listeners.add(this.lis)},
+ start(o){this.stop();Au.init();Object.assign(this,{on:true,o,notes:[],bars:[],fx:[],total:0,sob:0,hits:0,perf:0,combo:0,best:0,sum:0,msg:null,inst:o.inst});In.inst=o.inst;const bpm=o.bpm();this.t0=Au.t+(o.lead??.35);const sp=60/bpm,cn=o.count||4;for(let i=0;i<cn;i++)Au.click(this.t0+i*sp,!i);this.count={t:this.t0,sp,n:cn};this.next=this.t0+cn*sp;this.bi=0;this.fill();this.lis=e=>this.input(e);In.listeners.add(this.lis)},
  stop(){if(this.lis)In.listeners.delete(this.lis);this.lis=null;this.on=false},
  fill(){while(this.next<Au.t+7&&(!this.o.bars||this.bi<this.o.bars)){const bpm=this.o.bpm(),st=60/bpm/4,b=this.o.bar(this.bi),bar={i:this.bi,t:this.next,end:this.next+16*st,st,bpm,label:b.label,col:b.col,meta:b.meta,n:0,h:0,q:0,sch:false,done:false};
    for(const x of b.notes){const n={t:this.next+x[0]*st,bar,step:x[0],red:x.red};if(this.inst!='d'){const q=INS[this.inst].o;if(typeof x[1]=='string')n.chord=x[1];else{n.str=q.length-x[1];n.fret=x[2];n.midi=q[n.str]+x[2]}}else n.lane=x[1];bar.n++;this.notes.push(n)}bar.notes=this.notes.slice(-bar.n);this.bars.push(bar);this.next=bar.end;this.bi++}},
  back(b){const s=b.st,g=this.inst!='d',t=b.t;if(this.o.back&&this.o.back(b)){return}for(let i=0;i<4;i++){if(this.o.metro)Au.click(t+i*4*s,!i);else Au.click(t+i*4*s,false)}const ch=(b.notes.find(n=>n.chord)||{}).chord;
   if(g){Au.drum('bd',t,.6,Au.mus);Au.drum('bd',t+8*s,.6,Au.mus);Au.drum('sn',t+4*s,.4,Au.mus);Au.drum('sn',t+12*s,.4,Au.mus);for(let i=0;i<8;i++)Au.drum('hh',t+i*2*s,.35,Au.mus);const n=b.notes[0];if(!this.o.metro&&n){const r=ch?36+(NROOT[ch.replace(/[m5]/g,'')]+8)%12+4:n.midi;Au.pad([r-12<28?r:r-12],t,16*s,.05)}}
   else{const pr=[[40,47,52,55],[36,43,52,55],[38,45,50,57],[35,42,51,54]][b.i%4];for(let i=0;i<8;i++)Au.pluck(pr[0]-(pr[0]>39?12:0)+12,t+i*2*s,.34,.4,Au.mus);if(!this.o.metro)Au.pad(pr.slice(1),t,16*s,.035)}},
- win(){return[.2,.15,.11][In.strict]*(1+(this.o&&this.o.tol||0))},
+ win(){return BAL.janela[In.strict]*(1+(this.o&&this.o.tol||0))},
  input(e){if(!this.on||e.kind!=this.inst)return;const t=e.t-(In.offs[e.src]||0)/1000,W=this.win();let b=null,bd=9;for(const n of this.notes){if(n.hit||n.miss||n.pend)continue;const d=Math.abs(n.t-t);if(n.t-t>W)break;if(d>W)continue;if(this.inst=='d'&&n.lane!=e.lane){if(!(e.fuzzy&&In.strict<2))continue}const dd=d+(this.inst=='d'&&n.lane!=e.lane?W:0);if(dd<bd){bd=dd;b=n}}
-  if(!b){this.fx.push({t:Au.t,ghost:1,lane:e.lane});return}const dt=t-b.t;
+  if(!b){if(e.src!='mic')this.sob++;this.fx.push({t:Au.t,ghost:1,lane:e.lane});return}const dt=t-b.t;
   if(this.inst=='d'||e.any||In.strict==0||!e.wait){if(e.any){const ds=this.inst=='g'&&!this.o.song?1:0;if(b.chord)Au.strum(b.chord,Au.t,.35,0,ds,this.inst);else Au.pluck(b.midi,Au.t,.8,1.4,0,ds)}else if(e.midi!=null&&In.strict>0){const pc=e.midi%12;if(b.chord){const L=chordPcs(b.chord,this.inst);if(!L.includes(pc)){this.say('soou '+NOTE[pc],'#ffb45a');return}b.got=b.got||new Set();b.got.add(pc);if(b.t1==null)b.t1=dt;if(b.got.size<Math.min(2,L.length))return;return this.ok(b,b.t1)}if(In.strict==2?e.midi!=b.midi:pc!=b.midi%12){this.say('soou '+NOTE[pc],'#ffb45a');return}}return this.ok(b,dt)}
   b.pend=true;e.chord=!!b.chord;e.need=b.chord?.19:.085;e.resolve=r=>{b.pend=false;if(!this.on)return;const c=In.check(b,r);if(c.ok)this.ok(b,dt);else{this.say(c.msg,'#ffb45a');b.wrong=(b.wrong||0)+1;if(Au.t>b.t+W)this.miss(b)}}},
  gap(n){const q=this.notes.find(m=>m.t>n.t+.01);return q?q.t-n.t:.8},
  ok(n,dt){if(n.hit)return;const a=Math.abs(dt),W=this.win(),g=a<W*.36?3:a<W*.7?2:1;n.hit=g;n.dt=dt;n.ht=Au.t;this.hits++;if(g==3)this.perf++;this.sum+=[0,.7,.88,1][g];this.combo++;this.best=Math.max(this.best,this.combo);n.bar.h++;n.bar.q+=[0,.7,.88,1][g];this.say(g==3?'Perfeito':g==2?'Bom':dt<0?'Cedo':'Tarde',g==3?'#ffe9a8':g==2?'#8fe3c8':'#b9aebb');rigNote('me',this.inst,n);this.o.hit&&this.o.hit(n,g)},
  miss(n){n.miss=true;this.o.miss&&this.o.miss(n);this.combo=0},
  // nota final de 0 a 100: notas certas, tempo e sequencia
- score(){const N=this.notes.length;if(!N)return 0;const h=this.notes.filter(n=>n.hit),tm=h.reduce((a,n)=>a+[0,.4,.75,1][n.hit],0)/N,S=BAL.score;return clamp(100*(S.notas*h.length/N+S.tempo*tm+S.seq*this.best/N),0,100)},
+ score(){const N=this.notes.length;if(!N)return 0;const h=this.notes.filter(n=>n.hit),tm=h.reduce((a,n)=>a+[0,.4,.75,1][n.hit],0)/N,S=BAL.score;const x=Math.max(S.piso,1-Math.max(0,this.sob/N-S.livre)*S.sobra);return clamp(100*x*(S.notas*h.length/N+S.tempo*tm+S.seq*this.best/N),0,100)},
  say(m,c){this.msg={m,c,t:Au.t}},
  acc(){const d=this.notes.filter(n=>n.hit||n.miss).length+(this.gone||0);return d?this.sum/d:0},
  update(){if(!this.on)return;const t=Au.t,W=this.win();this.fill();for(const b of this.bars){if(!b.sch&&b.t<t+.25){b.sch=true;this.back(b)}if(!b.live&&t>=b.t){b.live=true;this.o.begin&&this.o.begin(b)}}
