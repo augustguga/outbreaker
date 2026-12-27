@@ -2,7 +2,8 @@
 /* ================= TRILHA: toca as partituras de musicas/lista.js e os sons de cada lugar ================= */
 const MELT=s=>s.split('|').map(b=>{let t=0;const o=[];for(const w of b.trim().split(/\s+/)){const m=w.match(/^(-?\d+|-)\.(\d+)$/);if(!m)continue;if(m[1]!='-')o.push([t,+m[1],+m[2]]);t+=+m[2]}return o});
 const Trk={k:'',ctx:null,t:0,bus:null,bar:0,nx:0,n:0,amb:0,
- init(){for(const k in TEMAS)TEMAS[k].m=MELT(TEMAS[k].mel)},
+ // o navegador so libera som depois do primeiro toque; vale em qualquer tela
+ init(){for(const k in TEMAS)TEMAS[k].m=MELT(TEMAS[k].mel);for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(!Au.ctx||Au.ctx.state=='suspended'&&!document.hidden)Au.init()},true)},
  set(c,m){this.ctx=c?{c,m}:null;this.t=0},
  want(){const c=this.ctx;if(!running||Cut.on)return'intro';if(c)return c.c=='captura'?'captura':c.m&&(c.m.boss||c.m.reg)?'chefe':'combate';if(P.sit&&P.sit.fire)return'fogueira';if(blood())return'lua';if(inDun(P.y>>4))return'cripta';if(night()>.5)return'noite';if(npcs.filter(n=>Math.hypot(n.x-P.x,n.y-P.y)<190).length>1)return'vila';const b='bioma-'+W.biome(P.x>>4,P.y>>4);return TEMAS[b]?b:'bioma-0'},
  // grau da escala do tema em nota MIDI
