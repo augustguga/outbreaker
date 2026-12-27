@@ -1,5 +1,5 @@
 // Testes do motor de combate. Rode com: node testes/combate.js
-Object.assign(globalThis,require('../js/balance.js'));const{Fight,heroUnit,monUnit}=require('../js/fight.js');
+Object.assign(globalThis,require('../js/balance.js'));const{Fight,heroUnit,monUnit,fichaSegura}=require('../js/fight.js');
 let ok=0,bad=0;const T=(n,c,x='')=>{c?ok++:bad++;console.log((c?'PASSOU ':'FALHOU ')+n+(x?' | '+x:''))};
 const H=(cls,l=5,o={})=>{const u=heroUnit({cls,lvl:l,inst:'g',gear:{},attr:o.attr||{},tree:o.tree||{},rep:o.rep||[],dom:{}},o.id||'h',cls);u.hp=o.hp?Math.round(u.max*o.hp):u.max;return u};
 const M=(k='costela',l=5,o={})=>monUnit({k,lvl:l,...o},o.id||'m0');const S=a=>()=>a;// sorteio fixo
@@ -27,4 +27,7 @@ r=D('assassino',70);T('4 Assassino causa sangramento',!!r.m.cond.sangue);
 function luta(cls,q0,l,n=300,k='costela'){let v=0,rd=0;for(let s=0;s<n;s++){let z=s*7919+13;const rng=()=>(z=(z*1103515245+12345)%2147483648)/2147483648;const hs=cls.map((c,i)=>H(c,l,{id:'h'+i})),f=new Fight(hs,[M(k,l)],rng),q=()=>Math.max(0,Math.min(100,q0+(rng()-.5)*30));for(let t=0;t<200&&!f.check();t++){const u=f.next();if(!u)break;const st=f.begin(u);if(f.check())break;if(st!='ok'&&st!='hipnose')continue;if(u.side=='m'){const c=f.choose(u),Q={};for(const h of f.side('h'))Q[h.id]=q();f.enemy(u,c,Q)}else f.act(u,'basica','m0',q());f.flush()}if(f.over==1)v++;rd+=f.round}return{v:v/n,r:+(rd/n).toFixed(1)}}
 {const a=luta(['guerreiro'],35,3),b=luta(['guerreiro'],90,3);T('19 Iniciante tem chance e experiente vai melhor',a.v>.3&&b.v>=a.v&&b.r<a.r,`nota 35: ${Math.round(a.v*100)}% em ${a.r} rodadas; nota 90: ${Math.round(b.v*100)}% em ${b.r}`)}
 {const B=['guerreiro','curandeiro','bardo','paladino'],r=[1,2,3,4].map(n=>luta(B.slice(0,n),65,5));T('20 Equilibrio de 1 a 4 jogadores',r.every(x=>x.v>.75)&&Math.max(...r.map(x=>x.r))/Math.min(...r.map(x=>x.r))<2,r.map((x,i)=>`${i+1}: ${Math.round(x.v*100)}% em ${x.r} rodadas`).join('; '))}
+{const b={lvl:5,cls:'guerreiro',inst:'a',attr:{vida:6,pot:6},tree:{'0-0':3},gear:{inst:{st:{atk:9,crit:.05},plus:2}},dom:{a:900},rep:[{s:'brasa',el:null,r:null}],hp:50,nome:'Gu'},h=heroUnit({...b,name:'Gu'},'z','Gu'),q=fichaSegura(b,'z');T('21 Ficha honesta entra igual',JSON.stringify([h.a,h.max,h.enM,h.ps])==JSON.stringify([q.a,q.max,q.enM,q.ps])&&q.hp==50);
+ const m=fichaSegura({lvl:1e9,cls:'guerreiro',attr:{pot:1e9},tree:{'0-0':99},gear:{inst:{st:{hp:1e9,atk:NaN},plus:1e9}},hp:1e12},'z');T('22 Ficha absurda e cortada',m.lvl==40&&m.max<2500&&m.hp<=m.max&&Number.isFinite(m.a.pot)&&m.a.pot<400,'vida '+m.max+', potencia '+Math.round(m.a.pot));
+ T('23 Ficha incompleta nao para a luta',fichaSegura({},'z')===null&&fichaSegura(null,'z')===null&&!!fichaSegura({cls:'bardo'},'z'))}
 console.log(`\n${ok} passaram, ${bad} falharam`);process.exit(bad?1:0);
