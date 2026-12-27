@@ -48,3 +48,5 @@ input:not([type=range]):not([type=checkbox]),select{border-radius:9px;border-wid
 .load{margin:auto;width:min(520px,80vw);text-align:center}
 #cut{position:fixed;inset:0;z-index:40;background:#05030a;cursor:pointer}#cut[hidden]{display:none}#cut p{position:absolute;left:12vw;right:12vw;bottom:3.2vh;margin:0;min-height:9vh;text-align:center;font-size:clamp(22px,2.4vw,34px);color:#fff1d6;text-shadow:0 2px 8px #000}#cut button{position:absolute;right:20px;top:14px}
 @media(max-width:820px){.tl{width:300px}}
+
+#cv{filter:contrast(1.09) saturate(1.16)}#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(8,4,24,0) 42%,rgba(8,4,24,.85) 108%)}#vig.r{background:radial-gradient(ellipse at 50% 48%,rgba(60,4,24,0) 30%,rgba(70,4,24,.95) 104%)}
