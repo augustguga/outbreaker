@@ -11,6 +11,8 @@ const BAL={
  react:{max:.6,attr:.0022,own:.65},party:{hp:.8,at:.18},
  basic:.5,healDecay:.85,dot:{veneno:.03,sangue:.04,fogo:.03},dotBoss:.34,ctrlImmune:2,
  cap:{life:.35,base:[.45,.25,.12],q:[0,0,0,1,1.25,1.5],cond:.1,dom:.1,bio:.05,max:.9,tries:3},
+ // turno em banda: nota de quem cai ou atrasa, folga de rede, prazo para escolher (ms), segundos com a aba escondida
+ turno:{regular:45,folga:7000,escolha:75000,fora:8,conta:2,tempoMin:.6},
  respec:l=>40+l*10,dom:x=>Math.min(20,Math.floor(Math.sqrt(x/70)))};
 const gradeOf=q=>{let i=0;BAL.grade.forEach((g,k)=>{if(q>=g.q)i=k});return i};
 const ATT={vida:['Vida','mais pontos de vida'],en:['Energia','mais melodias por luta'],pot:['Potência','dano e cura'],def:['Defesa','reduz o dano recebido'],vel:['Velocidade','ordem na fila'],pre:['Precisão','crítico e chance de condição'],rit:['Ritmo','chance de reação'],res:['Resistência','evita condições']};
