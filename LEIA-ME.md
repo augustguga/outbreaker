@@ -20,11 +20,8 @@ O mais veloz age primeiro. Na vez do inimigo, toque a melodia dele para se defen
 WASD anda, Shift devagar, Espaço pula, Q esquiva, E interage, 1 a 9 barra rápida, X pega peças de volta,
 I mochila, C criar, B construir, G personagem, K habilidades, R repertório, N bestiário, L lições, U canções, M mapa, O banda, H ajuda.
 
-## Músicas gravadas
-Os arquivos ficam na pasta `Music`, ao lado do `index.html`, e nunca vão para o site.
-- Abrindo o `index.html` do computador, elas tocam sozinhas.
-- No site, clique em "Suas músicas" e escolha a pasta `Music`. O navegador lembra dela (Chrome e Edge).
-`musicas/lista.js` diz qual trecho de cada arquivo toca em cada momento: abertura, dia, noite, combate, chefe, fogueira, cripta, Lua de Sangue e biomas.
+## Trilha sonora
+A trilha é original e tocada na hora pelo jogo. Cada tema é uma linha de `musicas/lista.js`: abertura, vila, fogueira, cada bioma, noite, cripta, Lua de Sangue, combate, chefe e captura. Para trocar um tema, mude só a linha dele.
 
 ## Ajustes e testes
 Todos os números de equilíbrio ficam em `js/balance.js`. Testes das regras: `node testes/combate.js` e `node testes/turno.js`.

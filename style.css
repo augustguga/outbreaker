@@ -110,4 +110,3 @@ h4{margin:14px 0 6px;font-weight:400;font-size:19px;color:var(--amb)}h4:first-ch
 @media(max-width:1180px){.tabs{overflow-x:auto}.tabs kbd{display:none}}
 #hd{white-space:nowrap}
 
-#trkb{position:fixed;right:18px;bottom:16px;z-index:30;opacity:.85}#trkb[hidden]{display:none}
