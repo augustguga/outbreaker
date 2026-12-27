@@ -31,10 +31,12 @@ const Amb={L:null,t:0,s:0,agua:0,raio:0,clar:0,
   else if(b==7&&r<.35)Au.voz('vidro',pick([69,72,75,78]),t,1.2,.06,o);
   else if(b==5&&r<.5){Au.osc('sine',50,t,.6,.3,o,36);Au.nz(t+.1,.5,.1,'lowpass',300,o)}
   else if(b==4&&r<.25)this.uiva(rnd(300,380),.06)},
+ // alguem respirando perto
+ sopro(){if(!Au.ctx)return;if(!this.L)this.liga();const t=Au.t;for(const i of[0,1.5]){Au.nz(t+i,.7,.3,'bandpass',620,Au.rev,2);Au.nz(t+i+.75,.8,.36,'bandpass',380,Au.rev,2)}},
  uiva(f,v){const c=Au.ctx,t=Au.t,o=c.createOscillator(),q=c.createOscillator(),g=c.createGain(),l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=900;o.type='triangle';q.type='sawtooth';for(const z of[o,q]){z.frequency.setValueAtTime(f*.72,t);z.frequency.linearRampToValueAtTime(f*1.18,t+.7);z.frequency.setValueAtTime(f*1.18,t+1.5);z.frequency.linearRampToValueAtTime(f*.8,t+2.8);z.connect(l);z.start(t);z.stop(t+3)}q.detune.value=8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+1.6);g.gain.linearRampToValueAtTime(0,t+2.9);l.connect(g);g.connect(Au.rev);g.connect(this.out)},
  tick(dt){if(!Au.ctx||Au.ctx.state!='running')return;if(!this.L)this.liga();const jogo=running&&P&&W&&!Cut.on;this.t-=dt;this.s-=dt;this.raj=Math.max(0,(this.raj||0)-dt*.16);if(Math.random()<dt*.09)this.raj=rnd(.5,1);
   if(this.t<0){this.t=.3;if(!jogo){for(const k in this.L)this.poe(k,{vento:.16+this.raj*.12,uivo:.03,caverna:.1}[k]||0,1.4);if(Math.random()<.018)this.trovao(.35,.9);return}
-   const dun=inDun(P.y>>4),b=dun?-1:W.biome(P.x>>4,P.y>>4),n=night(),casa=P.safe?.35:1,luta=D?.55:1,rit=R.on?.3:1,k=casa*luta*rit,alto=P.mt&&P.mt.alt>6?1:0;this.agua=dun?0:this.rioPerto();
+   const dun=inDun(P.y>>4),b=dun?-1:W.biome(P.x>>4,P.y>>4),n=night(),casa=P.safe?.35:1,luta=D?.55:1,rit=R.on?.3:1,k=casa*luta*rit,alto=0;this.agua=dun?0:this.rioPerto();
    const vb=[.09,.13,.07,.22,.3,.12,.07,.17,.1,.07][Math.max(0,b)]||.09;
    this.poe('vento',(dun?.02:vb*(1+this.raj*1.3)+rainA*.1+alto*.3)*k);this.poe('uivo',(dun?0:[0,.02,0,.07,.11,.03,0,.05][b]||.004)*(.6+this.raj)*(1+n*.6)*k+alto*.03);
    this.poe('folhas',(dun||![0,1,6,9,2].includes(b)?0:.012+this.raj*.04)*k);

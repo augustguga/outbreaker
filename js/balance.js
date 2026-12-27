@@ -12,7 +12,7 @@ const BAL={
  rede:{base:160,pessoa:80,longe:1200,luta:1500,vivo:2500},
  xp:l=>Math.floor(80*Math.pow(l,1.8)),win:l=>14+l*9,ptsAttr:3,ptsTree:1,maxLvl:40,
  hero:{hp:62,hpL:6,hpV:3,en:34,enE:1.1,enReg:5,base:8,grow:.55,main:.35},
- mon:{hp:62,hpL:10,at:7,atL:3.6,df:4,dfL:.85,vel:9,velL:.5,res:6,resL:.7},
+ mon:{hp:62,hpL:10,at:7,atL:2.6,df:4,dfL:.85,vel:9,velL:.5,res:6,resL:.7},
  defK:60,potK:50,lvl:.03,lvlMax:.3,mulMax:2.5,crit:.04,critPre:.0028,critMax:.4,critD:1.5,
  react:{max:.6,attr:.0022,own:.65},party:{hp:.8,at:.18},
  basic:.5,healDecay:.85,dot:{veneno:.03,sangue:.04,fogo:.03},dotBoss:.34,ctrlImmune:2,
@@ -21,7 +21,7 @@ const BAL={
  turno:{regular:45,folga:7000,escolha:75000,fora:8,conta:2,tempoMin:.6},
  respec:l=>40+l*10,dom:x=>Math.min(20,Math.floor(Math.sqrt(x/70)))};
 const gradeOf=q=>{let i=0;BAL.grade.forEach((g,k)=>{if(q>=g.q)i=k});return i};
-const ATT={vida:['Vida','mais pontos de vida'],en:['Energia','mais melodias por luta'],pot:['Potência','dano e cura'],def:['Defesa','reduz o dano recebido'],vel:['Velocidade','ordem na fila'],pre:['Precisão','crítico e chance de condição'],rit:['Ritmo','chance de reação'],res:['Resistência','evita condições']};
+const ATT={vida:['Vida','mais pontos de vida'],en:['Energia','o Solo carrega 0,8% mais rápido por ponto'],pot:['Potência','mais dano por nota'],def:['Defesa','reduz o dano recebido'],vel:['Agilidade','anda 0,3% mais rápido e faz 0,6% menos barulho por ponto'],pre:['Precisão','0,3% de crítico por ponto'],rit:['Ritmo','o combo rende 1,5% mais por ponto'],res:['Resistência','sangra 1% menos tempo e perde 1% menos lucidez por ponto']};
 /* condicoes. neg: ruim, ctrl: controle, max: acumulo, t: turnos */
 const CND={
  veneno:{n:'Envenenado',c:'#9ad05a',neg:1,t:3,max:5,d:'Perde vida a cada turno, por dose.',rm:'Druida, Curandeiro ou antídoto'},

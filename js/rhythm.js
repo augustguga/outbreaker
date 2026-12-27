@@ -3,7 +3,7 @@
 const SCOL=['#ff7a6b','#ffb45a','#f3e07a','#7fd99a','#6fc7e8','#b99af5'];// cordas 6..1
 const UCOL=['#ff8a6b','#f3cf6a','#7fd99a','#8fc2f5'];
 const R={on:false,notes:[],fx:[],
- start(o){this.stop();Au.init();Object.assign(this,{on:true,o,notes:[],bars:[],fx:[],total:0,sob:0,hits:0,perf:0,combo:0,best:0,sum:0,msg:null,inst:o.inst});In.inst=o.inst;const bpm=o.bpm();this.t0=Au.t+(o.lead??.35);const sp=60/bpm,cn=o.count||4;for(let i=0;i<cn;i++)Au.click(this.t0+i*sp,!i);this.count={t:this.t0,sp,n:cn};this.next=this.t0+cn*sp;this.bi=0;this.fill();this.lis=e=>this.input(e);In.listeners.add(this.lis)},
+ start(o){this.stop();Au.init();Object.assign(this,{on:true,o,notes:[],bars:[],fx:[],total:0,sob:0,hits:0,perf:0,combo:0,best:0,sum:0,msg:null,inst:o.inst});In.inst=o.inst;const bpm=o.bpm();this.t0=Au.t+(o.lead??.35);const sp=60/bpm,cn=o.count||4;if(!o.sem)for(let i=0;i<cn;i++)Au.click(this.t0+i*sp,!i);this.count={t:this.t0,sp,n:cn};this.next=this.t0+cn*sp;this.bi=0;this.fill();this.lis=e=>this.input(e);In.listeners.add(this.lis)},
  stop(){if(this.lis)In.listeners.delete(this.lis);this.lis=null;this.on=false},
  fill(){while(this.next<Au.t+7&&(!this.o.bars||this.bi<this.o.bars)){const bpm=this.o.bpm(),st=60/bpm/4,b=this.o.bar(this.bi),bar={i:this.bi,t:this.next,end:this.next+16*st,st,bpm,label:b.label,col:b.col,meta:b.meta,n:0,h:0,q:0,sch:false,done:false};
    for(const x of b.notes){const n={t:this.next+x[0]*st,bar,step:x[0],red:x.red};if(this.inst!='d'){const q=INS[this.inst].o;if(typeof x[1]=='string')n.chord=x[1];else{n.str=q.length-x[1];n.fret=x[2];n.midi=q[n.str]+x[2]}}else n.lane=x[1];bar.n++;this.notes.push(n)}bar.notes=this.notes.slice(-bar.n);this.bars.push(bar);this.next=bar.end;this.bi++}},
