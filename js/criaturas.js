@@ -96,4 +96,6 @@ function criaXp(c,n,lvl){const o=c.l,ap=[],ev0=sabe(c);if(c.l>=Math.min(BAL.maxL
 // amb: {noite, chuva, bio, dom}
 function podeEvoluir(c,amb={}){const e=EVO[c.k];if(!e||c.l<e[1])return null;const x=e[2],ok=!x||x=='noite'&&amb.noite||x=='chuva'&&amb.chuva||x=='dom'&&amb.dom>=6||x=='am'&&c.am>=60||x[0]=='b'&&+x[1]===amb.bio;return ok?e[0]:null}
 function evolui(c,k){const velho=assina(c.k);c.k=k;const s=assina(k);const i=c.s.findIndex(r=>r&&r.s==velho);if(i>=0)c.s[i].s=s;else if(!c.s.some(r=>r&&r.s==s)){const j=c.s.findIndex((r,q)=>!r&&q<vagas(c.l));if(j>=0)c.s[j]={s,el:null,r:null}}const u={};c.s=c.s.map(r=>r&&!u[r.s]&&(u[r.s]=1)?r:null);return c}
-if(typeof module!='undefined')module.exports={FORTE,NOVAS,EVO,EVC,PREV,HABN,APR,sabe,vagas,JEITO,ESTILO,GOSTO,PISTA,gosto,confia,novaCria,nomeC,criaUnit,timeUnit,criaSegura,criaXp,podeEvoluir,evolui,assina,ESC,resisteA,fracoDe};
+// equipes dos quatro degraus da Arena de Refrao
+const ARENA=[[['brotim',4],['lume',4]],[['lebrumbo',10],['fagorro',10]],[['sapo',13],['ramalude',13],['marulho',14]],[['invernal',19],['cogumestre',19],['cronocoruja',20],['fagnarok',20]]],ARENAHP=[.95,.95,.85,.68];
+if(typeof module!='undefined')module.exports={ARENA,ARENAHP,FORTE,NOVAS,EVO,EVC,PREV,HABN,APR,sabe,vagas,JEITO,ESTILO,GOSTO,PISTA,gosto,confia,novaCria,nomeC,criaUnit,timeUnit,criaSegura,criaXp,podeEvoluir,evolui,assina,ESC,resisteA,fracoDe};

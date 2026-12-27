@@ -22,7 +22,7 @@ function monUnit(m,id){const M=BAL.mon,L=m.lvl,B=m.boss?{n:m.name,m:[2.7,1.5,1.1
  const sig=m.boss?'b'+((m.seed||0)%6):m.reg?'compasso':SK[m.k]?m.k:'basica',s=SK[sig];const cd=s.fx.filter(f=>f[0]=='cond').map(f=>[f[1],f[2]*.75,f[3]]);if(B.cd&&!cd.length)cd.push([B.cd,.35,1]);if(m.inf)cd.push([m.inf=='car'?'sangue':'maldito',.3,1]);if(m.mut)cd.push(['queima',.25,1]);
  // cada criatura tem o golpe comum e a assinatura; chefes tem um terceiro, em todos
  const at=[{n:'Golpe',P:15,el:'n',cd:[],bars:1},{n:s.n,P:m.boss?20:Math.max(15,Math.min(24,s.P||15)),el:B.el,cd,bars:2,all:s.tg=='todos'}];if(m.boss||m.reg)at.push({n:'Todos os Tubos',P:15,el:B.el,cd:[],bars:2,all:1});
- return{id,side:'m',name:m.name||B.n,k:m.k,boss:!!m.boss,reg:!!m.reg,seed:m.seed,lvl:L,inf:m.inf||0,mut:m.mut||0,rar:B.r??3,a,ps:{},max,hp:m.hp?Math.min(m.hp,max):max,enM:0,en:0,sh:0,el:B.el,wk:B.wk||'',rs:B.rs||'',cond:{},im:{},cd:{},hn:0,g:{dmg:0,crit:0,critd:0,elem:0,leech:0,heal:0,rc:0},at,mel:{bpm:B.bpm,mo:B.mo,mel:B.mel,v:B.v,n:s.n},turn:0,tries:0}}
+ return{id,side:'m',tr:m.tr||0,name:m.name||B.n,k:m.k,boss:!!m.boss,reg:!!m.reg,seed:m.seed,lvl:L,inf:m.inf||0,mut:m.mut||0,rar:B.r??3,a,ps:{},max,hp:m.hp?Math.min(m.hp,max):max,enM:0,en:0,sh:0,el:B.el,wk:B.wk||'',rs:B.rs||'',cond:{},im:{},cd:{},hn:0,g:{dmg:0,crit:0,critd:0,elem:0,leech:0,heal:0,rc:0},at,mel:{bpm:B.bpm,mo:B.mo,mel:B.mel,v:B.v,n:s.n},turn:0,tries:0}}
 class Fight{
  constructor(hs,ms,rng=Math.random){this.r=rng;this.u=[...hs,...ms];this.round=1;this.acted={};this.ev=[];this.over=0;this.harm=0;const n=hs.length;for(const m of ms){m.max=Math.round(m.max*(1+BAL.party.hp*(n-1))/(ms.length>1?1.35:1));m.hp=Math.min(m.hp0??m.max,m.max);if(m.hp0==null)m.hp=m.max;m.a.pot*=1+BAL.party.at*(n-1);if(ms.length>1)m.a.pot*=.8}}
  add(h){if(this.u.some(q=>q.id==h.id))return;this.u.splice(this.side('h',1).length,0,h);for(const m of this.side('m')){const f=(1+BAL.party.hp*(this.side('h',1).length-1))/(1+BAL.party.hp*(this.side('h',1).length-2));m.max=Math.round(m.max*f);m.hp=Math.round(m.hp*f)}this.acted[h.id]=1}
@@ -40,7 +40,9 @@ class Fight{
  // instrumento em luta: so com a barra cheia; a nota decide a forca
  harmonia(u,q){if((u.hm||0)<100)return false;u.hm=0;const g=gradeOf(q),G=BAL.grade[g],H=BAL.harm;this.e('harm',{u:u.id,g,q:Math.round(q),el:u.el});for(const t of this.side('m')){const r=this.dmg(u,t,H.P,g,u.el);this.hurt(t,r.n,{crit:r.crit,el:u.el,by:u.id})}for(const t of this.side('h'))this.heal(t,t.max*H.cura*G.atk,u.id);this.end(u);return true}
  encheu(u,n){if(u.time&&u.side=='h'&&u.time&&u.hp>0)u.hm=Math.min(100,(u.hm||0)+n*(u.cls=='bardo'?BAL.harm.bardo:1))}
- check(){for(const u of this.u)if(u.side=='h'&&u.time&&u.hp<=0&&!u.gone){const L=this.vivos(u);if(L.length)this.entra(u,L[0],1)}if(this.over)return this.over;if(!this.side('m').length)this.over=1;else if(!this.side('h').length)this.over=-1;return this.over}
+ check(){for(const u of this.u)if(u.side=='h'&&u.time&&u.hp<=0&&!u.gone){const L=this.vivos(u);if(L.length)this.entra(u,L[0],1)}if(this.over)return this.over;if(!this.side('m').length&&this.res&&this.res.length)this.vem();if(!this.side('m').length)this.over=1;else if(!this.side('h').length)this.over=-1;return this.over}
+ // treinador: caiu uma, entra a proxima
+ vem(){const n=this.res.shift(),k=this.side('h',1).length;for(const m of this.u)if(m.side=='m')m.gone=1;n.max=Math.round(n.max*(1+BAL.party.hp*(k-1)));n.hp=n.max;n.a.pot*=1+BAL.party.at*(k-1);this.u.push(n);this.acted[n.id]=1;this.e('vem',{u:n.id,n:n.name,k:n.k});return n}
  /* --- vida --- */
  hurt(t,n,o={}){n=Math.max(1,Math.round(n));if(t.hp<=0)return 0;let ab=0;if(!o.dot&&t.sh>0){ab=Math.min(t.sh,n);t.sh-=ab;n-=ab}let d=Math.min(t.hp,n);t.hp-=n;if(t.hp<=0&&t.ps.last&&!t.lastU){t.lastU=1;t.hp=Math.round(t.max*.25);this.e('last',{u:t.id})}t.hp=Math.max(0,t.hp);this.e('dmg',{u:t.id,n:d,ab,crit:o.crit,k:o.k,el:o.el,by:o.by});if(o.by){const b=this.get(o.by);if(b)b.dmgD+=d}if(!o.dot&&t.time)this.encheu(t,BAL.harm.apanha);if(t.hp<=0){this.e('ko',{u:t.id})}return d}
  heal(t,n,by){if(t.hp<=0)return 0;const m=has0(t,'maldito')?t.cond.maldito.n:0;n=n*(1-.2*m)*Math.pow(BAL.healDecay,t.hn);t.hn+=.5;n=Math.min(t.max-t.hp,Math.max(1,Math.round(n)));if(n<=0)return 0;t.hp+=n;const b=by&&this.get(by);if(b)b.healD=(b.healD||0)+n;this.e('heal',{u:t.id,n,by});if(has0(t,'sangue')&&n>t.max*.08)this.rem(t,'sangue');return n}
@@ -97,10 +99,10 @@ class Fight{
   if(C.rx=='energia')for(const o of fr){this.energy(o,8*rp*(fr.length>1?.8:1),h.id);if(h.ps.rsil)this.rem(o,'silencio')}
   if(C.rx=='limpa'){const v=fr.filter(o=>Object.keys(o.cond).some(k=>CND[k].neg)),t=v[0]||h;if(v.length)this.cleanse(t,rp>1.5?2:1,h.id);else this.heal(t,t.max*.03*rp,h.id);if(h.ps.rpuro&&this.r()<h.ps.rpuro)this.cond(t,'puro',1,1,h.id,1);if(h.ps.rregen&&this.r()<h.ps.rregen)this.cond(t,'regen',1,1,h.id,1)}}
  /* --- captura --- */
- capOk(t){return!t.boss&&!t.reg&&!!BST[t.k]&&t.hp>0&&t.hp/t.max<=BAL.cap.life}
+ capOk(t){return!t.boss&&!t.tr&&!t.reg&&!!BST[t.k]&&t.hp>0&&t.hp/t.max<=BAL.cap.life}
  capChance(u,t,q,x={}){const C=BAL.cap,g=gradeOf(q);if(!C.q[g])return 0;const neg=Object.keys(t.cond).some(k=>CND[k].neg);return cl((C.base[t.rar]*(1+.6*(1-t.hp/t.max/C.life)))*C.q[g]*(t.mut?.8:1)+(neg?C.cond:0)+u.dom/20*C.dom+(x.bio?C.bio:0)+(x.red?.12:0)-Math.max(0,t.lvl-(x.lvl||t.lvl)-3)*.08,0,C.max)}
  capture(u,tid,q,x){const t=this.get(tid);if(!t||!this.capOk(t)){this.end(u);return false}const c=this.capChance(u,t,q,x),ok=this.r()<c;t.tries++;this.e('cap',{u:u.id,to:t.id,ok,c:Math.round(c*100),g:gradeOf(q)});if(ok){t.gone=1;t.cap=u.id}else if(t.tries>=BAL.cap.tries){t.gone=1;t.fled=1;this.e('fled',{u:t.id})}this.end(u);return ok}
- flee(u){const f=this.side('m');if(f.some(m=>m.boss))return false;const mv=Math.max(...f.map(m=>this.vel(m))),ok=this.r()<cl(.55+(this.vel(u)-mv)*.02,.25,.95);this.e('flee',{u:u.id,ok});this.end(u);return ok}
+ flee(u){const f=this.side('m');if(f.some(m=>m.boss||m.tr))return false;const mv=Math.max(...f.map(m=>this.vel(m))),ok=this.r()<cl(.55+(this.vel(u)-mv)*.02,.25,.95);this.e('flee',{u:u.id,ok});this.end(u);return ok}
  snap(){return{round:this.round,u:this.u.map(q=>({...q,...(q.time?{time:q.time.map((z,i)=>{const w=i==q.at?q:z;return{cid:w.cid,name:w.name,k:w.k,lvl:w.lvl,hp:w.hp,max:w.max,el:w.el,usou:w.usou}})}:{}),ps:q.side=='h'?{tol:q.ps.tol}:{}})),q:this.order().map(o=>o.id),q2:this.order(false).map(o=>o.id)}}
 }
 if(typeof module!='undefined')module.exports={fichaSegura,Fight,heroUnit,monUnit};
