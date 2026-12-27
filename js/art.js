@@ -2,7 +2,7 @@
 function mk(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 const IMG={};
 const A={c:new Map(),
- async load(on){const f=['sprites','tex','key','cs1','cs2','cs3','cs4','heads'];let n=0;await Promise.all(f.map(k=>new Promise((r,j)=>{const i=new Image();i.onload=()=>{on&&on(++n/f.length);r()};i.onerror=()=>j(new Error('Não achei a arte '+k));i.src='assets/'+k+'.webp';IMG[k]=i})));this.mkfx();mkCustom()},
+ async load(on){const f=['sprites','tex','heads'];let n=0;await Promise.all(f.map(k=>new Promise((r,j)=>{const i=new Image();i.onload=()=>{on&&on(++n/f.length);r()};i.onerror=()=>j(new Error('Não achei a arte '+k));i.src='assets/'+k+'.webp';IMG[k]=i})));this.mkfx();mkCustom()},
  // sprite ja reduzido para o tamanho exato na tela, com cache
  px(n,h,fx=''){h=Math.round(Math.pow(2,Math.ceil(Math.log2(Math.max(4,h))*3-.12)/3));const k=n+'|'+h+'|'+fx;let c=this.c.get(k);if(c)return c;if(this.c.size>1400)this.c.clear();const a=ATLAS[n],w=a[2]*h/a[3];c=mk(w,h);const x=c.getContext('2d');x.imageSmoothingQuality='high';if(fx.startsWith('hue'))x.filter=`hue-rotate(${fx.slice(3)}deg) saturate(1.1)`;x.drawImage(a[4]||IMG.sprites,a[0],a[1],a[2],a[3],0,0,c.width,c.height);x.filter='none';if(fx=='white'){x.globalCompositeOperation='source-atop';x.globalAlpha=.75;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}if(fx=='sh'){x.globalCompositeOperation='source-in';x.fillStyle='#0a0618';x.fillRect(0,0,c.width,c.height)}this.c.set(k,c);return c},
  icon(n,h){const s=this.px(n,h*Math.min(2,devicePixelRatio||1)),c=mk(s.width,s.height);c.getContext('2d').drawImage(s,0,0);c.style.height=h+'px';c.style.width='auto';return c},

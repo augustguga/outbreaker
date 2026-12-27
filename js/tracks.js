@@ -12,10 +12,11 @@ const Trk={k:'',ctx:null,t:0,bus:null,bar:0,nx:0,n:0,amb:0,
  // um compasso: chao harmonico, acompanhamento, melodia e percussao
  toca(T,t,i){const b=60/T.bpm,r=T.ac[i%T.ac.length],ac=[r,r+2,r+4].map(d=>this.g(T,d)),o=this.bus,L=T.m.length;
   if(T.ch)for(const m of ac){const c=Au.ctx,g=c.createGain(),l=c.createBiquadFilter(),q=c.createOscillator();q.type='triangle';q.frequency.value=f0(m);l.type='lowpass';l.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045*T.ch,t+b);g.gain.setValueAtTime(.045*T.ch,t+b*3);g.gain.linearRampToValueAtTime(0,t+b*4.4);q.connect(l);l.connect(g);g.connect(o);q.start(t);q.stop(t+b*4.5)}
+  if(T.gr){for(const[z,d,v]of[[0,1.3,1],[1.5,.45,.7],[2,.9,.9],[3,.45,.6],[3.5,.45,.75]])Au.voz('grave',ac[0]+(z==3?7:0),t+z*b,d*b,.24*v,o);Au.osc('sine',f0(ac[0]-12),t,b*2.2,.3,o)}
   const bx=ac[0]-12<36?ac[0]:ac[0]-12;Au.pluck(bx,t,.3,1.8,o);if(T.bt>.5){Au.pluck(bx,t+b*1.5,.22,1,o);Au.pluck(bx+7,t+b*2.5,.2,1,o)}
   const st=T.bt>.5?.5:T.bpm>74?.5:1,pt=[0,1,2,1,0,2,1,2];for(let k=0;k*st<4;k++){if(hash2(i,k,T.tom)<.22)continue;const m=ac[pt[k%8]]+(T.ar=='grave'?0:12),v=.1*(k%2?.7:1);if(T.ar=='corda')Au.pluck(m,t+k*st*b,v*1.2,1.3,o);else Au.voz(T.ar,m,t+k*st*b,st*b*.8,v*.55,o)}
   // a melodia entra por frases de 4 compassos; no tempo forte, encosta na nota do acorde
-  if(i%4==0)this.sg=i<4&&T.ds>.7||Math.random()<T.ds;if(this.sg)for(const[s,d,n]of T.m[i%L]){let q=d;if(s%2==0){const c=[r,r+2,r+4].map(z=>z+7*Math.round((d-z)/7)).sort((a,z)=>Math.abs(a-d)-Math.abs(z-d))[0];if(Math.abs(c-d)<=1)q=c}Au.voz(T.v,this.g(T,q)+(T.tom<54?12:0),t+s*b,n*b*.9,.17,o)}
+  if(i%4==0)this.sg=i<4&&T.ds>.7||Math.random()<T.ds;if(this.sg)for(const[s,d,n]of T.m[i%L]){let q=d;if(s%2==0){const c=[r,r+2,r+4].map(z=>z+7*Math.round((d-z)/7)).sort((a,z)=>Math.abs(a-d)-Math.abs(z-d))[0];if(Math.abs(c-d)<=1)q=c}const B=T.v2&&i%L>=L/2,m=this.g(T,q)+(T.tom<54?12:0);Au.voz(B?T.v2:T.v,m,t+s*b,n*b*.9,B?.2:.18,o);if(B)Au.pluck(m+12,t+s*b,.16,1.4,o)}
   if(T.bt){const v=T.bt;Au.drum('bd',t,.5*v,o);if(v>.25)Au.drum('bd',t+b*2,.45*v,o);if(v>.5){Au.drum('sn',t+b,.4*v,o);Au.drum('sn',t+b*3,.42*v,o);for(let k=0;k<8;k++)Au.drum('hh',t+k*b/2,.28*v*(k%2?.6:1),o)}else if(v>.2)Au.drum('tm',t+b*3,.25*v,o)}
   return t+b*4},
  // sons do lugar: curtos, sorteados e so quando fazem sentido ali

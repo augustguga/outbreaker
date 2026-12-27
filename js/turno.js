@@ -18,6 +18,6 @@ class Turno{
 // tempo que uma melodia leva no andamento mais lento permitido
 const durMel=(bpm,bars,tempo=BAL.turno.tempoMin)=>(BAL.turno.conta+bars*4)*60000/Math.max(44,bpm*tempo)+300;
 /* pose de combate de cada um: a ordem e a prioridade. A etapa 4 troca so o nome da direita */
-const POSES=[[q=>q.ko,'land'],[q=>q.golpe,'hurt'],[q=>q.toca,'play'],[q=>q.vence,'cheer'],[()=>1,'idle']];
+const POSES=[[q=>q.ko,'land'],[q=>q.golpe,'hurt'],[q=>q.toca,'play'],[q=>q.ordem,'ordem'],[q=>q.vence,'cheer'],[()=>1,'idle']];
 const poseDe=q=>POSES.find(p=>p[0](q))[1];
 if(typeof module!='undefined')module.exports={Turno,FASE,durMel,poseDe};
