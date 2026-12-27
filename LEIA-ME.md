@@ -1,5 +1,5 @@
 # OUTBREAKER
-RPG sandbox de terror em que guitarra, violão, ukulele e bateria de verdade são as armas. Roda no Chrome ou Edge, sem instalar nada.
+RPG de mundo aberto em que você conquista criaturas tocando guitarra, violão, ukulele ou bateria de verdade. Roda no Chrome ou Edge, sem instalar nada.
 
 ## Abrir
 - Online: https://augustguga.github.io/outbreaker/
@@ -12,18 +12,25 @@ RPG sandbox de terror em que guitarra, violão, ukulele e bateria de verdade sã
 - "Som do computador" captura um amplificador virtual aberto no PC.
 - Sem instrumento: J, K ou Espaço tocam a nota pedida.
 
+## Criaturas
+No começo você escolhe uma entre três companheiras. Ela anda com você e luta por você.
+- Conquistar: agache com Shift, chegue pelo mato ou pelas costas, aperte F e toque. Cada espécie ama um estilo e detesta outro.
+- Com a confiança cheia, toquem a melodia dela juntos. Se a paciência acabar, ela foge ou ataca.
+- Equipe de até 4 (tecla V). O resto fica no abrigo. Várias evoluem por nível, algumas só à noite, na chuva ou em certo lugar.
+
 ## Combate
-O mais veloz age primeiro. Na vez do inimigo, toque a melodia dele para se defender. Na sua, escolha com 1 a 5 e toque.
-6 abre itens, 7 captura (pede Diapasão e inimigo ferido), 8 foge.
+Por turnos: a mais veloz age primeiro. 1 a 5 escolhe o golpe, 6 item, 7 encantar criatura ferida, 8 trocar, 9 fugir.
+Quando a barra dourada enche, 0 abre a Harmonia: você toca e ela solta o golpe especial. Tocar é obrigatório para conquistar e opcional para vencer.
+Elementos: Brasa vence Folha, Folha vence Maré e Trovão, Maré vence Brasa, Trovão vence Maré, Sombra e Luz se machucam.
 
 ## Teclas
-WASD anda, Shift devagar, Espaço pula, Q esquiva, E interage, 1 a 9 barra rápida, X pega peças de volta,
-I mochila, C criar, B construir, G personagem, K habilidades, R repertório, N bestiário, L lições, U canções, M mapa, O banda, H ajuda.
+WASD anda, Shift agacha, F toca para uma criatura ou chama, Espaço pula, Q esquiva, E interage, 1 a 9 barra rápida, X pega peças de volta,
+V equipe, I mochila, C criar, B construir, G personagem, K habilidades, R repertório, N bestiário, L lições, U canções, M mapa, O banda, H ajuda.
 
 ## Trilha sonora
 A trilha é original e tocada na hora pelo jogo. Cada tema é uma linha de `musicas/lista.js`: abertura, vila, fogueira, cada bioma, noite, cripta, Lua de Sangue, combate, chefe e captura. Para trocar um tema, mude só a linha dele.
 
 ## Ajustes e testes
-Todos os números de equilíbrio ficam em `js/balance.js`. Testes das regras: `node testes/combate.js` e `node testes/turno.js`.
+Todos os números de equilíbrio ficam em `js/balance.js` e no topo de `js/criaturas.js`. Testes das regras: `node testes/combate.js`, `node testes/turno.js` e `node testes/criaturas.js`.
 
 Projeto de estudo, sem fins comerciais. Fontes Jersey 10 e 15: licença OFL. Biblioteca supabase-js: licença MIT.
