@@ -5,16 +5,17 @@ const OBJ={1:{s:1,hp:3,d:{madeira:[2,4]},n:'Árvore'},2:{s:1,hp:2,d:{madeira:[1,
 20:{s:1,w:1,b:1,n:'Parede'},21:{s:1,w:1,b:1,n:'Parede de pedra'},22:{b:1,door:1,n:'Porta'},23:{b:1,s:1,l:[104,'#ffb35a'],n:'Lampião'},24:{s:1,b:1,l:[140,'#ff9a45'],n:'Fogueira'},25:{s:1,b:1,n:'Cama'},26:{s:1,b:1,n:'Bancada'},27:{s:1,b:1,l:[70,'#ff8a3d'],n:'Forja'},28:{s:1,b:1,l:[60,'#c86bff'],n:'Altar de Riffs'},31:{s:1,exit:1,l:[90,'#dff5ee'],n:'Saída'},32:{s:1,seal:1,l:[40,'#ff5a6b'],n:'Selo sonoro'},33:{s:1,boss:1,l:[80,'#ff5a4e'],n:'Ídolo'},34:{s:1,chest:2,n:'Baú da cripta',l:[34,'#e0b654']},35:{s:1,cage:1,l:[50,'#ffd9a0'],n:'Prisioneiro'},36:{s:1,b:1,n:'Cerca'},37:{s:1,b:1,n:'Vaso'},38:{s:1,b:1,n:'Sino'},39:{s:1,b:1,n:'Estandarte'},99:{s:1,w:1,n:'Rocha'},41:{s:1,n:'Alaúde caído',hp:6,d:{madeira:[8,14],cristal:[1,3]},l:[50,'#b99af5']},42:{s:1,hp:2,d:{madeira:[1,2],cogumelo:[1,2]},n:'Toco'},43:{s:1,n:'Poço',well:1},44:{s:1,n:'Capela em ruína',chap:1,l:[110,'#ffb35a']}};
 const inDun=y=>y>=DY0-10;
 class World{
- constructor(meta){this.meta=meta;this.seed=meta.seed>>>0;this.ch=new Map();this.edits=meta.edits||{};this.dun=new Map();this.dirty=new Set()}
- biome(x,y){const d=Math.hypot(x,y);if(d<26)return 0;const s=this.seed,c=fbm(x/70,y/70,s+500);if(c>.635&&d>90)return 5;const t=fbm(x/85,y/85,s+100);if(t<.385)return 4;if(t>.61)return 3;const m=fbm(x/60,y/60,s+300);return m>.565?2:m<.49?0:1}
+ constructor(meta){this.meta=meta;this.seed=meta.seed>>>0;this.ch=new Map();this.edits=meta.edits||{};this.dun=new Map();this.dirty=new Set();this.gen=meta.gen||1;this.evil=this.evilOf()}
+ evilOf(){return this.gen==1||hash2(7,7,this.seed)<.5?'car':'cor'}
+ biome(x,y){const d=Math.hypot(x,y);if(d<26)return 0;const s=this.seed,c=fbm(x/70,y/70,s+500);if(c>.635&&d>90)return 5;const g2=this.gen>1;if(g2&&d>120&&fbm(x/70,y/70,s+730)>.655)return 9;const t=fbm(x/85,y/85,s+100);if(t<.385)return 4;if(t>(g2?.59:.61))return g2&&fbm(x/75,y/75,s+710)>.49?7:3;const m=fbm(x/60,y/60,s+300);if(m>.565)return 2;const b=m<.49?0:1;return g2&&d>38&&fbm(x/65,y/65,s+720)>.545?6:b}
  entrance(gx,gy){const s=this.seed;if(!gx&&!gy){const a=hash2(1,2,s)*TAU;return[Math.round(40+Math.cos(a)*24),Math.round(40+Math.sin(a)*24)]}return[gx*RC+12+Math.floor(hash2(gx,gy,s+41)*(RC-24)),gy*RC+12+Math.floor(hash2(gx,gy,s+42)*(RC-24))]}
  slotOrigin(gx,gy){return[gx*DS,DY0+(gy+200)*DS]}
  slotAt(x,y){return[Math.floor(x/DS),Math.floor((y-DY0)/DS)-200]}
  level(x,y){if(inDun(y)){const[gx,gy]=this.slotAt(x,y),e=this.entrance(gx,gy);return this.level(e[0],e[1])+1}return 1+Math.floor(Math.hypot(x,y)/55)+(this.meta.tier||0)*4}
  base(x,y){if(inDun(y))return this.dungeonTile(x,y);
-  const s=this.seed,b=this.biome(x,y),d=Math.hypot(x,y);const G5=[1,2,3,4,5,6][b];const h=fbm(x/24,y/24,s+900);
+  const s=this.seed,b=this.biome(x,y),d=Math.hypot(x,y);const G5=[1,2,3,4,5,this.evil=='cor'?13:6,9,10,1,12][b];const h=fbm(x/24,y/24,s+900);
   const gx=Math.floor(x/RC),gy=Math.floor(y/RC),e=this.entrance(gx,gy),ed=Math.max(Math.abs(x-e[0]),Math.abs(y-e[1]));
-  if(d>9&&ed>4&&h<(b==2?.4:b==3?.27:.325))return[0,0];
+  if(d>9&&ed>4&&h<(b==2?.4:b==3||b==7?.27:.325))return[0,0];
   if(ed<=4){if(!ed)return[G5,13];if(ed==3&&hash2(x,y,s+3)<.22)return[G5,15];if(ed==2&&hash2(x,y,s+3)<.12)return[G5,8];return[G5,0]}
   // ruinas com bau
   const rx=Math.floor(x/34),ry=Math.floor(y/34);if(hash2(rx,ry,s+60)<.45&&d>20){const cx=rx*34+10+Math.floor(hash2(rx,ry,s+61)*14),cy=ry*34+10+Math.floor(hash2(rx,ry,s+62)*14),q=Math.max(Math.abs(x-cx),Math.abs(y-cy));if(q<=4){if(!q)return[11,12];if(x==cx&&y==cy-2&&hash2(rx,ry,s+66)<.5)return[11,44];if(q==4){if(x==cx)return[11,0];return[11,hash2(x,y,s+63)<.5?21:hash2(x,y,s+64)<.25?14:0]}return[hash2(x,y,s+65)<.75?11:G5,0]}}
@@ -27,6 +28,9 @@ class World{
   else if(b==2){if(r<.055)o=2;else if(r>.965)o=11;else if(r>.95)o=7;else if(r>.942)o=5}
   else if(b==3){if(r<.03)o=8;else if(r<.04)o=2;else if(r>.978)o=14;else if(r>.96)o=5;else if(r>.945)o=3;else if(r>.94)o=15}
   else if(b==4){if(r<(f>.5?.13:.045))o=10;else if(r>.978)o=3;else if(r>.96)o=5;else if(r>.95&&r<.953)o=6}
+  else if(b==6){if(r<(f>.5?.12:.05))o=1;else if(r>.955)o=11;else if(r>.94)o=7;else if(r>.934)o=6;else if(r>.924)o=3}
+  else if(b==7){if(r<.05)o=63;else if(r<.056)o=6;else if(r>.978)o=5;else if(r>.962)o=4;else if(r>.945)o=3;else if(r>.94)o=8}
+  else if(b==9){if(r<(f>.52?.11:.03))o=1;else if(r>.97)o=7;else if(r>.964)o=6;else if(r>.955)o=3}
   else{if(r<.055)o=9;else if(r<.075)o=8;else if(r>.98)o=5;else if(r>.974)o=6}
   return[G5,o]}
  dungeon(gx,gy){const k=gx+','+gy;let D=this.dun.get(k);if(D)return D;const r=RNG(Math.floor(hash2(gx,gy,this.seed+777)*4e9)),N=4,RW=14,RH=13,W=N*RW+3,H=N*RH+3;const t=new Uint8Array(W*H).fill(99),at=(x,y,v)=>{t[y*W+x]=v};
@@ -41,7 +45,7 @@ class World{
   D={t,W,H,start:ctr(start),boss:ctr(boss),spawns,seed:Math.floor(hash2(gx,gy,this.seed+778)*1e6)+1};this.dun.set(k,D);return D}
  dungeonTile(x,y){const[gx,gy]=this.slotAt(x,y);if(gy<-200)return[8,99];const[ox,oy]=this.slotOrigin(gx,gy),D=this.dungeon(gx,gy),i=x-ox,j=y-oy;if(i>=D.W||j>=D.H)return[8,99];return[8,D.t[j*D.W+i]]}
  chunk(cx,cy){const k=cx+','+cy;let c=this.ch.get(k);if(c)return c;if(this.ch.size>420){for(const q of this.ch.keys()){this.ch.delete(q);if(this.ch.size<300)break}}c={g:new Uint8Array(256),o:new Uint8Array(256),t:new Uint8Array(256),img:null};for(let j=0;j<16;j++)for(let i=0;i<16;i++){const b=this.base(cx*16+i,cy*16+j);c.g[j*16+i]=b[0];c.o[j*16+i]=b[1]}
-  const e=this.edits[k];if(e)for(const i in e){if(e[i][0]!=null)c.g[i]=e[i][0];if(e[i][1]!=null)c.o[i]=e[i][1];if(e[i][2])c.t[i]=e[i][2]}this.ch.set(k,c);return c}
+  this.plague(c,cx,cy);const e=this.edits[k];if(e)for(const i in e){if(e[i][0]!=null)c.g[i]=e[i][0];if(e[i][1]!=null)c.o[i]=e[i][1];if(e[i][2])c.t[i]=e[i][2]}this.ch.set(k,c);return c}
  g(x,y){return this.chunk(x>>4,y>>4).g[(y&15)*16+(x&15)]}
  o(x,y){return this.chunk(x>>4,y>>4).o[(y&15)*16+(x&15)]}
  t(x,y){return this.chunk(x>>4,y>>4).t[(y&15)*16+(x&15)]}
