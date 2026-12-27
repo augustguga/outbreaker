@@ -9,6 +9,8 @@ const TEMAS={
  // ---- abertura e convivio
  // menu: re menor, passo de cavalgada, baixo grave; flauta na primeira parte, coro e harpa na segunda
  intro:{bpm:88,tom:50,modo:'menor',ac:[0,0,5,6,0,3,4,4,5,6,2,0,5,3,4,0],v:'sopro',v2:'voz',ar:'corda',bt:.62,gr:1,ch:1,ds:1,oit:1,mel:'0.1 4.1 4.1 5.1|4.3 2.1|5.1 4.1 2.1 3.1|1.3 1.1|0.1 4.1 4.1 7.1|6.1 5.1 3.2|4.1 3.1 1.1 2.1|1.3 -.1|7.2 9.1 7.1|8.2 6.1 8.1|9.1 8.1 6.1 4.1|7.3 4.1|7.1 7.1 9.1 11.1|10.1 9.1 7.2|8.1 6.1 5.1 4.1|7.4'},
+ // Refrao: danca de praca em re mixolidio, com sino na segunda parte
+ cidade:{vol:.75,bpm:104,tom:62,modo:'mixo',ac:[0,6,3,0,0,6,4,0,3,0,6,3,3,0,6,0],v:'sopro',v2:'sino',ar:'corda',bt:.5,gr:.35,ch:.6,ds:.8,mel:'4.1 4.1 2.1 4.1|5.1 4.1 2.2|3.1 5.1 7.1 5.1|4.3 2.1|0.1 2.1 4.1 2.1|1.1 3.1 5.1 3.1|4.1 3.1 2.1 1.1|0.4|5.2 7.2|4.1 2.1 4.2|6.1 5.1 4.1 3.1|5.3 -.1|5.1 7.1 9.1 7.1|7.1 4.1 2.2|1.1 2.1 3.1 1.1|0.4'},
  vila:{bpm:92,tom:60,modo:'maior',ac:[0,3,0,4,5,3,4,0],v:'sopro',ar:'corda',bt:.35,ch:.5,ds:.8,mel:'4.1 2.1 0.1 2.1|3.2 5.2|4.1 2.1 4.1 7.1|6.3 -.1|5.1 4.1 2.1 0.1|3.2 2.1 1.1|1.1 2.1 1.1 -1.1|0.3 -.1'},
  fogueira:{bpm:60,tom:55,modo:'dorico',ac:[0,3,0,6],v:'corda',ar:'corda',bt:0,ch:.7,ds:.7,mel:'0.2 2.1 3.1|5.3 3.1|4.2 2.2|1.2 0.2'},
  // ---- mundo
