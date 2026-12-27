@@ -45,6 +45,7 @@ function poseOf(n,s,front,o){const t=o.t,p=mk0();switch(n){
  case'play':{const bt=Math.sin(o.beat*Math.PI),k=Math.abs(bt),i=o.inst;p.h=.8+k*.75;p.hd=Math.sin(o.beat*TAU)*.045;p.hx=front?bt*.5:bt*.35;p.ln=front?bt*.02:.02+k*.03;p.fa=[front?-3:-2.9,0,0];p.fb=[front?3:2.9,-Math.max(0,Math.sin(o.beat*TAU))*.7,0];
   if(i!='d'){const q=s.str;if(front){p.ha=[.6,5.9+q*2.6];p.hb=[3.4+s.neck*.5,3.4-s.neck*.5]}else{p.hb=[1.6,6.4+q*2.6];p.ha=[7.4+s.neck*.6,3.4-s.neck*.4]}}
   else{const a=s.dl,b=s.dr;if(front){p.ha=[-1.2-a.x*.55,5.4-a.u*5];p.hb=[1.2+b.x*.55,5.4-b.u*5]}else{p.ha=[4+a.x*.4,4.6-a.u*5.4];p.hb=[4.6+b.x*.4,5-b.u*5.4]}}break}
+ case'monta':{const b=Math.sin(t*3+s.sd)*.25;p.h=9.2+b;p.hy=-b*.2;p.hd=Math.sin(t*1.1+s.sd)*.04;p.ln=.16;p.fa=[3.1,4.4,.35];p.fb=[4.2,4.8,.35];p.ha=[5.2,4.6];p.hb=[5.8,4];break}
  case'sit':{const b=Math.sin(t*1.9+s.sd),pl=o.playing,i=o.inst;p.h=9.4+b*.12-(o.lk-1)*0;p.hy=-b*.12;p.hd=Math.sin(t*.8+s.sd)*.05+(pl?Math.sin(o.beat*TAU)*.05:0);p.ln=front?0:-.04;if(front){p.fa=[-3.5,1.6,0];p.fb=[3.5,1.6,0];p.ha=[-2.6,6.6];p.hb=[2.6,6.6]}else{p.fa=[7.2,0,0];p.fb=[8,0,0];p.ha=[3.6,6.2];p.hb=[4,6.4]}if(pl){const q=poseOf('play',s,front,o);p.ha=q.ha;p.hb=q.hb}break}
  // aponta para a frente e manda a criatura
  case'ordem':{const b=Math.sin(t*9)*.25;p.h=1.1;p.ln=front?0:.12;p.fa=[front?-3:-3.8,0,0];p.fb=[front?3:3.6,0,0];p.hd=-.05;if(front){p.ha=[-2,8.4];p.hb=[3.2,-1.6+b]}else{p.hb=[8.6,-.6+b];p.ha=[-1.6,7.6]}break}

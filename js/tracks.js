@@ -1,6 +1,9 @@
 'use strict';
 /* ================= TRILHA: toca as partituras de musicas/lista.js e os sons de cada lugar ================= */
 const MELT=s=>s.split('|').map(b=>{let t=0;const o=[];for(const w of b.trim().split(/\s+/)){const m=w.match(/^(-?\d+|-)\.(\d+)$/);if(!m)continue;if(m[1]!='-')o.push([t,+m[1],+m[2]]);t+=+m[2]}return o});
+Object.assign(MODE,{harm:[0,2,3,5,7,8,11],dom:[0,1,4,5,7,8,10]});
+// batidas do baixo: tempo, duracao, forca, quinta
+const BAIXO={marcha:[[0,1.4,1],[1.5,.5,.6],[2,1.2,.9],[3.5,.5,.6,1]],galope:[[0,.7,1],[.75,.25,.5],[1,.8,.75],[2,.7,.95],[2.75,.25,.5],[3,.45,.8,1],[3.5,.45,.65]],lento:[[0,3,1],[3,.9,.55,1]],passo:[[0,.9,1],[2,.9,.75],[3,.7,.5,1]],pulso:[[0,.45,1],[.5,.45,.55],[1,.45,.7],[1.5,.45,.55],[2,.45,.95],[2.5,.45,.55],[3,.45,.7,1],[3.5,.45,.7]]};
 const Trk={k:'',ctx:null,t:0,bus:null,bar:0,nx:0,n:0,amb:0,
  // o navegador so libera som depois do primeiro toque; vale em qualquer tela
  init(){for(const k in TEMAS)TEMAS[k].m=MELT(TEMAS[k].mel);for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(!Au.ctx||Au.ctx.state=='suspended'&&!document.hidden)Au.init()},true)},
@@ -12,22 +15,18 @@ const Trk={k:'',ctx:null,t:0,bus:null,bar:0,nx:0,n:0,amb:0,
  // um compasso: chao harmonico, acompanhamento, melodia e percussao
  toca(T,t,i){const b=60/T.bpm,r=T.ac[i%T.ac.length],ac=[r,r+2,r+4].map(d=>this.g(T,d)),o=this.bus,L=T.m.length;
   if(T.ch)for(const m of ac){const c=Au.ctx,g=c.createGain(),l=c.createBiquadFilter(),q=c.createOscillator();q.type='triangle';q.frequency.value=f0(m);l.type='lowpass';l.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045*T.ch,t+b);g.gain.setValueAtTime(.045*T.ch,t+b*3);g.gain.linearRampToValueAtTime(0,t+b*4.4);q.connect(l);l.connect(g);g.connect(o);q.start(t);q.stop(t+b*4.5)}
-  if(T.gr){for(const[z,d,v]of[[0,1.3,1],[1.5,.45,.7],[2,.9,.9],[3,.45,.6],[3.5,.45,.75]])Au.voz('grave',ac[0]+(z==3?7:0),t+z*b,d*b,.24*v*T.gr,o);Au.osc('sine',f0(ac[0]-12),t,b*2.2,.3*T.gr,o)}
-  const bx=ac[0]-12<36?ac[0]:ac[0]-12;Au.pluck(bx,t,.3,1.8,o);if(T.bt>.5){Au.pluck(bx,t+b*1.5,.22,1,o);Au.pluck(bx+7,t+b*2.5,.2,1,o)}
+  // baixo marcado: corda grossa por cima, onda pura por baixo e um surdo de couro no mesmo golpe
+  if(T.gr){const R0=ac[0]>=48?ac[0]-12:ac[0],qt=this.g(T,r+4)-ac[0];for(const[z,d,v,q]of BAIXO[T.bp||'marcha']){const m=R0+(q?qt:0);Au.voz('grave',m+12,t+z*b,d*b,.2*v*T.gr,o);Au.osc('sine',f0(m<34?m+12:m),t+z*b,d*b*1.5,.3*v*T.gr,o);if(T.tk&&v>.55)Au.osc('sine',118,t+z*b,.34,.42*v*T.tk,o,44)}}
+  // coro grave sustentado
+  if(T.co)for(const m of[ac[0]>=54?ac[0]-12:ac[0],this.g(T,r+4)-(ac[0]>=54?12:0)])Au.voz('voz',m,t,b*3.8,.05*T.co,o);
+  if(T.tk){for(const[z,v]of[[2.5,.5],[3,.7],[3.5,.5],[3.75,.4]])if(i%4==3||z==3)Au.osc('sine',z==3.75?150:96,t+z*b,.3,.4*v*T.tk,o,46);if(i%8==0){Au.nz(t,1.6,.09*T.tk,'lowpass',420,o);Au.osc('sine',52,t,1.4,.34*T.tk,o,34)}}
+  const bx=ac[0]-12<36?ac[0]:ac[0]-12;Au.pluck(bx,t,.22,1.8,o);if(T.bt>.5){Au.pluck(bx,t+b*1.5,.22,1,o);Au.pluck(bx+7,t+b*2.5,.2,1,o)}
   const st=T.bt>.5?.5:T.bpm>74?.5:1,pt=[0,1,2,1,0,2,1,2];for(let k=0;k*st<4;k++){if(hash2(i,k,T.tom)<.22)continue;const m=ac[pt[k%8]]+(T.ar=='grave'?0:12),v=.1*(k%2?.7:1);if(T.ar=='corda')Au.pluck(m,t+k*st*b,v*1.2,1.3,o);else Au.voz(T.ar,m,t+k*st*b,st*b*.8,v*.55,o)}
   // a melodia entra por frases de 4 compassos; no tempo forte, encosta na nota do acorde
   if(i%4==0)this.sg=i<4&&T.ds>.7||Math.random()<T.ds;if(this.sg)for(const[s,d,n]of T.m[i%L]){let q=d;if(s%2==0){const c=[r,r+2,r+4].map(z=>z+7*Math.round((d-z)/7)).sort((a,z)=>Math.abs(a-d)-Math.abs(z-d))[0];if(Math.abs(c-d)<=1)q=c}const B=T.v2&&i%L>=L/2,m=this.g(T,q)+(T.tom<54?12:0);Au.voz(B?T.v2:T.v,m,t+s*b,n*b*.9,B?.2:.18,o);if(B)Au.pluck(m+12,t+s*b,.16,1.4,o)}
   if(T.bt){const v=T.bt;Au.drum('bd',t,.5*v,o);if(v>.25)Au.drum('bd',t+b*2,.45*v,o);if(v>.5){Au.drum('sn',t+b,.4*v,o);Au.drum('sn',t+b*3,.42*v,o);for(let k=0;k<8;k++)Au.drum('hh',t+k*b/2,.28*v*(k%2?.6:1),o)}else if(v>.2)Au.drum('tm',t+b*3,.25*v,o)}
   return t+b*4},
- // sons do lugar: curtos, sorteados e so quando fazem sentido ali
- lugar(){const t=Au.t,o=Au.amb.fx||(Au.amb.fx=(()=>{const g=Au.ctx.createGain();g.gain.value=.5;g.connect(Au.sfx);g.connect(Au.rev);return g})()),b=inDun(P.y>>4)?-1:W.biome(P.x>>4,P.y>>4),n=night(),r=Math.random(),ag=[-3,0,3].some(i=>W.g((P.x>>4)+i,(P.y>>4)+i)==0);
-  if(b<0){if(r<.4)Au.osc('sine',rnd(900,1500),t,.16,.07,o,rnd(500,700));else if(r<.5)Au.nz(t,1.4,.05,'bandpass',300,o,3);return}
-  if(LT.some(l=>l[4]==24&&Math.hypot(l[0]-P.x,l[1]-P.y)<90))for(let i=0;i<4;i++)Au.nz(t+Math.random(),.025,rnd(.05,.16),'bandpass',rnd(1200,3800),o,2);
-  if(ag&&r<.6)Au.nz(t,.9,.05,'bandpass',rnd(420,900),o,1.4);
-  if(n>.5&&[0,1,2,6].includes(b)){if(r<.55)for(let i=0;i<5;i++)Au.osc('sine',4300+b*160,t+i*.07,.04,.022,o)}
-  else if(n<.4&&rainA<.3){if([0,6,9].includes(b)&&r<.3){const f=rnd(1800,3000);for(let i=0;i<3;i++)Au.osc('sine',f*(1+i*.12),t+i*.13,.09,.035,o,f*(1.2+i*.1))}else if(b==2&&r<.35)Au.osc('sawtooth',rnd(90,130),t,.3,.05,o,70);else if((b==3||b==4)&&r<.4)Au.nz(t,2,.06,'bandpass',rnd(300,600),o,1);else if(b==7&&r<.3)Au.voz('vidro',pick([78,81,85]),t,.8,.05,o);else if(b==5&&r<.4)Au.osc('sine',52,t,.5,.12,o,38)}},
  tick(dt){if(!Au.ctx||Au.ctx.state!='running')return;const mudo=R.on;this.t-=dt;
   if(this.t<0){this.t=.7;const k=this.want();if(k!=this.k){const ja=!this.k||this.ctx||k=='intro'||['intro','combate','chefe','captura'].includes(this.k);if(ja||this.nk==k&&++this.n>3){this.n=0;this.nk=null;this.troca(k)}else if(this.nk!=k){this.nk=k;this.n=0}}else this.nk=null}
   if(!this.bus)return;const g=this.bus.gain;if(mudo!=this.mu){this.mu=mudo;g.cancelScheduledValues(Au.t);g.setTargetAtTime(mudo?0:1,Au.t,mudo?.08:.5)}
-  if(mudo){this.nx=Au.t+.5;return}if(this.nx<Au.t-.3)this.nx=Au.t+.1;if(this.nx<Au.t+.4)this.nx=this.toca(TEMAS[this.k],this.nx,this.bar++);
-  if(running&&!D&&(this.amb-=dt)<0){this.amb=rnd(.9,2.4);this.lugar()}}};
+  if(mudo){this.nx=Au.t+.5;return}if(this.nx<Au.t-.3)this.nx=Au.t+.1;if(this.nx<Au.t+.4)this.nx=this.toca(TEMAS[this.k],this.nx,this.bar++);}};
