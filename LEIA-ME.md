@@ -49,10 +49,16 @@ Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão,
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
 - As cinco abrem o Portão de Vésper, na praça da cidade. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
-## Os Tubos (DREADPIPE)
-A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só quatro tipos de item. Lá dentro mora um monstro que não dá para vencer nos corredores: ele puxa o ar, grita e corre. Esconda-se (Z) durante o grito e não se mexa nem toque nada enquanto ele passa. Quem é pego vai para uma cela, e o parceiro solta tocando na grade. Cada captura apaga uma vela: 6 em dupla, 4 sozinho.
-Quatro etapas: partitura e tubos, fole e alavanca, pergunta e resposta nos dois altares, e o salão. A luta é uma canção com partes; tocar bem acende camadas da banda.
+## DIRGEPIPE, a primeira casa refeita
+A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só quatro tipos de item. A casa ensina a música do monstro, um trecho por sala:
+1. Folha na sala do oeste: o verso, lento e depois no tempo.
+2. Quatro tubos no leste: os acordes do verso (Am, F, Dm, Em), treinando a troca. Na bateria, a levada.
+3. Fole: a subida, que acelera enquanto alguém passa pela grade.
+4. Altares: o refrão. Metade aprendida, metade de ouvido.
+5. Órgão: o solo, sem perigo por perto. Depois, a música inteira.
+Nota errada faz barulho, e barulho demais traz o monstro. Tocando limpo, ele passa por você. Se ele pegar, tem luta: 8 compassos com o que você já treinou, começando pelo que você toca pior, mais lento. Ganhou, ele recua. Perdeu, uma vela se apaga e você volta para a última sala resolvida. Velas: 6 em dupla, 4 sozinho.
 Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
+As outras três casas agora se chamam ECHOMAW, DRUMHIDE e HYPNOGOAT, e ainda usam as regras antigas.
 
 ## Versão 25: a caçada
 - História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Ulric Stein ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
@@ -63,6 +69,10 @@ Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v29
+- DIRGEPIPE (antes, os Tubos) sem prisão: cada sala ensina um trecho da música do monstro, e ser pego vira luta (`js/pipe.js`, `js/dread.js`).
+- As casas ganharam nomes: DIRGEPIPE, ECHOMAW, DRUMHIDE e HYPNOGOAT. O monstro tem o nome da casa.
 
 ## O que mudou na v28
 - Cada um dos 60 monstros comuns tem um arranjo próprio (`js/arranjos.js`): refrão, contracanto, baixo, levada, desenho repetido e um jeito de tocar. A banda inteira entra no primeiro compasso, mesmo contra os fracos (`js/trupe.js`). Quem joga continua tocando poucas notas.
@@ -104,7 +114,7 @@ A trilha é original. As músicas do mundo são gravadas pelos programas de `fer
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
 
 ## Ajustes e testes
-Teste dos Tubos: `node testes/dread.js` (com `mapa` no fim, desenha a planta).
+Teste de DIRGEPIPE: `node testes/dread.js` (com `mapa` no fim, desenha a planta).
 Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Testes, com Node: `node testes/duelo.js`, e também `chefes`, `solos`, `musica`, `cripta`, `banda`, `conteudo`, `save`, `susto` e `som`.
 
 Projeto de estudo, sem fins comerciais. Fontes Jersey 10 e 15: licença OFL. Biblioteca supabase-js: licença MIT.
