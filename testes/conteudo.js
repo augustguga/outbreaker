@@ -16,4 +16,13 @@ const LO=G('LORE');t('14 inscricoes',LO.length==14);t('inscricoes sem repetir e 
 const cen=G('Object.keys(Cena)');t('cenas dos finais existem',Object.values(G('FIMS')).every(f=>f.l.every(l=>cen.includes(l.f))));t('mercado vende so o que existe',G('LOJA').every(l=>ITEM[l[0]]||/^o\d+$/.test(l[0]))&&Object.keys(G('VAL')).every(k=>ITEM[k]));
 // violino fora
 t('sem violino',!/violino/i.test(fs.readFileSync(R+'js/data.js','utf8').replace(/Violino','Violão/g,''))&&G('Object.keys(INM)').sort().join()=='a,d,g,u');
+// jeitos, repertorio e aparencia
+const J=G('JEITO'),JT=G('JT');t('todo monstro comum tem jeito',com.every(k=>J[k]&&JT[J[k][0]]));t('jeitos explicam como agir e lidar',Object.values(J).every(j=>j[2].length>20&&j[3].length>12));
+const PT=G('PART');t('16 partituras',Object.keys(PT).length==16);for(const k in PT)t('partitura fecha 16 passos: '+k,PT[k].mel.every(b=>b.split(' ').reduce((a,w)=>a+ +w.split('.')[1],0)==16)&&PT[k].ch.length==PT[k].mel.length);
+const hum=G('humor'),V=G('VJ');t('8 viajantes com partitura propria',V.length==8&&V.every(v=>PT[v.pt]));t('todo humor tem musica',['alegre','calma','valente','saudade','sombria'].every(h=>h=='sombria'||Object.keys(PT).some(k=>hum('pt_'+k)==h)));
+const PC=G('PECAS');for(const k of PC)t('peca gravada existe: '+k,fs.existsSync(R+'musicas/pecas/'+k+'.mp3'));
+const HD=G('HEADS'),RS=G('ROSTOS');t('20 rostos com 3 vistas',RS.length==20&&RS.every(k=>['d','r','u'].every(v=>HD[k+v]&&HD[k+v].length==9)));t('look invalido nao quebra',G("heroKey({k:'zzz',v:[99,'x',null]},'g')")[0]=='@');
+// obras, cenas e treino
+const OB=G('OBRA');for(const k in OB){t('obra pede o que existe: '+k,OB[k].m.length==3&&OB[k].e.length==3&&OB[k].d.length==3&&OB[k].m.every(m=>Object.keys(m).every(q=>ITEM[q])));t('obra fica mais cara: '+k,OB[k].e[0]<OB[k].e[1]&&OB[k].e[1]<OB[k].e[2])}
+const CC=G('CENAC');for(const k in CC)t('cena existe: '+k,CC[k].every(q=>q.i?fs.existsSync(R+'assets/fundos/'+q.i+'.webp'):cen.includes(q.f)));for(const k in G('TREI'))t('treino da um bonus que existe: '+k,G('BUFN')[G('TREI')[k][2]]);
 if(require.main===module)fim('conteudo');
