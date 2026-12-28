@@ -1,4 +1,4 @@
-// DREADPIPE: planta, relogio, regra do grito, puzzles, forma da luta: node testes/dread.js
+// GRAVELUNG: planta, relogio, regra do grito, puzzles, forma da luta: node testes/dread.js
 const{t,fim}=require('./base');const G=require('../js/dread.js'),{DP}=G,D=G.plantaD(),at=(x,y)=>D.t[y*DP.W+x];
 const mundo=(s,fole)=>{const g=G.gradesD(s,fole),ab=new Set();for(const k in DP.G)if(!g[k])for(const p of DP.G[k])ab.add(p+'');return(x,y)=>x>=0&&y>=0&&x<DP.W&&y<DP.H&&(at(x,y)===0||ab.has(x+','+y))};
 const anda=(L,a)=>{const v=new Set([a+'']),f=[a];while(f.length){const[x,y]=f.pop();for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=[x+i,y+j];if(v.has(k+'')||!L(...k))continue;v.add(k+'');f.push(k)}}return v},perto=(v,[x,y])=>[[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>v.has((x+i)+','+(y+j)));
