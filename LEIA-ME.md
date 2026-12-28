@@ -40,26 +40,36 @@ Tocar à noite, sentado na fogueira, dá um bônus que vale até o fim do dia se
 Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão, Névoa, Horda, Alguém toca ao longe, O Regente, Chuva Negra, Caixa caída e Eclipse. Além deles, a Noite Muda e a Lua de Sangue. As regras ficam no Caderno (N).
 
 ## Mundo
-- Refrão, a cidade: siga a estrada de pedra. Cura, mercado, pousada, luthier, pedidos diários e a Mestra Fermata, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
+- A cidade (o nome é sorteado): siga a estrada de pedra. Cura, mercado, pousada, luthier, pedidos diários e a Madre Aldara, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
 - Portas cantantes: ouça dois compassos e repita de memória. Círculos de pedras: o totem mostra a ordem. Flores-sino: pedem música calma, uma vez por dia.
 
 ## Criptas, relíquias e o fim
 - Guardas fazem ronda entre as salas e dão alarme. O selo do chefe pede uma frase, uma frase de memória ou duas cordas afinadas antes.
 - Em banda, escolha um papel (O): Escudo, Batedor, Voz ou Alento.
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
-- As cinco abrem o Portão de Vésper, na praça de Refrão. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
+- As cinco abrem o Portão de Vésper, na praça da cidade. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
 ## Os Tubos (DREADPIPE)
-A porta cercada de tubos fica na praça de Refrão, ao lado do Portão. Leve só quatro tipos de item. Lá dentro mora um monstro que não dá para vencer nos corredores: ele puxa o ar, grita e corre. Esconda-se (Z) durante o grito e não se mexa nem toque nada enquanto ele passa. Quem é pego vai para uma cela, e o parceiro solta tocando na grade. Cada captura apaga uma vela: 6 em dupla, 4 sozinho.
+A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só quatro tipos de item. Lá dentro mora um monstro que não dá para vencer nos corredores: ele puxa o ar, grita e corre. Esconda-se (Z) durante o grito e não se mexa nem toque nada enquanto ele passa. Quem é pego vai para uma cela, e o parceiro solta tocando na grade. Cada captura apaga uma vela: 6 em dupla, 4 sozinho.
 Quatro etapas: partitura e tubos, fole e alavanca, pergunta e resposta nos dois altares, e o salão. A luta é uma canção com partes; tocar bem acende camadas da banda.
 Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
 
+## Versão 25: a caçada
+- História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Osric Breu ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
+- Quatro sentidos: cada criatura acha você por audição, faro, mente ou visão. O Caderno (N) diz qual e como despistar. Dados em `js/caca.js`.
+- Luz segura as criaturas comuns. As épicas, quando estão caçando, só param em refúgio completo, torre de luz, casa fechada ou cidade.
+- "Sendo caçado" aparece nas condições, com coração, bordas da tela e som abafado. Regulável nos Ajustes.
+- Z esconde na moita e mergulha na água (com ar contado). Manto de folhas: 6 fibras.
+- Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
+- As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
+- Teste novo: `node testes/aguas.js`.
+
 ## Teclas
-WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
+WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde ou mergulha, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
 I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
 
 ## Trilha sonora
-A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, Refrão, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
+A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, cidade, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
 
 ## Engrenagem
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
