@@ -64,6 +64,13 @@ Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v28
+- Cada um dos 60 monstros comuns tem um arranjo próprio (`js/arranjos.js`): refrão, contracanto, baixo, levada, desenho repetido e um jeito de tocar. A banda inteira entra no primeiro compasso, mesmo contra os fracos (`js/trupe.js`). Quem joga continua tocando poucas notas.
+- A luta muda de seção quando o monstro se fere, a banda responde a cada acerto, tropeça no erro e fecha a música no golpe da vitória.
+- 18 instrumentos novos: cravo, viela, kalimba, koto, sitar, ocarina, fagote, trombone e outros (`musicas/folk.mp3`, gerado por `ferramentas/musica/folk.py`). No gráfico leve o jogo usa os sons sintetizados.
+- Cada monstro ataca e se transforma do seu jeito (`js/bizarro.js`). No poder dele o corpo muda pela metade. Perto da morte, muda de vez, e a tela muda junto, por trás das notas.
+- Testes: `node testes/arranjos.js` e `node testes/bizarro.js`.
+
 ## O que mudou na v27
 - O guia agora se chama Ulric Stein.
 - Tocar pelo microfone, sem cabo (`js/microfone.js`): P, Usar o microfone. Mede o quarto, a caixa de som e a força da sua mão, e ajusta sozinho. Lembra a escolha e religa ao entrar. Teste: `node testes/microfone.js`.
