@@ -10,7 +10,7 @@ const Est={
  rock(x){const{t,b,i,ac,o,f}=x,r=this.bx(ac),q=i%4,seco=x.sec==3,D=(k,z,v)=>Au.drum(k,t+z*b,v*f,o);
   const G=[[0,.5,0],[.5,.25,1],[.75,.25,1],[1,.5,1],[1.5,.5,0],[2,.25,1],[2.25,.25,1],[2.5,.5,0],[3,.5,1],[3.5,.5,0]],H=[[0,1.5,0],[1.5,.5,1],[2,1,0],[3,.5,1],[3.5,.5,1]];
   for(const[z,d,a]of(x.sec%2?H:G))if(!seco||z<2)this.guita(r+(q==3&&z>=3?(z>3?3:1):0)+(r<40?0:0),t+z*b,d*b*.94,a?.16*f:.2*f,o,a);
-  for(const z of[0,1.5,2,3.5])Au.osc('triangle',f0(r),t+z*b,.5*b,.3*f,o);
+  for(const z of[0,1.5,2,3.5])Au.osc('triangle',f0(r),t+z*b,.6*b,.6*f,o);
   if(seco){D('bd',0,.7);D('hh',1,.4);D('hh',2,.4);D('hh',3,.4);return}
   const K=[[0,1.5,2],[0,.75,2,2.5],[0,1.5,2.25,2.5],[0,.5,2,2.5]][q];for(const z of K)D('bd',z,.8);D('sn',1,.75);D('sn',3,.8);for(let k=0;k<8;k++)D('hh',k/2,k%2?.3:.5);if(x.sec==2)for(let k=0;k<8;k++)D('bd',k/2+.25,.4);if(!(i%8))D('cy',0,.7);if(i%8==7)for(let k=0;k<4;k++)D(k<2?'sn':'tm',3+k/4,.6)},
  medieval(x){const{t,b,i,ac,o,f}=x,r=this.bx(ac);
@@ -30,7 +30,7 @@ const Est={
   const h=hash2(i,5,23);if(h<.34)Au.pluck(ac[1]+13,t+b*(1+h*4),.16*f,2.4,o);else if(h<.5)for(let k=0;k<6;k++)Au.nz(t+b*2+k*.07,.04,.05*f,'bandpass',900+k*260,o,9);else if(h<.62)Au.voz('voz',r+25,t+b*2,b*1.8,.05*f,o);
   if(i%8==7){Au.nz(t+b*2,b*2,.12*f,'bandpass',700,o,3);Au.osc('sine',44,t+b*3.9,1.2,.6*f,o,30)}}};
 // nivel de cada estilo, medido com o som pronto, para nenhum gritar mais que o outro
-const NIVF={epico:.62,rock:.52,medieval:1.3,lofi:1.2,horror:1.25};
+const NIVF={epico:1.15,rock:.85,medieval:1.3,lofi:1.2,horror:1.25};
 const NIV={epico:.55,rock:.5,medieval:1.7,lofi:1.5,horror:1.25};
 // estilo da luta: comeca pela cara do bicho, vira guerra quando ele se fere e rock no desespero
 const EST_VOZ={sino:'horror',vidro:'horror',voz:'horror',grave:'horror',corda:'medieval',sopro:'medieval',osso:'medieval'};

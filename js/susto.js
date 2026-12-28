@@ -22,7 +22,7 @@ function rosto(k,o={}){if(PF.susto<2||!cvS.hidden)return false;const im=pedeR(ca
   const g=x.createRadialGradient(w/2,h/2,h*.3,w/2,h/2,Math.max(w,h)*.62);g.addColorStop(0,'rgba(5,2,8,0)');g.addColorStop(1,'rgba(5,2,8,.92)');x.fillStyle=g;x.fillRect(0,0,w,h);x.globalAlpha=1};q();return true}
 // golpe de som: pancada grave, cordas em cacho subindo e a garganta do proprio bicho
 function grito(k){const t=Au.t;if(!Au.ctx)return;grunhe({k,x:P.x,y:P.y},'grito',{perto:1,v:1.25});Est.taiko(t,1,Au.sfx,120);Au.osc('sine',62,t,1.1,.8,Au.sfx,26);for(const m of[74,75,77,78,80])Est.massa([m],t,.5,.06,Au.sfx,{at:.012,so:.5,ab:[1800,6000,2400],n:1});Au.nz(t,.5,.34,'bandpass',2600,Au.sfx,.7)}
-const paraS=(x,y,f)=>{const c=Au.ctx,p=c.createStereoPanner?c.createStereoPanner():c.createGain();if(p.pan)p.pan.value=clamp((x-P.x)/90,-.95,.95);p.connect(Au.sfx);f(p);setTimeout(()=>p.disconnect(),4000)};
+const paraS=(x,y,f)=>{const p=Au.ctx.createGain(),e=espaco(P.x+(x-P.x)*1.4,P.y+(y-P.y)*1.4,Au.sfx);p.connect(e);f(p);setTimeout(()=>e.disconnect(),4000)};
 function susLeve(k){SUS.ult=tick;SUS.medo*=.55;const t=Au.t;if(k=='vulto'){// alguem parado na beirada da luz, olhando
   const a0=Math.atan2(P.vy||rnd(-1,1),P.vx||rnd(-1,1));for(let i=0;i<14;i++){const a=a0+rnd(-1.1,1.1),r=rnd(88,120),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r*.75;if(!W.solid(x>>4,y>>4)){SUS.v={x,y,k:pick(CARAS),t:0,som:0};pede([SUS.v.k]);return true}}return false}
  if(k=='passos'){SUS.pas={t:9,n:.4,q:0};return true}
@@ -38,7 +38,7 @@ function sustoTick(dt){if(SUS.t0==null)SUS.t0=tick;if(!SUS.ped&&PF.susto>1&&tick
  // o vulto some quando voce chega perto, ou quando pisca
  const v=SUS.v;if(v){v.t+=dt;const q=Math.hypot(v.x-P.x,v.y-P.y);if(!v.som&&v.t>.5){v.som=1;grunhe({k:v.k,x:v.x,y:v.y},'sopro',{v:1.2})}if(q<62||v.t>4.2||D){if(!D)Au.nz(Au.t,.5,.2,'bandpass',600,Au.sfx,1.4);for(let i=0;i<12;i++)parts.push({x:v.x+rnd(-7,7),y:v.y-rnd(4,34),vx:rnd(-8,8),vy:rnd(-16,-4),c:'#0c0716',l:rnd(.4,.9),g:0});SUS.v=null}}
  // passos que andam junto e param um pouco depois
- const s=SUS.pas;if(s){s.t-=dt;if(s.t<0||D||cac)SUS.pas=null;else if((s.n-=dt)<0){if(P.mv||s.q>0){if(P.mv)s.q=2;else s.q--;s.n=P.mv?.36:.5;const a=Math.atan2(-(P.vy||1),-(P.vx||0));paraS(P.x+Math.cos(a)*70,P.y,p=>{Au.nz(Au.t,.07,.2,'lowpass',620,p);Au.osc('sine',84,Au.t,.09,.16,p,46)})}else s.n=.12}}}
+ const s=SUS.pas;if(s){s.t-=dt;if(s.t<0||D||cac)SUS.pas=null;else if((s.n-=dt)<0){if(P.mv||s.q>0){if(P.mv)s.q=2;else s.q--;s.n=P.mv?.36:.5;const a=Math.atan2(-(P.vy||1),-(P.vx||0));paraS(P.x+Math.cos(a)*70,P.y+Math.sin(a)*70,p=>{Au.nz(Au.t,.07,.26,'lowpass',900,p);Au.osc('sine',84,Au.t,.09,.16,p,46)})}else s.n=.12}}}
 function apagaS(){if(P.toc&&!temR(P.d,'lanterna')&&Math.random()<.5)apaga('A tocha se apagou sozinha')}
 {const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);sustoTick(dt)};
  // quem alcanca voce sem ser notado aparece de cara; esconderijo descoberto tambem
