@@ -9,7 +9,7 @@ const ABX=()=>[
  [[1,'O último continuou tocando.'],[5,'Alguma coisa respondeu. Quase igual.']],
  [[.8,'Lá em cima, os bichos pararam para escutar.'],[6.6,'Depois, mudaram.']],
  [[.8,'Uma vila inteira caiu antes do amanhecer.'],[5.4,'Um homem tirou uma criança do fogo. Ele não tinha pressa nenhuma.']],
- [[.8,'Osric Breu criou essa criança e ensinou tudo o que sabia.'],[5.6,'“As canções antigas ferem o que está corrompido. Aprenda todas.”']],
+ [[.8,'Ulric Stein criou essa criança e ensinou tudo o que sabia.'],[5.6,'“As canções antigas ferem o que está corrompido. Aprenda todas.”']],
  [[.8,'Hoje, '+P.name+' tem um instrumento, uma tocha e a noite pela frente.'],[5.2,'Não deixe a luz morrer.']]];
 // pinturas: quando existem, entram no lugar do desenho de codigo (assets/abertura/1.webp ...)
 const ABIMG=new Set([]),abIm={};

@@ -61,8 +61,8 @@ ESTD.garra='...........|.#...#...#.|.#...#...#.|.##..##..##|.##..##..##|..#...#.
 /* ---------- O Velador: acha cabeças cansadas ---------- */
 EVS.velador={n:2,l:3,d:70,p:.8,nome:'O Velador',c:'#d0a0ff',r:'Ele não vê e não ouve: procura cabeças cansadas. Deixe a lucidez acima de 50 com luz, tônico ou música, e ele passa reto.'};
 EVF.velador=function(e,dt){const m=e.m;if(!m)return;const d=Math.hypot(m.x-P.x,m.y-P.y),s=P.d.san;if(e.t<9){m.al=0;m.viu=0;const a=Math.atan2(m.y-P.y,m.x-P.x)+.4;m.alvo=[P.x+Math.cos(a)*215,P.y+Math.sin(a)*180];m.rastro=0;return}
- // desvia de Osric. Sempre. Quem repara, repara
- const o=npcs.find(n=>n.k=='maestro');if(o&&Math.hypot(o.x-m.x,o.y-m.y)<170){const a=Math.atan2(m.y-o.y,m.x-o.x);m.alvo=[m.x+Math.cos(a)*120,m.y+Math.sin(a)*120];m.rastro=0;m.viu=0;m.al=0;if(!P.d.vdO){P.d.vdO=1;UI.toast('O Velador parou e deu a volta. Ele não chega perto de Osric.','#d0a0ff')}return}
+ // desvia de Ulric. Sempre. Quem repara, repara
+ const o=npcs.find(n=>n.k=='maestro');if(o&&Math.hypot(o.x-m.x,o.y-m.y)<170){const a=Math.atan2(m.y-o.y,m.x-o.x);m.alvo=[m.x+Math.cos(a)*120,m.y+Math.sin(a)*120];m.rastro=0;m.viu=0;m.al=0;if(!P.d.vdO){P.d.vdO=1;UI.toast('O Velador parou e deu a volta. Ele não chega perto de Ulric.','#d0a0ff')}return}
  if((e.f=(e.f??1)-dt)<0){e.f=4.2;ondas.push({x:m.x,y:m.y-20,r:300,t0:tick,c:'#d0a0ff',al:.55});Au.voz('voz',s<50?50:45,Au.t,1.6,clamp(.34-d/1200,.06,.3),Au.rev);if(s<50){const z=clamp((s-10)*1.6,6,60);m.alvo=[P.x+rnd(-z,z),P.y+rnd(-z,z)];m.rastro=1;m.calma=0;if(!e.av){e.av=1;UI.toast('Ele achou a sua cabeça. Suba a lucidez.','#d0a0ff')}}else{const a=Math.random()*TAU,r=rnd(110,240);m.alvo=[P.x+Math.cos(a)*r,P.y+Math.sin(a)*r];m.rastro=0}}
  if(d<110&&s>18&&!P.safe&&!lit(P.x,P.y))P.d.san-=dt*2.2;m.al=d<30&&s<50?Math.min(1.2,(m.al||0)+dt*2):0;m.viu=d<34&&s<50?1:0;if(m.viu)m.st='caca';else if(m.st=='caca')m.st='';
  if(s>=50&&(e.ok=(e.ok||0)+dt)>16)return evFim(1,'O Velador foi procurar outra cabeça'),1;if(d<17&&s<50){startDuel(m,{pego:1});return 1}};

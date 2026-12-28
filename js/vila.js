@@ -3,7 +3,7 @@
    Quem mora aqui e o que pode acontecer esta em povo.js. O estado fica em WM.data.vl e vale para a dupla */
 for(const[k]of[...PVM,['v0']])for(const c of[0,1]){const b={v0:'n4',v1:'n1',v2:'n6',v3:'n7',v4:'n9',v5:'n5',v6:'n3',v8:'n8',v9:'g2',v10:'d3',v11:'d1',v12:'g0',v13:'g3'}[k];CHR['$'+k+c]={...CHR[b],n:'',hs:1.18,lk:1.06,base:b}}
 let POV=[],POVW=null;const horaV=()=>(WM.data.time*24+6)%24,mora=id=>POV.find(q=>q.id==id),moraN=id=>(mora(id)||{pn:'Alguém'}).pn,moraK=id=>(mora(id)||{k:'$v00'}).k;
-const ALD={id:'fermata',g:'f',pn:'Madre Aldara',ap:'',n:'Madre Aldara',of:'Guardiã da capela',ok:'capela',fz:'reza',k:'$v00',jt:'devoto',sv:'arena',de:'que Vésper acorde enquanto ela ainda está viva',me:'de quem vai acordar junto',se:'Escondeu o menino da torre por três dias, quando ele fugiu de Osric. Depois ele quis descer.',la:[]};
+const ALD={id:'fermata',g:'f',pn:'Madre Aldara',ap:'',n:'Madre Aldara',of:'Guardiã da capela',ok:'capela',fz:'reza',k:'$v00',jt:'devoto',sv:'arena',de:'que Vésper acorde enquanto ela ainda está viva',me:'de quem vai acordar junto',se:'Escondeu o menino da torre por três dias, quando ele fugiu de Ulric. Depois ele quis descer.',la:[]};
 /* ---------- estado ---------- */
 const VL=()=>{const m=WM.data;return m.vl||(m.vl={r:0,pv:{},cs:[],ft:{},nx:0,ix:0,tu:[],dia:m.day,fl:{}})},pvS=id=>{const v=VL();return v.pv[id]||(v.pv[id]={a:0,mem:[],st:0,gx:0})},vivo=q=>pvS(q.id).st==0;
 const vlSalva=()=>{const v=VL();v.r++;Net.send('vl',{r:v.r,v});if(Net.host()||!Net.list().length)save()};

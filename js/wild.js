@@ -43,9 +43,9 @@ const LORE=[
  ['Terra doente','A terra também adoeceu. Umas regiões sangram, outras apodrecem. No meio de cada uma há um coração. Faça-o parar, e o capim volta.'],
  ['O chão branco','Os monges queimaram um vale inteiro para que nada escuro entrasse. Nada entrou. Eles também não saíram.'],
  ['A regra da luz','Os pequenos têm medo do fogo. Os grandes aprenderam a atravessar. Se um grande vier, feche a porta. Não perca tempo com a vela.'],
- ['O menino da torre','Osric trouxe um menino e o ensinou numa torre, de porta fechada. O menino aprendia depressa. Um dia parou de tocar e não quis dizer por quê.'],
+ ['O menino da torre','Ulric trouxe um menino e o ensinou numa torre, de porta fechada. O menino aprendia depressa. Um dia parou de tocar e não quis dizer por quê.'],
  ['Carta sem remetente','“Vou trancar por dentro. Se ele mandar outro aluno, assustem o aluno. Se não adiantar, peçam desculpa por mim.”'],
- ['Conta de estalagem','Hóspede: O. Breu. Quarenta noites. Cama: sem uso. Velas: nenhuma. Pagou adiantado e não pediu o troco.'],
+ ['Conta de estalagem','Hóspede: U. Stein. Quarenta noites. Cama: sem uso. Velas: nenhuma. Pagou adiantado e não pediu o troco.'],
  ['A última linha','Só canção viva abre o Portão. Quem toca não precisa tocar bem. Precisa estar vivo.']];
 function readLore(x,y){const d=P.d,i=Math.floor(hash2(x,y,WM.seed%9973)*LORE.length);let j=i;for(let q=0;q<LORE.length&&d.lore.includes(j);q++)j=(j+1)%LORE.length;if(d.lread[x+','+y]!=null)j=d.lread[x+','+y];else{d.lread[x+','+y]=j;if(!d.lore.includes(j)){d.lore.push(j);addXp(25);if(d.lore.length%4==0)ganhaRuna('inscrição')}}UI.dialog(LORE[j][0],LORE[j][1],'Inscrição '+(d.lore.indexOf(j)+1)+' de '+LORE.length+'. Fica guardada no Caderno (N).',[],null)}
 /* ---------- regra noturna de cada bioma ---------- */
