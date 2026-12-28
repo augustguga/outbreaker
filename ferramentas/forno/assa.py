@@ -1,4 +1,4 @@
-import sys,os,json,numpy as np;from PIL import Image;from multiprocessing import Pool;from bichos4 import B as B4;from bichos5 import B as B5;B={**B4,**B5};from prova import quadro
+import sys,os,json,numpy as np;from PIL import Image;from multiprocessing import Pool;from bichos4 import B as B4;from bichos5 import B as B5;from bichos6 import B as B6;B={**B4,**B5,**B6};from prova import quadro
 AN=[('idle',6),('walk',8),('atk',7),('dor',1),('morte',5)];OUT=sys.argv[1]
 def faz(k):
     b=B[k];F=[]
