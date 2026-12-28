@@ -152,3 +152,14 @@ h4{margin:14px 0 6px;font-weight:400;font-size:19px;color:var(--amb)}h4:first-ch
 i[data-bs]{width:76px;height:76px;flex:none}.rep{margin-bottom:8px}
 
 #susto{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
+
+.dpm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}.dpm div{background:rgba(8,14,20,.6);border:1px solid rgba(90,255,216,.25);border-radius:10px;padding:10px 12px;font-size:18px;line-height:1.2}.dpm i{display:block;font-style:normal;font-size:26px;color:#5affd8}
+.dpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}.dpi button{display:grid;justify-items:center;gap:2px;padding:8px 6px;line-height:1.05}.dpi small{font-size:15px;opacity:.75}
+@media(max-width:820px){.dpm{grid-template-columns:1fr}.dpi{grid-template-columns:repeat(2,1fr)}}
+
+/* tela inicial: tudo no eixo da lua e da fogueira */
+#screen{justify-content:center;align-items:center;padding:3vh 20px;text-align:center}#screen .card{text-align:left;margin:auto}#screen .load{text-align:center}
+#screen>div:not(.card){margin:auto;display:grid;justify-items:center;max-width:100%}#screen>div:not(.card)>.card{width:min(560px,100%)}#screen .logo{margin:0 0 18px;font-size:clamp(46px,6.6vw,104px)}
+#screen .abre{margin-top:46vh!important}#screen .abre .logo{text-shadow:0 0 40px rgba(255,40,30,.55),0 4px 0 #9a1f28,0 9px 0 #2c0a16;color:#ffe9cf}
+.abre .jogar{font-size:32px;padding:6px 44px 8px;background:#170a14d9;border:2px solid #e8582e;color:#ffd9a0;border-radius:4px;box-shadow:0 0 26px rgba(255,90,30,.35)}.abre .jogar:hover,.abre .jogar:focus-visible{background:#5a1a1a;color:#fff1d6;border-color:#ffb45a;outline:none}.abre p{margin:8px 0 0;color:#e8d4c0;text-shadow:0 2px 0 #0a0510,0 0 8px #0a0510}
+@media(max-height:560px){#screen .abre{margin-top:34vh!important}#screen .logo{font-size:44px;margin-bottom:8px}}

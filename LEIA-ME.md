@@ -49,6 +49,11 @@ Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão,
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
 - As cinco abrem o Portão de Vésper, na praça de Refrão. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
+## Os Tubos (DREADPIPE)
+A porta cercada de tubos fica na praça de Refrão, ao lado do Portão. Leve só quatro tipos de item. Lá dentro mora um monstro que não dá para vencer nos corredores: ele puxa o ar, grita e corre. Esconda-se (Z) durante o grito e não se mexa nem toque nada enquanto ele passa. Quem é pego vai para uma cela, e o parceiro solta tocando na grade. Cada captura apaga uma vela: 6 em dupla, 4 sozinho.
+Quatro etapas: partitura e tubos, fole e alavanca, pergunta e resposta nos dois altares, e o salão. A luta é uma canção com partes; tocar bem acende camadas da banda.
+Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
+
 ## Teclas
 WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
 I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
@@ -60,6 +65,7 @@ A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseg
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
 
 ## Ajustes e testes
+Teste dos Tubos: `node testes/dread.js` (com `mapa` no fim, desenha a planta).
 Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Testes, com Node: `node testes/duelo.js`, e também `chefes`, `solos`, `musica`, `cripta`, `banda`, `conteudo`, `save`, `susto` e `som`.
 
 Projeto de estudo, sem fins comerciais. Fontes Jersey 10 e 15: licença OFL. Biblioteca supabase-js: licença MIT.
