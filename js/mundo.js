@@ -2,7 +2,7 @@
 /* ================= DESAFIOS MUSICAIS DO MUNDO e a estrada ate a cidade. Tudo sai da semente do mundo ================= */
 Object.assign(OBJ,{110:{s:1,mudo:1,n:'Fachada'},111:{s:1,cid:1,n:'Porta'},117:{s:1,cid:1,n:'Fonte',l:[96,'#8fd8ff']},118:{s:1,mudo:1,n:'Árvore da praça'},119:{s:1,mudo:1,n:'Lampião da rua',l:[112,'#ffc06a']},
 120:{s:1,des:1,n:'Flor-sino',l:[34,'#c9a0ff']},121:{s:1,des:1,n:'Pedra ressonante',l:[36,'#8fd8ff']},122:{s:1,des:1,n:'Totem de Vésper',l:[70,'#ffd89a']},123:{s:1,des:1,n:'Porta cantante',l:[70,'#ffd89a']},124:{s:1,w:1,mudo:1,n:'Muralha antiga'}});
-Object.assign(SP,{118:[['oak'],[58]],119:[['o_lamp'],[44]]});LY[119]=-34;LY[117]=-14;LY[122]=-26;LY[123]=-16;
+Object.assign(SP,{72:[['v_berry2'],[27]],118:[['oak'],[58]],119:[['o_lamp'],[44]]});LY[119]=-34;LY[117]=-14;LY[122]=-26;LY[123]=-16;
 const CIDW=26,CIDH=18;
 /* cidade e desafios nunca nascem em cima do que o jogador ja construiu: vel guarda os pedacos do mundo ja mexidos */
 function fundaMundo(m){const lim=()=>{W.vs=new Set(m.vel||[]);W.dc=new Map();W.ch.clear()};if(!Array.isArray(m.vel))m.vel=Object.keys(W.edits).filter(k=>/^-?\d+,-?\d+$/.test(k));lim();

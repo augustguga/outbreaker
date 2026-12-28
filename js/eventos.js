@@ -19,7 +19,7 @@ const longe=(r,a=Math.random()*TAU)=>{for(let i=0;i<24;i++){const x=P.x+Math.cos
 const evMob=(k,x,y,l,o={})=>{if(W.solid(x>>4,y>>4)||!W.g(x>>4,y>>4))return null;const m={id:uid(),k,x,y,hx:x,hy:y,lvl:Math.max(1,l),t:0,vx:0,vy:0,ev:1,al:0,...o};mobs.push(m);return m};
 const evLvl=()=>Math.max(1,Math.min(P.d.lvl+1,W.level(P.x>>4,P.y>>4)+2));
 const podeEv=()=>running&&!EVT&&!D&&!R.on&&!UI.open&&!Cut.on&&!P.sit&&!P.safe&&!inDun(P.y>>4)&&!naCid(P.x>>4,P.y>>4,5)&&P.d.step>=3&&!blood();
-function sorteia(){const n=night()>.5?1:0,L=[];for(const k in EVS){const e=EVS[k];if(k==EVD.ult||e.n!=2&&e.n!=n||P.d.lvl<e.l)continue;L.push([k,e.p*(k=='wendigo'&&(P.d.sang>0||P.d.hp<stats().hp*.5)?3.5:1)])}let v=Math.random()*L.reduce((s,q)=>s+q[1],0);for(const[k,w]of L)if((v-=w)<0)return k}
+function sorteia(){const n=night()>.5?1:0,L=[];for(const k in EVS){const e=EVS[k];if(k=='regente'&&WM.data.fim||k==EVD.ult||e.n!=2&&e.n!=n||P.d.lvl<e.l)continue;L.push([k,e.p*(k=='wendigo'&&(P.d.sang>0||P.d.hp<stats().hp*.5)?3.5:1)])}let v=Math.random()*L.reduce((s,q)=>s+q[1],0);for(const[k,w]of L)if((v-=w)<0)return k}
 function evIni(k,net){const E=EVS[k];if(!E||EVT||D)return false;const e=EVT={k,t:0,d:E.d,net:net?1:0,a:net?net.a:Math.random()*TAU,real:net?net.r:Math.random()<.5};EVD.ult=k;
  if(!net){let q;if(k=='wendigo'){q=longe(270,e.a);if(q)e.m=evMob('wendigo',...q,evLvl()+1)}
   if(k=='cego'){q=longe(210,e.a);if(q)e.m=evMob('cego',...q,evLvl())}
