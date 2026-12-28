@@ -78,3 +78,5 @@ kbd{font-family:inherit}.chip{background:#1a0d07;border-radius:4px}.meter{border
 .op.rostos.r20{grid-template-columns:repeat(5,1fr);gap:6px;max-height:430px;overflow:auto}
 .cores{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}.cores button{width:34px;height:34px;padding:0;border:2px solid #20130c;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.cores button.on{outline:3px solid #ffcf6b;outline-offset:1px}.cores .orig{width:auto;padding:0 10px;background:#3a2418}
 .ops{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.cp h4{margin:8px 0 2px}.cc.jogo{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:20px}.cc.jogo canvas{width:100%}
+.obra{display:flex;gap:12px;align-items:center}.obra h3{margin:0}.rep .sel{border-color:#ffcf6b}.red{color:#ff8a7a}
+body:has(#panel:not([hidden]):not(.small)) #toasts .t:not(:last-child){display:none}
