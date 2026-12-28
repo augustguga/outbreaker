@@ -17,13 +17,19 @@ O mundo foi calado e os monstros ficaram com o silêncio. Eles veem, ouvem e far
 - Noite: sem luz, o escuro ataca. A tocha (F) segura os monstros na beirada por alguns segundos, mas mostra onde você está. Na luz da fogueira eles não entram.
 - Esconder: Shift agacha. No mato, parado e agachado, você quase some. Shift + Espaço prende o ar. O olho no pé da tela mostra o quanto você aparece; as ondas ao lado, o quanto se ouve.
 - Enganar: R joga pedra onde o mouse aponta e o barulho chama quem ouvir. Isca de carne atrai quem tem fome, caixinha de música toca sozinha, fumaça corta a visão, estrepe prende por 6 segundos.
+- Esconderijo: Z entra em toco, tronco oco, barril ou camuflagem (você constrói). Quem viu você entrar vem tirar. O ar acaba em 16 segundos.
+- Fuga: solte carne com o monstro perto e ele para para comer. Coração batendo e seta laranja querem dizer que alguém quase viu você.
 - Emboscar: agachado, perto de quem não viu você, E começa a luta com 25% de dano já feito.
 - Ferida: defender mal pode abrir uma ferida. O cheiro de sangue atrai. Bandagem, fogueira ou flor-sino fecham.
 
 ## Batalha
-Cada monstro tem uma melodia, e ela não para até alguém cair. ATAQUE: cada nota certa fere. DEFENDA: cada nota perdida dói. FÚRIA: a defesa mais difícil. As notas certas enchem o Solo, que sai sozinho no fim de um ataque bem tocado. O monstro acelera quando está ferido.
+Cada monstro tem uma melodia, e ela não para até alguém cair. ATAQUE: cada nota certa fere. DEFENDA: cada nota perdida dói. FÚRIA: a defesa mais difícil. As notas certas enchem a barra de Solo. O monstro acelera quando está ferido, e a música dele muda.
+- Solos (V): até quatro equipados, com vagas nos níveis 1, 4, 8 e 12. Em luta, 5 a 8 escolhem qual sai. Chefes soltam Solos com a chance escrita no Caderno; cópias viram fusão ou essência.
+- Chefes: cada um tem uma regra musical própria, avisada um compasso antes.
+- Guarda: a barra cinza. Quebrada, abre três ataques com 25% a mais.
 1 a 4 usam itens, Esc foge (e leva um golpe).
-Em banda, quem está perto entra na mesma música, cada um no seu instrumento. Todos com 65% ou mais no mesmo compasso de ataque fazem Sintonia, com dano extra.
+Em banda, quem está perto entra na mesma música, cada um no seu instrumento. Todos com 65% ou mais no mesmo compasso de ataque fazem Sintonia, com dano extra. Dois instrumentos diferentes com 85% na mesma defesa fazem Contraponto: dois ataques com 20% a mais.
+Quem cai tem 26 segundos. Um colega aperta R e acerta 70% do próximo compasso para levantar. Custa Solo, um golpe e muito barulho.
 Elementos: Brasa vence Praga, Praga vence Maré, Maré vence Brasa, Trovão vence Maré, Sombra e Luz se machucam.
 
 ## Fogueira
@@ -36,17 +42,23 @@ Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão,
 - Refrão, a cidade: siga a estrada de pedra. Cura, mercado, pousada, luthier, pedidos diários e a Mestra Fermata, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
 - Portas cantantes: ouça dois compassos e repita de memória. Círculos de pedras: o totem mostra a ordem. Flores-sino: pedem música calma, uma vez por dia.
 
+## Criptas, relíquias e o fim
+- Guardas fazem ronda entre as salas e dão alarme. O selo do chefe pede uma frase, uma frase de memória ou duas cordas afinadas antes.
+- Em banda, escolha um papel (O): Escudo, Batedor, Voz ou Alento.
+- Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
+- As cinco abrem o Portão de Vésper, na praça de Refrão. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
+
 ## Teclas
-WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
-I mochila, C criar, B construir, G personagem, K habilidades, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
+WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
+I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
 
 ## Trilha sonora
-A trilha é original e tocada na hora pelo jogo. Cada tema é uma linha de `musicas/lista.js`: abertura, vila, cidade, fogueira, cada bioma, noite, cripta, Lua de Sangue, combate e chefe. Para trocar um tema, mude só a linha dele.
+A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição, combate, chefes), horror (noite, criptas, praga), medieval (vila, Refrão, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`. Os grunhidos dos monstros também são feitos na hora, em `js/grunhidos.js`.
 
 ## Engrenagem
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
 
 ## Ajustes e testes
-Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Teste das regras: `node testes/duelo.js`.
+Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Testes, com Node: `node testes/duelo.js`, e também `chefes`, `solos`, `musica`, `cripta`, `banda`, `conteudo` e `save`.
 
 Projeto de estudo, sem fins comerciais. Fontes Jersey 10 e 15: licença OFL. Biblioteca supabase-js: licença MIT.
