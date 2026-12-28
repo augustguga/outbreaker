@@ -75,7 +75,7 @@ def main(dest):
     while t<63.6:
         bota(Q,'taiko',f'{t}:D2:1.2:{.8+.02*(t-54)} {t+k/2}:F2:.7:.5 {t+k*.75}:A2:.5:.42',84,-.1,.9,'d');t+=k;k=max(.42,k*.985)
     canta(Q,'cordasr',TA,54.2,88,-.2,1,'m',0,1e9,.84);canta(Q,'trombone',TA,54.2,64,.25,1,'t',-1,1e9,.84);bota(Q,'coro','54.2:D3:2.3 54.2:A3:2.3 54.2:F4:2.3 56.5:C3:2.3 56.5:G3:2.3 56.5:E4:2.3 58.8:Bb2:2.3 58.8:F3:2.3 58.8:D4:2.3 61.1:A2:2.6 61.1:E3:2.6 61.1:C#4:2.6',86,0,1.4,'p');bota(Q,'contra','54.2:D2:2.3 56.5:C2:2.3 58.8:Bb1:2.3 61.1:A1:3.4',84,0,.8,'b');bota(Q,'sinos','54.4:D4:3 58.8:Bb3:3 61.6:A3:3',70,.4,1.6,'c')
-    # Osric: calor de fogueira. A segunda voz erra uma nota, uma vez so
+    # Ulric: calor de fogueira. A segunda voz erra uma nota, uma vez so
     canta(Q,'cello',TA,65.6,80,-.1,1.1,'m',-1,1e9,.86);bota(Q,'nylon','65.6:D3:2.4 66.4:A3:1.6:.8 67.2:D4:1.6:.8 68:C3:2.4 68.8:G3:1.6:.8 69.6:E4:1.6:.8 70.4:Bb2:2.4 71.2:F3:1.6:.8 72:D4:1.6:.8 72.8:A2:2.6 73.6:E3:1.6:.8 74.4:C#4:1.6:.8',58,.25);bota(Q,'cordas','65.6:D3:4.6:.7 65.6:F3:4.6:.6 70.4:Bb2:2.4:.7 70.4:D3:2.4:.7 72.8:A2:3:.7 72.8:E3:3:.7',36,0,1.3,'p');bota(Q,'misterio','73.4:Ab3:2.4 73.4:G#4:2.4:.7',40,.55,2.2,'a')
     t,k=76.3,.86
     while t<84.4:bota(Q,'taiko',f'{t}:D2:1.4:{.5+.07*(t-76)}',86,0,.9,'d');t+=k;k=max(.3,k*.9)
@@ -100,7 +100,7 @@ def main(dest):
     for i in range(14):
         a=47.8+i*.19+R.uniform(0,.06);tt,e=exp(.05,R.uniform(80,240));em(y,a,banda(900,5200,len(tt))*e[:,None],R.uniform(.1,.24),R.uniform(-.4,.4))
     n=int(2.6*SR);u=np.arange(n)/n;f=np.interp(u,[0,.2,.6,1],[360,560,240,90]);ph=np.cumsum(f*(1+.03*np.sin(2*np.pi*27*u*2.6)))/SR;z=np.tanh(3*np.sin(2*np.pi*ph)+1.6*np.sin(2*np.pi*ph*1.063))*np.sin(np.pi*u)**.5;em(y,50.4,sosfilt(butter(2,[180,2600],'band',fs=SR,output='sos'),z),.17,.1)
-    # fogo da vila e fogueira de Osric
+    # fogo da vila e fogueira de Ulric
     for a0,a1,q,g in((54,65,90,.2),(65.4,76,26,.13)):
         for i in range(q):
             a=R.uniform(a0,a1);tt,e=exp(.05,R.uniform(60,220));em(y,a,banda(700,4200,len(tt))*e[:,None],R.uniform(.05,g),R.uniform(-.7,.7))
