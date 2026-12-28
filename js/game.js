@@ -47,7 +47,10 @@ const STEPS=[
  ['Junte as 5 relíquias: uma por chefe de cripta',()=>nRel(P.d)>4],
  ['Abra o Portão de Vésper, na praça de Refrão',()=>!!WM.data.vesp],
  ['Afine as 3 Cordas de Vésper',()=>P.d.cvs>2||!!WM.data.fim],
- ['Enfrente o Regente no trono',()=>P.d.fins>0]];
+ ['Enfrente o Regente no trono',()=>P.d.fins>0],
+ ['Entre na Goela, no Pântano, e vença o GORGE',()=>((P.d.cvv||{}).goela||0)>0],
+ ['Entre no Cortume, no Ossário, e vença o FLAYLING',()=>((P.d.cvv||{}).cortume||0)>0],
+ ['Entre na Espiral e vença o HYPNOGOAT',()=>((P.d.cvv||{}).espiral||0)>0]];
 const has=o=>(P.d.built||{})[o]>0;
 function step(){const d=P.d;while(d.step<STEPS.length&&STEPS[d.step][1]()){d.step++;Au.fx('open');UI.toast('Objetivo cumprido',"#8fe3c8");addXp(20)}if(d.step>=STEPS.length)contract();UI.hud()}
 function contract(){const d=P.d;if(d.con&&d.con.p>=d.con.n){const c=d.con;d.con=null;d.coins+=c.r;d.done=(d.done||0)+1;addXp(40+d.lvl*22);give('ess'+'FGRSLN'[d.done%6],2);if(d.done%3==0)loot(makeGear(['inst','manto','amuleto'][d.done%9/3|0],d.lvl+1,Math.random,d.inst,2));UI.toast('Contrato cumprido: +'+c.r+' moedas','#ffcf6b')}
@@ -93,7 +96,7 @@ function interact(){if(D||R.on)return;if(alvoM)return embosca();const f=near;if(
  if(o==6)return vein(x,y);
  if(O.chest){W.set(x,y,null,0);barulho(px,py,110,{meu:1});if(Math.random()<.5)give(pick(['tocha','bandagem','isca']),rint(1,2));Au.fx('open');burst(px,py,'#ffcf6b',20);const l=W.level(x,y),s=stats();d.coins+=rint(5,12)*l;give(pick(['cristal','ferro','osso','cobre']),rint(2,5));give('ess'+pick('FGRSLN'.split('')),1);if(Math.random()<.5)give(pick(['pocao','tonico']),1);loot(makeGear(pick(['inst','manto','amuleto']),l+(O.chest-1),Math.random,d.inst,O.chest>1&&Math.random()<.5?2:-1,s.luck));if(Math.random()<.4)ganhaRuna('baú');if(Math.random()<.3)achaPart('');return}
  if(o==13){const gx=Math.floor(x/RC),gy=Math.floor(y/RC),D0=W.dungeon(gx,gy),[ox,oy]=W.slotOrigin(gx,gy);d.crypts[gx+','+gy]=d.crypts[gx+','+gy]||1;fade(()=>{P.back=[x,y+2];d.back=P.back;P.x=(ox+D0.start[0])*16+8;P.y=(oy+D0.start[1])*16+8;mobs=[];P.spawned=null;UI.toast('Cripta · nível '+W.level(P.x>>4,P.y>>4),'#ff7a6b')});Au.fx('scare');step();return}
- if(o==31&&naVesp())return saiVesp();if(o==31&&naDread())return saiDread();if(o==31){const[gx,gy]=W.slotAt(x,y),e=W.entrance(gx,gy);fade(()=>{P.x=e[0]*16+8;P.y=(e[1]+1)*16+10;mobs=[]});Au.fx('door');return}
+ if(o==31&&naVesp())return saiVesp();if(o==31&&naDread())return saiDread();if(o==31&&naCova())return saiCova();if(o==31){const[gx,gy]=W.slotAt(x,y),e=W.entrance(gx,gy);fade(()=>{P.x=e[0]*16+8;P.y=(e[1]+1)*16+10;mobs=[]});Au.fx('door');return}
  if(o==32)return seal(x,y);
  if(o==33){const[gx,gy]=W.slotAt(x,y),q=W.dungeon(gx,gy),l=W.level(x,y)+1,r=RNG(q.seed);const m={id:'b'+x+','+y,k:'boss',seed:q.seed,boss:true,x:px,y:py,lvl:l,name:BNAME[q.seed%6],el:'FGRSL'[r.int(0,4)],idol:[x,y]};Au.fx('scare');shake=8;const go=()=>{if(!W.solid((P.x-56)>>4,P.y>>4))P.x-=56;startDuel(m);UI.big(m.name)};if(!d.idol){d.idol=1;return Cut.play([{i:'cs4',z:[1.02,1.3],y:[.6,.3],p:'#ff8a5a',ch:[40,46,52,55],t:'O ídolo abre os olhos. Ele guarda uma voz roubada, e não vai devolver sem luta.'}],go)}return go()}
  if(o==35){W.set(x,y,null,0);const m=WM.data,k=Object.keys(NPCS).find(k=>!m.rescued.includes(k));if(k){m.rescued.push(k);Net.send('meta',m);UI.toast(NPCS[k].n+' está livre. Faça uma casa e ele se muda.','#ffcf6b')}else{d.coins+=80;UI.toast('Um andarilho agradece: +80 moedas','#ffcf6b')}Au.fx('win');addXp(30);return}

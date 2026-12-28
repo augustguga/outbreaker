@@ -86,7 +86,7 @@ function pegoD(){if(DR.preso||P.inv>1)return;DR.preso=agora();if(R.on)R.stop();P
 function dreadTick(dt){if(!DR){if(naDread()&&running&&fd<.3&&!fcb)foraD();else if(!P.d.dpn&&naCid(P.x>>4,P.y>>4)&&!D&&!R.on){P.d.dpn=1;UI.toast('Um frio sai de uma porta cercada de tubos, perto do Portão. Vá com alguém.','#8fe3ff')}return}if(!naDread()){if(fd<.3&&!fcb)fimD();return}
  const n=agora();P.esc=0;if(typeof SUS!='undefined'){SUS.tk=2;SUS.cala=D?0:Au.t+.6}
  if((DR.bt=(DR.bt||0)-dt)<0){DR.bt=1.6;Net.send('dpv',{ar:+DR.ar.toFixed(1)})}
- if(!DR.s){if(n<DR.esp)return;if(pessoasD().length&&n<DR.esp+4)return;DR.s=novoD((WM.seed^WM.data.day*7919^Math.floor(Date.now()/6e4))>>>0,1+pessoasD().length);vaiF('espera',1e9);gradesT(1)}
+ if(!DR.s){if(n<DR.esp)return;{const L=pessoasD();if(L.length&&n<DR.esp+(L.some(p=>p.id<Net.me)?4:.8))return}DR.s=novoD((WM.seed^WM.data.day*7919^Math.floor(Date.now()/6e4))>>>0,1+pessoasD().length);vaiF('espera',1e9);gradesT(1)}
  for(const q of DR.pend)if((q.t+=dt)>1){q.t=0;Net.send('dpe',{u:q.u,e:q.e})}
  const ch=chefiaD();if(ch){if(!calmoD(DR.s)&&DR.s.licao)DR.s.t+=dt;relogioD();if(n-(DR.ms||0)>2)mandaD();if(DR.s.perg&&!DR.s.resp){DR.pg=(DR.pg||0)+dt;if(DR.pg>70){DR.pg=0;faz1({k:'calou'})}}else DR.pg=0;const vv=DP.velas(1+pessoasD().length)-DR.s.cap;if(vv>DR.s.velas&&!DR.s.fora&&DR.s.velas>0){DR.s.velas=vv;mandaD()}}
  if(DR.ar>0){DR.ar=Math.max(0,DR.ar-dt)}const ab=DR.ar>.25;if(ab!=DR.ab){DR.ab=ab;gradesT()}
