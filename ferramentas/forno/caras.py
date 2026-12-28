@@ -1,5 +1,5 @@
 """rostos de frente para os sustos: python3 caras.py pasta"""
-import sys,os,math,json;import motor;from bichos6 import *;import numpy as np;from PIL import Image
+import sys,os,math,json;import motor;from bichos7 import *;import numpy as np;from PIL import Image
 mat('pele_m','#1c1620','#8d8490','#efe6e2','carne',.75,.3);mat('pele_v','#1a0a10','#7a3a40','#e0a090','carne',.9,.5);mat('goela','#050103','#3a060c','#8a1620','carne',.5,.7);mat('cabelo','#020104','#0e0a14','#352c44','pelo',.9,.3);mat('dentao','#3a2a18','#c8b48a','#fff6da','osso',.5,.6);mat('labio','#160408','#5e1a22','#c05a54','carne',.8,.7)
 def rug(q,P,r=.32,mt='oco'):q.fio(P,[r*.4]+[r]*(len(P)-2)+[r*.25] if len(P)>2 else [r,r*.4],mt,.1)
 def boca(q,x,y,rx,ry,z,n,l,mt='labio',tr=0,sd=0):
@@ -61,7 +61,21 @@ def caveira(q,a):
     for i in range(11):x=-7.5+i*1.5;z=15.6-abs(x)*.42;q.cap((x,24.6,z),(x*.98,20-(i%3==1)*1.6,z+.6),.86,.42,'dentao',.1);q.cap((x*.94,11.4+j*.92+abs(x)*.2,z-1),(x*.92,15.6+j*.92+abs(x)*.2,z),.8,.36,'dentao',.1)
     rug(q,[(3,56,9),(1.6,50,13),(4.4,46,13),(2.6,42,14)],.42);rug(q,[(1.6,50,13),(-3,47.6,14)],.3);rug(q,[(-9,53,9),(-7,48,12),(-9.4,44,11.6)],.34)
     for i in range(7):q.tent((-12+i*4,15+j*.8-abs(i-3)*-1.6,2),-1.57+(i-3)*.12,13+i*3%5,.9,'pele_v',i*.3,.5,6)
-C=dict(carpideira=(carpideira,'#b49aff'),murmurador=(murmurador,'#8a8aff'),cervo=(cervo,'#8ae0ff'),cego=(cego,'#ffd0a0'),caveira=(caveira,'#ff9a5a'))
+def dread(q,a): # caveira com tubos de orgao no lugar da mandibula
+    j=-a*8
+    for i in range(9):t=(i-4)/4;tubo(q,t*21,42-abs(t)*7,38-abs(t)*11,3.5-abs(t)*.6,-9,-t*.34,fogo=.12+.35*a)
+    q.ell((0,42,0),15.4,15,13,'osso');q.ell((0,31,5),11.8,9,10,'osso');q.fio([(-12.4,33,5),(0,38,14),(12.4,33,5)],[2.4,1.4,2.4],'osso')
+    for s in(-1,1):
+        olhoF(q,s*6.6,37.6,11.2,4.2,'#7affe0',.55,.2);q.ell((s*1.5,29.6,14.4),1.3,3,1.5,'oco')
+        q.fio([(s*12,31,6),(s*11.4,18+j*.6,7),(s*7,7+j,9)],[2.8,2.2,1.4],'pele_d')
+        for k in range(3):q.fio([(s*(7+k*1.6),33,14-k),(s*(8+k*1.6),24-k*2,13-k),(s*(8.6+k),13-k*2,10)],[.4,.5,.15],'oco',.1)
+    q.ell((0,15+j*.5,6),9,7+a*9,5,'goela');q.ell((0,14+j*.5,8.4),7,5+a*8,3,'oco')
+    for i in range(7):
+        t=(i-3)/3;x=t*7.4;tubo(q,x,22-abs(t)*1.4,-(13+(i%2)*4+a*9-abs(t)*5),1.35,15-abs(t)*3,t*.22,'latao',.1+.4*a)
+    for i in range(13):x=-8.4+i*1.4;z=15.8-abs(x)*.4;q.cap((x,26,z),(x*.98,20.6-(i%3==1)*2,z+.8),.82,.2,'dentao',.1)
+    rug(q,[(-4,56,8),(-2.4,50,13),(-5,45,13)],.46);rug(q,[(5,54,9),(6.6,49,12)],.4)
+    for i in range(12):q.tent((-13+i*2.4,53-abs(i-5.5)*.8,4),1.57+(i-5.5)*.16,9+i*5%6,.6,'cabelo',i*.2,.7,6)
+C=dict(dread=(dread,'#5affd8'),carpideira=(carpideira,'#b49aff'),murmurador=(murmurador,'#8a8aff'),cervo=(cervo,'#8ae0ff'),cego=(cego,'#ffd0a0'),caveira=(caveira,'#ff9a5a'))
 def quadro(k,a):
     f,rim=C[k];q=Q(66,84,13,'idle',.1,60);f(q,a);return q.fecha(rim)
 if __name__=='__main__':
