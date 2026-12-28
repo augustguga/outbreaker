@@ -50,7 +50,7 @@ kbd{font-family:inherit}.chip{background:#1a0d07;border-radius:4px}.meter{border
 .grande{width:100%;font-size:26px;padding:10px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duas .row{flex-wrap:nowrap}.duas input{flex:1;min-width:0}.duas label{margin-top:4px}.convite{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;margin-bottom:10px;background:#7a441888;border:2px solid var(--amb);border-radius:5px}
 .jogar{border-radius:6px!important}
 @media(max-width:1100px){.keys{display:none}.wb{grid-template-columns:176px minmax(0,1fr) 256px}.gru button{font-size:21px;padding:4px 10px 4px 6px}.barra .sl{width:48px;height:48px}.mch{width:52px;height:52px}}
-@media(max-width:860px){.wb,.wb.nob,.wb.nob:has(.port){grid-template-columns:1fr}.duas{grid-template-columns:1fr}.gru span{display:none}.cats{grid-auto-flow:column;overflow:auto;justify-content:start}.tl{transform:scale(.8);transform-origin:0 0}.obj{max-width:42vw}}
+@media(max-width:860px){.wb,.wb.nob,.wb.nob:has(.port){grid-template-columns:minmax(0,1fr)}.duas{grid-template-columns:1fr}.gru span{display:none}.cats{grid-auto-flow:column;overflow:auto;justify-content:start}.tl{transform:scale(.8);transform-origin:0 0}.obj{max-width:42vw}}
 @media(max-height:600px){#face{width:80px;height:80px}.lvp{top:70px;left:2px}.tl{padding-left:84px}}
 /* criar personagem */
 .card.cria{width:min(1000px,96vw);height:min(640px,95vh);display:flex;flex-direction:column;padding:4px 10px 8px}.cria header{margin:0}.cria ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex:1}.cria ol li{flex:1}.cria ol button{width:100%;background:none;border:0;border-bottom:4px solid #140805;border-radius:0;box-shadow:none;font-size:21px;color:var(--dim)}.cria ol .ok button{border-color:#8a5c34;color:var(--bone)}.cria ol .on button{border-color:var(--amb);color:var(--amb);opacity:1}
@@ -118,3 +118,9 @@ body:has(#panel:not([hidden]):not(.small)) #toasts .t:not(:last-child){display:n
 .sent{margin:10px 0;border-left:3px solid var(--c);padding-left:10px}.sent h4{color:var(--c);margin:0 0 3px}.sent p{margin:3px 0}
 .pxg{margin-bottom:14px}.box.px{display:flex;gap:12px;align-items:flex-start}.box.px i{flex:0 0 72px;min-height:56px;display:flex;align-items:center;justify-content:center}.box.px h3{margin:0 0 2px}.box.px p{margin:5px 0 0;font-size:17px;line-height:1.25}.box.px.off{opacity:.62}
 @media(max-width:1500px){#evt{width:min(480px,30vw);left:48%}}
+
+/* silencio de verdade: quanto falta para ser ouvido */
+#silv{position:fixed;left:50%;bottom:150px;translate:-50% 0;width:170px;height:20px;background:#130b16;border:2px solid #4a3a6a;pointer-events:none;z-index:6;overflow:hidden}
+#silv[hidden]{display:none}#silv i{position:absolute;inset:0 auto 0 0;background:#5a9a7a;transition:width .12s}#silv.med i{background:#d8923a}#silv.mau i{background:#d83a4a}
+#silv span{position:relative;display:block;text-align:center;font:16px/18px "Jersey 15",monospace;color:#fff0d8}
+@media(max-width:860px){.barrow .hot.in{flex-wrap:wrap;min-width:0;max-width:100%}}

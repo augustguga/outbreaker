@@ -40,7 +40,7 @@ Tocar à noite, sentado na fogueira, dá um bônus que vale até o fim do dia se
 Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão, Névoa, Horda, Alguém toca ao longe, O Regente, Chuva Negra, Caixa caída e Eclipse. Além deles, a Noite Muda e a Lua de Sangue. As regras ficam no Caderno (N).
 
 ## Mundo
-- A cidade (o nome é sorteado): siga a estrada de pedra. Cura, mercado, pousada, luthier, pedidos diários e a Madre Aldara, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
+- A cidade (o nome é sorteado): siga a estrada de pedra. Cura, mercado, pousada, luthier, mural com três trabalhos por dia e a Madre Aldara, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
 - Portas cantantes: ouça dois compassos e repita de memória. Círculos de pedras: o totem mostra a ordem. Flores-sino: pedem música calma, uma vez por dia.
 
 ## Criptas, relíquias e o fim
@@ -64,12 +64,30 @@ Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v26
+Som e canções:
+- Cada chefe e cada caçador tem uma canção própria, com começo, verso, refrão, quebra e volta (`js/cancoes.js`). A banda cresce em cinco camadas conforme você toca bem (`js/regencia.js`).
+- Os monstros comuns ganharam tema em modo antigo: dórico, frígio, eólio ou mixolídio (`js/temas.js`, `js/trupe.js`).
+- As 21 músicas do mundo foram refeitas nos modos, com bordão e segunda voz em quintas paralelas (`ferramentas/musica/modos.py`).
+- Mesa de som (`js/mesa.js`): o que você ouve muda na moita, no barril, debaixo d'água, em casa, sendo procurado e sendo caçado. Ajustes: Desligada, Suave ou Completa.
+- Silêncio de verdade: opcional, começa desligado. Escondido, o monstro ouve o seu microfone. Nada é gravado.
+- Efeitos sonoros refeitos em Ré dórico (`js/sons.js`).
+- Afinações opcionais em P: Drop D e DADGAD, nas lutas e canções. As lições usam a padrão (`js/afina.js`).
+Menos coisas repetidas (`js/junta.js` converte os saves antigos sem perder nada):
+- Mesa de alquimia virou Caldeirão. Oficina mecânica virou Bancada reforçada.
+- As seis essências viraram uma. O Altar tem só runas: as da sua música e a do instrumento.
+- Sangue lunar serve para o reforço acima de +5, e a peça que passa daí vira lunar.
+- Pedidos e contratos viraram o mural da praça: três trabalhos por dia.
+- O sino avisa de ladrão e de evento. Espantalho saiu das receitas; os que existem contam como sino.
+- Na sua vila, cada morador faz uma coisa só: Bento reforça em casa, Cira deixa uma poção por manhã, Abel traz um achado a cada 3 dias, Nara marca a cripta mais próxima, Oda avisa do evento antes, Sálvia segura a lucidez, Íris faz caixinha e fumaça durarem mais.
+- Testes novos: `cancoes`, `temas`, `mesa`, `afina`; o de `save` cobre a conversão.
+
 ## Teclas
 WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde ou mergulha, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
 I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
 
 ## Trilha sonora
-A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, cidade, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
+A trilha é original. As músicas do mundo são gravadas pelos programas de `ferramentas/musica`; as das lutas são tocadas na hora. Quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, cidade, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
 
 ## Engrenagem
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
