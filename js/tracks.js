@@ -31,7 +31,7 @@ const Trk={k:'',ctx:null,t:0,bus:null,bar:0,nx:0,n:0,amb:0,
   if(i%4==0)this.sg=i<4&&T.ds>.7||Math.random()<T.ds;if(this.sg)for(const[s,d,n]of T.m[i%L]){let q=d;if(s%2==0){const c=[r,r+2,r+4].map(z=>z+7*Math.round((d-z)/7)).sort((a,z)=>Math.abs(a-d)-Math.abs(z-d))[0];if(Math.abs(c-d)<=1)q=c}const B=T.v2&&i%L>=L/2,m=this.g(T,q)+(T.tom<54?12:0);Au.voz(B?T.v2:T.v,m,t+s*b,n*b*.9,B?.2:.18,o);if(B)Au.pluck(m+12,t+s*b,.16,1.4,o)}
   if(T.bt){const v=T.bt;Au.drum('bd',t,.5*v,o);if(v>.25)Au.drum('bd',t+b*2,.45*v,o);if(v>.5){Au.drum('sn',t+b,.4*v,o);Au.drum('sn',t+b*3,.42*v,o);for(let k=0;k<8;k++)Au.drum('hh',t+k*b/2,.28*v*(k%2?.6:1),o)}else if(v>.2)Au.drum('tm',t+b*3,.25*v,o)}
   return t+b*4},
- tick(dt){if(!Au.ctx||Au.ctx.state!='running')return;const mudo=R.on||this.vit>Au.t||typeof SUS!='undefined'&&SUS.cala>Au.t;this.t-=dt;
+ tick(dt){if(!Au.ctx||Au.ctx.state!='running')return;const mudo=R.on||!!UI.hv||this.vit>Au.t||typeof SUS!='undefined'&&SUS.cala>Au.t;this.t-=dt;
   if(this.t<0){this.t=.7;const k=this.want();if(k!=this.k){const ja=!this.k||this.ctx||k=='intro'||['intro','combate','chefe','caca','final'].includes(this.k);if(ja||this.nk==k&&++this.n>3){this.n=0;this.nk=null;this.troca(k)}else if(this.nk!=k){this.nk=k;this.n=0}}else this.nk=null}
   if(!this.bus)return;const g=this.bus.gain;if(mudo!=this.mu){this.mu=mudo;g.cancelScheduledValues(Au.t);g.setTargetAtTime(mudo?0:this.vo,Au.t,mudo?.08:.5)}
   if(mudo){this.nx=Au.t+.5;return}if(this.nx<Au.t-.3)this.nx=Au.t+.1;if(this.nx<Au.t+.4)this.nx=this.toca(TEMAS[this.k],this.nx,this.bar++);}};
