@@ -1,0 +1,11 @@
+// mecanica de cada chefe: node testes/chefes.js
+const {t,fim}=require('./base');Object.assign(globalThis,require('../js/balance.js'));const F=require('../js/ficha.js'),C=require('../js/chefes.js');
+const fr=[[[0,6,0],[4,5,2],[8,4,1],[12,4,3]],[[0,3,0],[8,2,1]],[[0,'bd'],[2,'hh'],[4,'sn'],[8,'bd'],[12,'sn'],[14,'hh']],[[0,'Em'],[8,'Am']]],c=(i,f)=>({i,frase:z=>f[((z%f.length)+f.length)%f.length]});
+const nomes=new Set(C.CHEFES.map(q=>q.n));t('seis regras diferentes',nomes.size==6);
+C.CHEFES.forEach((q,s)=>{const m=F.monstro({boss:1,seed:s,lvl:5,name:'x'},'m');t(q.n+' usa a propria regra',C.chefeDe(m)===q);t(q.n+' aparece no desenho',m.pad.includes('S')&&/^[ADFS]+$/.test(m.pad));t(q.n+' explica a regra',q.regra.length>20);for(let i=2;i<12;i++){const e=C.especial(m,c(i,fr));t(q.n+' notas no compasso '+i,e.notas.length>0&&e.notas.every(n=>n[0]>=0&&n[0]<16&&n.length>=2));t(q.n+' em ordem '+i,e.notas.every((n,k)=>!k||n[0]>e.notas[k-1][0]))}t(q.n+' da premio por acertar',Object.values(q.fim(1,0)).some(Boolean))});
+const as=C.CHEFES.map((q,s)=>JSON.stringify([C.especial({boss:1,seed:s},c(4,[fr[0],fr[2]])),q.fim(.95,2),C.velDe({boss:1,seed:s},6)]));t('nenhuma mecanica repetida',new Set(as).size==6);
+t('sino so bate no 1 e no 3',C.CHEFES[0].faz(c(0,fr)).map(n=>n[0]).join()=='0,8');t('toque fora de hora doi no sino',C.CHEFES[0].fim(1,3).fere>C.CHEFES[0].fim(1,0).fere);t('canone repete a frase anterior',JSON.stringify(C.CHEFES[1].faz(c(3,fr)))==JSON.stringify(fr[2]));t('veu esconde',C.especial({boss:1,seed:3},c(2,fr)).oculta==1);
+{const e=C.espelho(fr[0]);t('espelho inverte e mantem os tempos',e.map(n=>n[0]).join()=='0,4,8,12'&&e[0][1]==4&&e[0][2]==3&&e[3][1]==6);t('espelho duas vezes volta',JSON.stringify(C.espelho(e))==JSON.stringify(fr[0]))}t('contratempo sai do tempo',C.CHEFES[5].faz(c(0,fr)).every(n=>n[0]%4==2));t('fole muda o andamento',new Set([0,1,2,3].map(C.CHEFES[2].vel)).size==3);
+{const r=F.monstro({reg:1,lvl:5},'r');t('regente pede silencio',C.especial(r,c(2,fr)).notas.length==0);t('som no silencio doi',C.REGENTE.fim(1,2).fere>0&&!C.REGENTE.fim(1,0).fere)}
+{const f=F.monstro({reg:1,final:1,lvl:9},'r'),v=new Set;for(let i=0;i<56;i++)v.add(C.regraFinal(i).n);t('final passa por todas as regras',v.size==7&&C.chefeDe(f)===C.FINAL)}
+fim('chefes');
