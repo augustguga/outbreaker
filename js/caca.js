@@ -44,13 +44,13 @@ const elP=document.createElement('div');elP.id='presa';elP.hidden=true;$('#vig')
 function cacaTick(dt){sentidos(dt);const c=D||R.on||Cut.on?null:quemCaca();if(c){if(c.n==2&&CAC.n<2&&tick-CAC.u>12&&!c.vis){CAC.u=tick;const S=SENTIDO[c.s];UI.toast('Você está sendo caçado. '+S.s,S.c)}CAC.n=c.n;CAC.k=c.k;CAC.s=c.s;CAC.d=c.d}else CAC.n=0;
  const alvo=CAC.n==2?clamp(1.15-CAC.d/330,.32,1):0;CAC.f=D||Cut.on?0:alvo>CAC.f?Math.min(alvo,CAC.f+dt*1.6):Math.max(alvo,CAC.f-dt*.16);
  // o coração: quanto mais perto, mais rápido. Cala quando você toca, para não entrar no microfone
- if(CAC.f>.12&&PF.caca&&!R.on&&!D&&Au.ctx){if((CAC.b-=dt)<0){CAC.b=lerp(.86,.4,CAC.f);const v=(.2+CAC.f*.5)*(PF.caca>1?1:.55);Au.osc('sine',66,Au.t,.13,v,Au.sfx,40);Au.osc('sine',56,Au.t+CAC.b*.3,.15,v*.66,Au.sfx,36);CAC.p=1}}
+ if(CAC.f>.12&&PF.caca&&!R.on&&!D&&Au.ctx){if((CAC.b-=dt)<0){CAC.b=lerp(.86,.4,CAC.f);const v=(.2+CAC.f*.5)*(PF.caca>1?1:.55);Au.osc('sine',66,Au.t,.13,v,Au.corpo||Au.sfx,40);Au.osc('sine',56,Au.t+CAC.b*.3,.15,v*.66,Au.corpo||Au.sfx,36);CAC.p=1}}
  CAC.p=Math.max(0,(CAC.p||0)-dt*2.6);
  // a tela: uma camada de CSS, sem custo no desenho do jogo
  const o=PF.caca?Math.round(CAC.f*(PF.caca>1?.72+.28*CAC.p:.5)*50)/50:0;if(o!=CAC.o){CAC.o=o;elP.hidden=!o;elP.style.opacity=o}
- // o mundo fica longe, como debaixo d’água
- if(Amb.abafa){const f=P.sub?420:PF.caca&&CAC.f>.3?lerp(5200,900,CAC.f):20000;if(Math.abs(f-(Amb.abF||0))>40){Amb.abF=f;Amb.abafa.frequency.setTargetAtTime(f,Au.t,.35)}}}
-{const l=Amb.liga;Amb.liga=function(){l.call(this);const c=Au.ctx,b=this.abafa=c.createBiquadFilter();b.type='lowpass';b.frequency.value=20000;this.out.disconnect();this.out.connect(b);b.connect(Au.lug)};
+ // o quanto o mundo abafa fica em js/mesa.js
+}
+{
  // caçado, o coração de quase visto e o do Wendigo cedem a vez a um só
  const av=avisa;avisa=function(dt){if(CAC.f>.12){QV=lerp(QV,0,Math.min(1,dt*5));qvM=null;return}av(dt)};
  const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);cacaTick(dt)}}

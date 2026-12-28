@@ -30,7 +30,7 @@ function sorteiaSolos(d,m,rng=Math.random){const L=[],k=soloDe(m);d.azar=d.azar|
 const custoFusao=n=>n;// copias para sair do nivel n
 function fundeSolo(d,k){const q=(d.solo||{})[k];if(!q||q.n>=DROP.max||q.c<custoFusao(q.n))return false;q.c-=custoFusao(q.n);q.n++;return true}
 // copia que sobra vira essencia do elemento
-function desfazSolo(d,k){const q=(d.solo||{})[k];if(!q||q.c<1)return 0;q.c--;const e='ess'+SOLOS[k].el,n=3+SOLOS[k].r*2;d.inv[e]=(d.inv[e]||0)+n;return n}
+function desfazSolo(d,k){const q=(d.solo||{})[k];if(!q||q.c<1)return 0;q.c--;const e='ess',n=3+SOLOS[k].r*2;d.inv[e]=(d.inv[e]||0)+n;return n}
 // forca final: atributo do Solo, nivel de fusao e o que a arvore da
 const forcaSolo=(u,k,n=1)=>{const s=SOLOS[k];return s.f*(1+.012*Math.max(0,u.a[s.at]-8))*(1+.15*(n-1))*(1+(u.ps.solop||0))};
 // equipa sem repetir e sem passar das vagas

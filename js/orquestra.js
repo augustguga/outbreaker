@@ -5,7 +5,7 @@ const NIVP=1.8;
 const PECAS=new Set(['intro','fogueira','cidade','cidade-2','cidade-noite','vila','bioma-0','bioma-1','bioma-2','bioma-3','bioma-4','bioma-5','bioma-6','bioma-7','bioma-9','noite','cripta','lua','caca','dimensao','desperta']);
 TEMAS['cidade-2']=TEMAS['cidade-noite']=TEMAS.cidade;
 const Orq={b:new Map(),pos:{},no:null,k:'',t0:0,off:0,falhou:new Set(),
- async pega(k){if(this.b.has(k))return this.b.get(k);const p=fetch('musicas/pecas/'+k+'.mp3?v=2').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,n)=>Au.ctx.decodeAudioData(a,s,n)));this.b.set(k,p);if(this.b.size>4)for(const q of this.b.keys()){if(q!=k&&q!=this.k){this.b.delete(q);break}}try{return await p}catch(e){this.b.delete(k);this.falhou.add(k);return null}},
+ async pega(k){if(this.b.has(k))return this.b.get(k);const p=fetch('musicas/pecas/'+k+'.mp3?v=3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((s,n)=>Au.ctx.decodeAudioData(a,s,n)));this.b.set(k,p);if(this.b.size>4)for(const q of this.b.keys()){if(q!=k&&q!=this.k){this.b.delete(q);break}}try{return await p}catch(e){this.b.delete(k);this.falhou.add(k);return null}},
  guarda(){if(this.no&&this.dur)this.pos[this.k]=(this.off+Au.t-this.t0)%this.dur},
  async toca(k,bus){this.guarda();const v=this.no;this.no=null;if(v)try{v.stop(Au.t+2)}catch(e){}this.k=k;const b=await this.pega(k);if(!b||Trk.bus!=bus)return;const c=Au.ctx,s=c.createBufferSource();s.buffer=b;s.loop=k!='desperta';this.dur=b.duration;this.off=['caca','lua','desperta','intro'].includes(k)?0:this.pos[k]||0;s.connect(bus);s.start(0,this.off);this.t0=Au.t;this.no=s},
  para(){this.guarda();if(this.no)try{this.no.stop(Au.t+2)}catch(e){}this.no=null;this.k=''}};

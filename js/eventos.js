@@ -38,7 +38,7 @@ function evCard(){const e=$('#evt');if(!e)return;if(!EVT){e.hidden=true;return}c
 function evFim(ok,msg){const e=EVT;if(!e)return;EVT=null;EVD.t=night()>.5?rnd(80,140):rnd(130,230);const L=[].concat(e.m||[]);for(const m of L)if(m&&!m.dead&&!(D&&D.ms.includes(m))){if(e.k=='wendigo'||e.k=='cego'||e.k=='procissao'){m.dead=true;burst(m.x,m.y-16,'#5a4464',24)}else m.ev=0}evCard();if(!e.net)Net.send('evx',{k:e.k});
  if(ok){const s=P.d.stats;s.ev=(s.ev||0)+1;P.d.evs=P.d.evs||{};P.d.evs[e.k]=(P.d.evs[e.k]||0)+1;const x=14+P.d.lvl*5;addXp(x);UI.toast((msg||'Você sobreviveu a: '+EVS[e.k].nome)+'. +'+x+' de experiência','#8fe3c8');Au.fx('open');step()}}
 /* ---------- por quadro ---------- */
-function eventoTick(dt){if(!EVT){if(podeEv()&&(EVD.t-=dt)<0){const pr=EVD.prox&&night()>.5&&P.d.lvl>=EVS[EVD.prox].l?EVD.prox:0,k=pr||sorteia();if(!k||!evIni(k))EVD.t=20;else if(pr)EVD.prox=0}return}
+function eventoTick(dt){if(!EVT){sinoEv(dt);if(podeEv()&&(EVD.t-=dt)<0){const pr=EVD.prox&&night()>.5&&P.d.lvl>=EVS[EVD.prox].l?EVD.prox:0,k=EVD.fix||pr||sorteia();EVD.fix=0;if(!k||!evIni(k))EVD.t=20;else if(pr)EVD.prox=0}return}
  const e=EVT,E=EVS[e.k];if(D||R.on||Cut.on)return;e.t+=dt;const u=$('#evt u');if(u)u.style.width=clamp(1-e.t/e.d,0,1)*100+'%';if(P.safe&&!['nevoa','chuva','eclipse','sopro'].includes(e.k)&&e.t>4&&!e.net)return evFim(1,'Paredes, porta e telhado seguraram: '+E.nome);if(inDun(P.y>>4)||naCid(P.x>>4,P.y>>4))return evFim(0);
  if(e.m&&!Array.isArray(e.m)&&e.m.dead)return evFim(0);
  const F=EVF[e.k];if(F&&F(e,dt)===1)return;if(EVT==e&&e.t>=e.d)evFim(e.k!='imitador'&&e.k!='caixa',e.k=='wendigo'?'O Wendigo perdeu o rastro':e.k=='horda'?'A horda passou':0)}

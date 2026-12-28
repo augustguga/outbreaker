@@ -48,9 +48,9 @@ const Amb={L:null,t:0,s:0,agua:0,raio:0,clar:0,
   if(this.f>0&&Math.random()<dt*9*this.f)Au.nz(t,rnd(.012,.04),rnd(.06,.24)*this.f*(q||.3),'bandpass',rnd(900,3600),this.out,2);
   if(this.agua>.45&&q&&Math.random()<dt*3.2*this.agua)Au.osc('sine',rnd(420,900),t,.07,.035,this.out,rnd(900,1500));
   // grilos e sapos em ondas
-  const n=inDun(P.y>>4)?0:night();if(q&&n>.4&&rainA<.4){const b=W.biome(P.x>>4,P.y>>4);if([0,1,2,6,9].includes(b)&&Math.random()<dt*1.5)for(let i=0;i<4;i++)Au.osc('sine',4100+b*140,t+i*.065,.035,.018,this.out)}
+  const n=inDun(P.y>>4)?0:night();if(q&&n>.4&&rainA<.4&&!(window.Mesa&&Mesa.quieto)){const b=W.biome(P.x>>4,P.y>>4);if([0,1,2,6,9].includes(b)&&Math.random()<dt*1.5)for(let i=0;i<4;i++)Au.osc('sine',4100+b*140,t+i*.065,.035,.018,this.out)}
   // coracao quando a lucidez cai
-  const fear=1-P.d.san/100;if(fear>.55&&q&&(this.co=(this.co||0)-dt)<0){this.co=1.25-fear*.5;Au.osc('sine',62,t,.16,.6*fear,this.out,38);Au.osc('sine',54,t+.2,.2,.45*fear,this.out,34)}
+  const fear=1-P.d.san/100;if(fear>.55&&q&&(this.co=(this.co||0)-dt)<0){this.co=1.25-fear*.5;Au.osc('sine',62,t,.16,.6*fear,Au.corpo||this.out,38);Au.osc('sine',54,t+.2,.2,.45*fear,Au.corpo||this.out,34)}
   // tempestade: clarao primeiro, trovao depois
   this.clar=Math.max(0,this.clar-dt*3.4);if(rainA>.45&&!inDun(P.y>>4)&&(this.raio-=dt)<0){const l=Math.random();if(this.raio<-.5||this.raio0){this.clar=(1-l*.7);if(!R.on)this.trovao(.75*(1-l*.55),l)}this.raio0=1;this.raio=rnd(7,22)}
   if(q&&!D&&this.s<0){this.s=rnd(2.2,6.5);this.solto(inDun(P.y>>4)?-1:W.biome(P.x>>4,P.y>>4),n)}}};
