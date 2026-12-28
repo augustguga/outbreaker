@@ -52,13 +52,13 @@ function chamaC(t){const k=Math.floor(t*14);if(FG.n==k||!FOGO.complete||!FOGO.na
  const passe=(al,f,es)=>{x.globalAlpha=al;const base=150;for(let y=0;y<FG.h;y+=2){const u=clamp((base-y)/base,0,1),a=u*u,off=Math.round((Math.sin(y*.075+T*7.4+f)*5.5+Math.sin(y*.19+T*12.6+f*2)*2.6)*a),Y=base-(base-y)*(y<base?es+a*.05*Math.sin(T*5+f):1);x.drawImage(FOGO,0,y,FG.w,2,12+off,Y+24,FG.w,2.6)}};
  passe(.5,2.4,1.1+.05*Math.sin(T*6.1));passe(1,0,1+.045*Math.sin(T*8.3)+.03*Math.sin(T*13.7));x.globalAlpha=1}
 function capa(x,w,h,t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#08050e';x.fillRect(0,0,w,h);if(!CAPA.complete||!CAPA.naturalWidth)return;
- const calmo=!PF.tremor,iw=1344,ih=756,z=Math.max(w/iw,h/ih)*(1.03+(calmo?0:Math.sin(t*.1)*.012)),cx0=672,ox=w/2-cx0*z,oy=(h-ih*z)*.42,X=a=>ox+a*z,Y=b=>oy+b*z;
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(CAPA,ox,oy,iw*z,ih*z);
+ const calmo=!PF.tremor,iw=1344,ih=756,larga=w/h>1.95,z=(larga?Math.max(h/690,w/iw*.8):Math.max(w/iw,h/ih))*(1.03+(calmo?0:Math.sin(t*.1)*.012)),cx0=672,ox=w/2-cx0*z,oy=larga?-8*z:(h-ih*z)*.42,X=a=>ox+a*z,Y=b=>oy+b*z;
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(larga){const q=w/iw*1.05;x.globalAlpha=.3;x.drawImage(CAPA,(w-iw*q)/2,(h-ih*q)*.5,iw*q,ih*q);x.globalAlpha=1}x.drawImage(CAPA,ox,oy,iw*z,ih*z);if(larga&&ox>0)for(const s of[0,1]){const a=s?w-ox:ox,L=Math.min(w*.16,ox+w*.09),g=x.createLinearGradient(s?w-ox+ox*.15:ox*.85,0,s?w-ox-L:ox+L,0);g.addColorStop(0,'rgba(7,4,13,1)');g.addColorStop(1,'rgba(7,4,13,0)');x.fillStyle=g;x.fillRect(s?a-L:0,0,ox+L,h)}
  chamaC(calmo?t*.5:t);if(FG.c){x.imageSmoothingEnabled=false;x.drawImage(FG.c,X(FG.x-12),Y(FG.y-24),FG.c.width*z,FG.c.height*z);x.imageSmoothingEnabled=true}
  const ca=(Math.sin(t*8.3)+Math.sin(t*13.7+1)+Math.sin(t*5.1+2))/3,lua=.5+.5*Math.sin(t*.62),gl=(a,b,r,c,al,ry=1)=>{if(al<=0)return;x.globalAlpha=clamp(al,0,1);x.drawImage(A.glow(c),X(a)-r*z,Y(b)-r*ry*z,r*2*z,r*2*ry*z)};
  x.globalCompositeOperation='lighter';
  // lua de sangue: respira devagar e tinge nuvens, serra e rio
- x.globalCompositeOperation='overlay';gl(677,152,250,'#ff3a1a',.34+.36*lua);gl(677,152,250,'#ff3a1a',.2*lua);x.globalCompositeOperation='lighter';gl(677,152,470,'#a80c16',.13+.13*lua);gl(677,270,640,'#8a0a1a',.16+.14*lua,.55);gl(690,436,150,'#ff2a2a',.12+.14*lua,.34);for(const[a,b,r]of[[424,268,70],[1180,276,60],[250,276,50],[838,336,46]])gl(a,b,r,'#ff2a2a',.1+.16*lua,.6);
+ x.globalCompositeOperation='overlay';gl(677,152,250,'#ff3a1a',.3+.32*lua);gl(677,152,250,'#ff3a1a',.12*lua);x.globalCompositeOperation='lighter';gl(677,152,470,'#a80c16',.13+.13*lua);gl(677,270,640,'#8a0a1a',.16+.14*lua,.55);gl(690,436,150,'#ff2a2a',.12+.14*lua,.34);for(const[a,b,r]of[[424,268,70],[1180,276,60],[250,276,50],[838,336,46]])gl(a,b,r,'#ff2a2a',.1+.16*lua,.6);
  for(const a of[667,684])gl(a,134,9,'#ff5a3a',.45+.5*Math.pow(Math.max(0,Math.sin(t*1.3)),2));
  // fogo: a luz bate no chao e em quem esta em volta
  gl(668,640,150+ca*12,'#ff8a2a',.42+.12*ca);gl(668,690,380+ca*16,'#ff6a1a',.26+.08*ca,.42);for(const[a,b,r]of[[470,540,110],[412,400,54],[850,590,110],[962,420,50],[1010,520,90],[232,500,80],[1170,500,90]])gl(a,b,r,'#ff7a2a',(r<60?.2:.15)+.07*ca);
