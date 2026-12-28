@@ -6,7 +6,9 @@ const FRM={"dread":[326,281,194.0,263.0,82,91,21,282,280],"dread2":[462,369,264.
 const FESC=3.4,QAN={idle:[0,6],walk:[6,8],atk:[14,7],dor:[21,1],morte:[22,5]},FOLHA={},VERS=(document.currentScript&&document.currentScript.src.split('?')[1])||'';
 function folha(k){let f=FOLHA[k];if(f)return f;f=FOLHA[k]={ok:0,im:new Image(),cb:[]};f.im.onload=()=>{f.ok=1;f.cb.forEach(c=>c());f.cb=[]};f.im.onerror=()=>{setTimeout(()=>{if(FOLHA[k]==f){const c=f.cb;delete FOLHA[k];const n=folha(k);n.ok?c.forEach(q=>q()):n.cb.push(...c)}},4000)};f.im.src='assets/bichos/'+k+'.webp?'+VERS;return f}
 const pede=L=>{for(const k of L)if(FRM[k])folha(k)};
-const quadroDe=(an,t,q)=>{const[a,n]=QAN[an]||QAN.idle;return a+(q==null?((Math.floor(t*(an=='walk'?11:6))%n)+n)%n:Math.min(n-1,Math.floor(clamp(q,0,.999)*n)))};
+/* parado nao e um vai e vem: prende num quadro, pula dois, volta. O corpo engasga */
+const TRAVA=[0,0,1,1,2,3,3,3,4,4,5,5,5,0,2,3,3,4,5,5];
+const quadroDe=(an,t,q)=>{const[a,n]=QAN[an]||QAN.idle;return a+(q==null?an=='walk'?((Math.floor(t*11+.9*Math.sin(t*5.5))%n)+n)%n:n==6?TRAVA[((Math.floor(t*7)%20)+20)%20]:((Math.floor(t*6)%n)+n)%n:Math.min(n-1,Math.floor(clamp(q,0,.999)*n)))};
 // quadro colorido (golpe branco, praga, silhueta, chefe de outra cor): fica guardado para nao pintar de novo
 const TINTO=new Map();
 function tinto(k,i,cor){const q=k+i+cor.join();let c=TINTO.get(q);if(c)return c;const f=folha(k),[w,h]=FRM[k];c=mk(w,h);const x=c.getContext('2d');if(cor[0]=='hue')x.filter='hue-rotate('+cor[1]+'deg)';x.drawImage(f.im,i%7*w,(i/7|0)*h,w,h,0,0,w,h);if(cor[0]!='hue'){x.globalCompositeOperation='source-atop';x.globalAlpha=cor[1];x.fillStyle=cor[0];x.fillRect(0,0,w,h)}if(TINTO.size>260)TINTO.delete(TINTO.keys().next().value);TINTO.set(q,c);return c}
@@ -14,9 +16,12 @@ function tinto(k,i,cor){const q=k+i+cor.join();let c=TINTO.get(q);if(c)return c;
 function vulto(x,h,t){x.globalCompositeOperation='source-over';const a=x.globalAlpha;x.globalAlpha=a*.7;x.drawImage(A.glow('#0a0612'),-h*.5,-h*1.05,h,h*1.1);x.globalAlpha=a*(.6+.4*Math.sin(t*3));x.fillStyle='#ff4a3a';for(const s of[-1,1]){x.beginPath();x.arc(-h*.1+s*h*.08,-h*.62,h*.03,0,TAU);x.fill()}x.globalAlpha=a}
 /* o: r virado para a direita, h altura, mv andando, an animacao, q ponto da animacao (0 a 1), tint, fx, al */
 mob=function(x,k,X,Y,t,o={}){const F=FRM[k];if(!F)return 0;const H=o.h||MOBH(k),z=H/F[4],f=folha(k);x.save();x.translate(X,Y);if(o.al!=null)x.globalAlpha=o.al;if(!f.ok){vulto(x,H,t);x.restore();return H}
- const an=o.an||(o.mv?'walk':'idle'),i=quadroDe(an,t*(o.mv&&o.mv!==true&&o.mv<1&&an=='walk'?.6:1),o.q),s=z/FESC,cor=o.fx=='white'?['#ffffff',.78]:o.tint?[o.tint[0],Math.round(o.tint[1]*8)/8]:o.hue?['hue',o.hue]:null;
+ const an=o.an||(o.mv?'walk':'idle'),i=quadroDe(an,t*(o.mv&&o.mv!==true&&o.mv<1&&an=='walk'?.6:1),o.q),s=z/FESC,cor=o.fx=='white'?['#fff0e0',.5]:o.tint?[o.tint[0],Math.round(o.tint[1]*8)/8]:o.hue?['hue',o.hue]:null;
  // respiracao entre um quadro e outro, para nunca parecer travado
- const b=o.q==null?Math.sin(t*3.1)*.012:0;x.scale((o.r?-s:s)*(1-b),s*(1+b));const im=cor?tinto(k,i,cor):f.im;if(cor)x.drawImage(im,-F[2],-F[3]);else x.drawImage(im,i%7*F[0],(i/7|0)*F[1],F[0],F[1],-F[2],-F[3],F[0],F[1]);x.restore();return H};
+ const b=o.q==null?Math.sin(t*3.1)*.012:0;x.scale((o.r?-s:s)*(1-b),s*(1+b));
+ // tique: a cabeca cai de lado e fica; de tempos em tempos o corpo inteiro falha por um instante
+ const viv=o.q==null&&(an=='idle'||an=='walk')&&!(o.tint&&o.tint[1]>.8),sd=k.length*1.7+k.charCodeAt(1)*.31,e0=viv?(t+sd*3)%(4.6+sd%2.2):0,fal=viv&&e0<.4&&H>=28;if(viv&&an=='idle'){const n=hash2(Math.floor(t*1.25+sd),9,5);if(n<.2)x.rotate((n<.1?1:-1)*.055)}
+ const g=fal?Math.floor(t*21):0,j=fal?[21,i,16][((g%3)+3)%3]:i,im=cor?tinto(k,j,cor):f.im,ax=cor?0:j%7*F[0],ay=cor?0:(j/7|0)*F[1];if(fal){const N=6,hh=F[1]/N;for(let z=0;z<N;z++)x.drawImage(im,ax,ay+z*hh,F[0],hh,-F[2]+(hash2(z,g,7)-.5)*F[0]*.085*(1-z/N),-F[3]+z*hh,F[0],hh+.6)}else x.drawImage(im,ax,ay,F[0],F[1],-F[2],-F[3],F[0],F[1]);x.restore();return H};
 bossDraw=function(x,seed,X,Y,t,fx,o={}){const i=seed%6,H=BH[i];mob(x,'b'+i,X,Y,t,{h:H,fx,hue:fx?0:[0,40,-46,96,-90][Math.floor(seed/6)%5],...o});return H};
 /* icone: recorta a caixa justa; os grandes respiram */
 const pinta=(c,k,h,cor,t=0)=>{const F=FRM[k],x=c.getContext('2d'),W=c.width;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);x.imageSmoothingQuality='high';const bw=F[7]-F[5],bh=F[8]-F[6],s=W*.96/Math.max(bw,bh),i=quadroDe('idle',t);x.translate(W/2-(F[5]+bw/2)*s,W*.98-F[8]*s);x.scale(s,s);cor?x.drawImage(tinto(k,i,cor),0,0):x.drawImage(folha(k).im,i%7*F[0],0,F[0],F[1],0,0,F[0],F[1])};
