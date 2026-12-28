@@ -54,12 +54,12 @@ WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde, E
 I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
 
 ## Trilha sonora
-A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, Refrão, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os grunhidos dos monstros também são feitos na hora, em `js/grunhidos.js`.
+A trilha é original e tocada na hora pelo jogo, em quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, Refrão, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
 
 ## Engrenagem
 Volumes separados: geral, música, efeitos, ambiente (vento, rio, chuva, fogo, insetos, trovão) e o som do seu instrumento. Também tremor da tela, clarões, partículas, nitidez e tela cheia.
 
 ## Ajustes e testes
-Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Testes, com Node: `node testes/duelo.js`, e também `chefes`, `solos`, `musica`, `cripta`, `banda`, `conteudo`, `save` e `susto`.
+Os números de equilíbrio ficam em `js/balance.js` e no topo de `js/ficha.js`; os eventos, em `js/eventos.js`. Os monstros e os impactos são imagens geradas pelos programas de `ferramentas/forno` (Python com numpy, scipy e Pillow): `python3 assa.py pasta` e `python3 golpe.py pasta`. Testes, com Node: `node testes/duelo.js`, e também `chefes`, `solos`, `musica`, `cripta`, `banda`, `conteudo`, `save`, `susto` e `som`.
 
 Projeto de estudo, sem fins comerciais. Fontes Jersey 10 e 15: licença OFL. Biblioteca supabase-js: licença MIT.
