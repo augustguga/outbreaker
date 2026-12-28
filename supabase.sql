@@ -25,3 +25,7 @@ grant execute on function public.create_world(text,bigint),public.join_world(tex
 -- canal em tempo real so para membros do mundo
 create policy "world rx" on realtime.messages for select to authenticated using(realtime.topic() like 'world:%' and public.is_member(split_part(realtime.topic(),':',2)::uuid));
 create policy "world tx" on realtime.messages for insert to authenticated with check(realtime.topic() like 'world:%' and public.is_member(split_part(realtime.topic(),':',2)::uuid));
+-- apagar um mundo: o dono apaga para todos, convidado so sai
+create or replace function public.leave_world(p_id uuid) returns text language plpgsql security definer set search_path='' as $$declare o uuid;begin if auth.uid() is null then raise exception 'login';end if;if not exists(select 1 from public.world_members m where m.world_id=p_id and m.user_id=auth.uid()) then raise exception 'not found';end if;select owner into o from public.worlds where id=p_id;if o=auth.uid() then delete from public.worlds where id=p_id;return 'apagado';end if;delete from public.world_members where world_id=p_id and user_id=auth.uid();return 'saiu';end$$;
+revoke execute on function public.leave_world(uuid) from public,anon;
+grant execute on function public.leave_world(uuid) to authenticated;
