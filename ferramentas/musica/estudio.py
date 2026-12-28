@@ -10,7 +10,7 @@ PC=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
 def nota(s):
     m=re.match(r'([A-G])([#b]*)(-?\d)$',s);assert m,s
     return PC[m[1]]+m[2].count('#')-m[2].count('b')+12*(int(m[3])+1)
-QL={'':(0,4,7),'m':(0,3,7),'7':(0,4,7,10),'m7':(0,3,7,10),'M7':(0,4,7,11),'m7b5':(0,3,6,10),'dim':(0,3,6),'dim7':(0,3,6,9),'sus4':(0,5,7),'sus2':(0,2,7),'add9':(0,4,7,14),'m9':(0,3,7,14),'6':(0,4,7,9),'m6':(0,3,7,9),'5':(0,7,12),'mM7':(0,3,7,11),'7b9':(0,4,7,13),'aug':(0,4,8)}
+QL={'':(0,4,7),'m':(0,3,7),'7':(0,4,7,10),'m7':(0,3,7,10),'M7':(0,4,7,11),'m7b5':(0,3,6,10),'dim':(0,3,6),'dim7':(0,3,6,9),'sus4':(0,5,7),'sus2':(0,2,7),'add9':(0,4,7,14),'m9':(0,3,7,14),'6':(0,4,7,9),'m6':(0,3,7,9),'5':(0,7,12),'mM7':(0,3,7,11),'7b9':(0,4,7,13),'aug':(0,4,8),'M9':(0,4,7,11,14),'9':(0,4,7,10,14),'m11':(0,3,7,10,17),'13':(0,4,10,14,21)}
 def acorde(s):
     s,_,b=s.partition('/');m=re.match(r'([A-G][#b]*)(.*)$',s);r=nota(m[1]+'0')%12
     return r,[(r+i)%12 for i in QL[m[2]]],(nota(b+'0')%12 if b else r)
@@ -116,8 +116,25 @@ def toque(inst,notas,v=70,pan=0,mol=1.4,tag='t',o=0):
         for w in notas.split():
             b,t,n,d=w.split(':');E.append((t0+(float(b)-1)*F.U+float(t),float(d),nota(n)+12*o,v*P.R.uniform(.93,1.05)))
     return f
+def comp(inst,golpes,c=58,v=60,pan=0,mol=1,tag='c',arr=.03,so=None):
+    "acorde batido: golpes=(tempo,duracao,forca), com as notas levemente arpejadas"
+    def f(P,F,t0):
+        E=P.canal(inst,pan,mol,tag);ant=None
+        for i,b in enumerate(F.ac):
+            if so and not(so[0]<=i<so[1]):continue
+            for t,d,x in golpes if not isinstance(golpes[0],list) else golpes[i%len(golpes)]:
+                a=b[min(len(b)-1,int(t*len(b)//F.U))];r,pcs,bs=acorde(a);ant=voz(pcs,c,ant)
+                for j,m in enumerate(ant):E.append((t0+i*F.U+t+j*arr+P.R.normal(0,.012),d,m,v*x*P.R.uniform(.88,1.05)))
+    return f
+def bordao(inst,notas,v=46,pan=0,mol=1,tag='z'):
+    "nota pedal continua, como a viela de roda e a gaita"
+    def f(P,F,t0):
+        E=P.canal(inst,pan,mol,tag)
+        for k in range(0,F.n,4):
+            for n in notas.split():E.append((t0+k*F.U,min(4,F.n-k)*F.U*1.03,nota(n),v))
+    return f
 # ---------- render ----------
-ALVO=dict(m=(-25,82),a=(-32,52),p=(-34,36),b=(-31,68),d=(-32,62),o=(-31,66),t=(-34,40),u=(-34,48))
+ALVO=dict(m=(-25,82),a=(-32,52),p=(-34,36),b=(-31,68),d=(-32,62),o=(-31,66),t=(-34,40),u=(-34,48),c=(-32,56),z=(-36,46))
 def nivela(x,k,E):
     "mesa de som: cada papel tem um volume alvo, e a forca escrita na partitura desloca dai"
     ref=abs(x).max(1);z=x[ref>ref.max()*.03]
@@ -168,6 +185,25 @@ def ir(sec,seed=3):
     o*=np.clip((t-.018)/.03,0,1)[:,None]
     for d,g in((.021,.5),(.034,.4),(.047,.34),(.063,.26)):o[int(d*SR),R.integers(0,2)]+=g*8
     return o/np.sqrt((o**2).sum(0)).mean()
+def fita(y,P,tm):
+    n=len(y);t=np.arange(n)/SR;R=np.random.default_rng(11);T_=n/SR
+    # oscila em ciclos inteiros, para o laco fechar
+    w=.0011*np.sin(2*np.pi*round(.55*T_)/T_*t)+.0004*np.sin(2*np.pi*round(3.1*T_)/T_*t+1);p=np.arange(n)+w*SR
+    y=np.stack([np.interp(p%n,np.arange(n),y[:,c]) for c in(0,1)],1)
+    y=np.tanh(y*2.1)/2.1;z=np.vstack([y[-SR:],y]);y=sosfilt(butter(2,4200,'low',fs=SR,output='sos'),z,axis=0)[SR:]
+    d=np.ones(n)
+    for u in P.bumbos:
+        a=int(tm(u)*SR);q=np.arange(int(.34*SR));q=q[a+q<n];d[a+q]=np.minimum(d[a+q],1-.42*np.exp(-q/SR/.11))
+    y=y*d[:,None];r=np.sqrt((y**2).mean())
+    po=np.zeros((n,2))
+    for _ in range(int(T_*9)):
+        a=R.integers(0,n-400);po[a:a+90,R.integers(0,2)]+=R.normal(size=90)*np.exp(-np.arange(90)/R.uniform(3,16))*R.uniform(.1,1)**2
+    po=sosfilt(butter(2,[900,6500],'band',fs=SR,output='sos'),po,axis=0);ch=sosfilt(butter(1,[300,5000],'band',fs=SR,output='sos'),R.normal(size=(n,2)),axis=0)
+    fo=np.zeros((n,2))# estalos do fogo
+    for _ in range(int(T_*1.6)):
+        a=R.integers(0,n-6000);l=R.integers(500,2600);fo[a:a+l]+=(R.normal(size=l)*np.exp(-np.arange(l)/R.uniform(80,500))*R.uniform(.2,1))[:,None]*R.uniform(.3,1,2)
+    fo=sosfilt(butter(2,[250,2600],'band',fs=SR,output='sos'),fo,axis=0)
+    return y+po*r*1.5+ch*r*.028+fo*r*.55
 def grava(P,dest,lufs=-17,kb=112,laco=True):
     tm=tempo(P);fim=int(tm(P.t)*SR);ca=int(max(3.5,P.sala*1.4)*SR);n=fim+ca;sec=np.zeros((n,2));env=np.zeros((n,2))
     for k,E in P.ev.items():
@@ -179,7 +215,7 @@ def grava(P,dest,lufs=-17,kb=112,laco=True):
     h=ir(P.sala);w=np.stack([fftconvolve(env[:,c],h[:,c])[:n] for c in(0,1)],1);w=sosfilt(butter(1,170,'high',fs=SR,output='sos'),w,axis=0);y=sec+w*P.molhado
     if laco:y[:ca]+=y[fim:fim+ca];y=y[:fim]
     else:y[-SR:]*=np.linspace(1,0,SR)[:,None]
-    y=sosfilt(butter(2,32,'high',fs=SR,output='sos'),y,axis=0);y=y+.55*sosfilt(butter(1,3200,'high',fs=SR,output='sos'),y,axis=0);r=np.sqrt((y**2).mean());y*=.12/r;y=np.tanh(y*1.05)/1.05
+    y=sosfilt(butter(2,32,'high',fs=SR,output='sos'),y,axis=0);y=fita(y,P,tm) if getattr(P,'lofi',0) else y+.55*sosfilt(butter(1,3200,'high',fs=SR,output='sos'),y,axis=0);r=np.sqrt((y**2).mean());y*=.12/r;y=np.tanh(y*1.05)/1.05
     raw=dest+'.f32';y.astype(np.float32).tofile(raw);i=['ffmpeg','-y','-hide_banner','-f','f32le','-ar',str(SR),'-ac','2','-i',raw]
     q=subprocess.run(i+['-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',q)[-1])
     subprocess.run(i+['-af',f'volume={lufs-L}dB,alimiter=limit=.89:level=0:latency=1','-c:a','libmp3lame','-b:a',f'{kb}k',dest+'.mp3'],capture_output=True);os.remove(raw)
