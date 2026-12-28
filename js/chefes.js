@@ -22,10 +22,10 @@ const FINAL={n:'Última Partitura',lab:'',col:'#ffd89a',pad:'AASADSAF',regra:'El
 const copia=n=>n.map(q=>[...q]),pega=(n,ps)=>ps.map(p=>{const q=n.find(z=>z[0]>=p)||n[n.length-1]||[0,'bd'];return[p,...q.slice(1)]});
 const espelho=n=>{const t=n.map(q=>q[0]);return n.map((q,k)=>[t[k],...n[n.length-1-k].slice(1)])};
 const desloca=(n,d)=>n.filter(q=>q[0]+d<16).map(q=>[q[0]+d,...q.slice(1)]);
-const chefeDe=m=>m.boss?m.final?FINAL:CHEFES[(m.seed||0)%6]:m.reg?m.final?FINAL:REGENTE:null;
+const chefeDe=m=>m.dread?DREADR:m.boss?m.final?FINAL:CHEFES[(m.seed||0)%6]:m.reg?m.final?FINAL:REGENTE:null;
 // qual regra vale neste compasso do final
 const regraFinal=i=>[...CHEFES,REGENTE][Math.floor(((i%56)+56)%56/3)%7];
-const velDe=(m,i)=>{const c=chefeDe(m);return c&&c.vel?c.vel(i):1};
+const velDe=(m,i)=>{if(m.dread)return parteD(i).k=='fim'?1.06:1;const c=chefeDe(m);return c&&c.vel?c.vel(i):1};
 // c: {i, frase(i)}; devolve o compasso especial
 function especial(m,c){let k=chefeDe(m);if(!k)return null;if(k.final)k=regraFinal(c.i);return{notas:k.faz(c),regra:k,oculta:k.oculta?1:0}}
 if(typeof module!='undefined')module.exports={CHEFES,REGENTE,FINAL,chefeDe,regraFinal,velDe,especial,espelho,desloca,pega,copia};

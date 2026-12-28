@@ -10,7 +10,7 @@ function bate(el,id,big,crit){const[x,y]=posU(id),h=HU(id);gpAdd({k:'imp',el,big
 let CLARAO=null;
 // nota certa: um feixe curto e um estalo do elemento, sem encher a tela
 function tiro(de,para,el,g,n){const a=posU(de),b=posU(para),hb=HU(para),o=n&&(n.lane||n.str!=null)?((n.str||0)*4-8):0;gpAdd({k:'feixe',el,big:0,a:[a[0]+14,a[1]-20],b:[b[0]-6,b[1]-hb*.5+o],d:.26});const x=b[0],y=b[1]+4,big=R.combo>0&&R.combo%16==0;setTimeout(()=>{if(!D)return;gpAdd({k:'imp',el,big,crit:0,x:x+rnd(-8,8),y:y+rnd(-14,2),h:hb,d:big?1:.45,mini:!big&&g<3?.55:.75});if(big){shake=Math.max(shake,9);CLARAO={t:tick,c:PAL[el][1]};Au.osc('sine',80,Au.t,.6,.6,Au.sfx,30)}else Au.nz(Au.t,.06,.16,'bandpass',1500)},150)}
-function cortina(id,nome,el,heroi){const u=D&&D.S&&D.S.u.find(q=>q.id==id);if(!u)return;CORTE={t0:tick,d:.95,k:u.boss?'b'+((u.seed||0)%6):u.reg?'regente':u.k,u:u.side=='h'?u:null,n:nome,el,heroi};Au.osc('sawtooth',55,Au.t,.8,.3,Au.sfx,110);Au.nz(Au.t,.5,.2,'highpass',2000);Au.drum('bd',Au.t,1);Au.drum('bd',Au.t+.12,1)}
+function cortina(id,nome,el,heroi){const u=D&&D.S&&D.S.u.find(q=>q.id==id);if(!u)return;CORTE={t0:tick,d:.95,k:u.dread?'dread':u.boss?'b'+((u.seed||0)%6):u.reg?'regente':u.k,u:u.side=='h'?u:null,n:nome,el,heroi};Au.osc('sawtooth',55,Au.t,.8,.3,Au.sfx,110);Au.nz(Au.t,.5,.2,'highpass',2000);Au.drum('bd',Au.t,1);Au.drum('bd',Au.t+.12,1)}
 /* ---------- desenho dos impactos, em coordenadas do mundo ---------- */
 const fx1=(x,pts,c,w,al)=>{x.strokeStyle=c;x.lineWidth=w;x.globalAlpha=clamp(al,0,1);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
 const brilho=(x,a,b,r,c,al)=>{if(al<=0||r<=0)return;x.globalAlpha=clamp(al,0,1);x.drawImage(A.glow(c),a-r,b-r,r*2,r*2)};
