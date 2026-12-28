@@ -90,7 +90,7 @@ function perAgua(x,y,r){const a=x>>4,b=y>>4;for(let j=-r;j<=r;j+=2)for(let i=-r;
 // nada nasce perto do fogo
 {const a=spawn;spawn=function(){if(!inDun(P.y>>4)){if(P.paz>tick)return;const c=campo();if(vale(c))return;const n=mobs.length;a();for(let i=mobs.length-1;i>=n;i--)if(clarao(mobs[i].x,mobs[i].y,70))mobs.splice(i,1);return}a()}}
 /* ---------- por quadro ---------- */
-function vivoTick(dt){if(D){vivoTick.d=1;return}if(vivoTick.d){vivoTick.d=0;P.paz=tick+LUZ.paz;for(const m of mobs)if(!m.ev)desiste(m,10)}
+function vivoTick(dt){if(D){vivoTick.d=1;return}if(vivoTick.d){vivoTick.d=0;P.paz=tick+45;for(const m of mobs)if(!m.ev)desiste(m,10)}
  if(!inDun(P.y>>4)){const u=trilha[trilha.length-1];if(!u||Math.hypot(u.x-P.x,u.y-P.y)>9){trilha.push({x:P.x,y:P.y,i:(u?u.i:0)+1});if(trilha.length>90)trilha.shift()}}
  HIP=Math.max(0,HIP-dt*.8);brasas=brasas.filter(b=>b.t>tick);for(const b of brasas)if(Math.hypot(b.x-P.x,b.y-P.y)<9&&!(P.qb>tick)&&!(P.z>0)){P.qb=tick+1.4;P.d.hp=Math.max(1,P.d.hp-3);txt(P.x,P.y-32,'-3','#ff8a3d');Au.nz(Au.t,.2,.2,'highpass',1800);UI.hud()}
  // aviso de entrada no acampamento
