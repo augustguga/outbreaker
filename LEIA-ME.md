@@ -55,7 +55,7 @@ Quatro etapas: partitura e tubos, fole e alavanca, pergunta e resposta nos dois 
 Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
 
 ## Versão 25: a caçada
-- História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Osric Breu ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
+- História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Ulric Stein ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
 - Quatro sentidos: cada criatura acha você por audição, faro, mente ou visão. O Caderno (N) diz qual e como despistar. Dados em `js/caca.js`.
 - Luz segura as criaturas comuns. As épicas, quando estão caçando, só param em refúgio completo, torre de luz, casa fechada ou cidade.
 - "Sendo caçado" aparece nas condições, com coração, bordas da tela e som abafado. Regulável nos Ajustes.
@@ -63,6 +63,10 @@ Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v27
+- O guia agora se chama Ulric Stein.
+- Tocar pelo microfone, sem cabo (`js/microfone.js`): P, Usar o microfone. Mede o quarto, a caixa de som e a força da sua mão, e ajusta sozinho. Lembra a escolha e religa ao entrar. Teste: `node testes/microfone.js`.
 
 ## O que mudou na v26
 Som e canções:
