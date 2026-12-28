@@ -1,5 +1,5 @@
 'use strict';
-/* ================= DREADPIPE, a parte que nao tem tela, som nem rede: planta, relogio do monstro, regras de quem e pego, puzzles e a forma da luta =================
+/* ================= GRAVELUNG, a parte que nao tem tela, som nem rede: planta, relogio do monstro, regras de quem e pego, puzzles e a forma da luta =================
    Tudo aqui e testavel com: node testes/dread.js */
 const DP={slot:[998,0],W:58,H:60,ini:[28,54],velas:n=>n>1?6:4,
  // segundos de cada momento, por pressao (0 a 3)

@@ -16,8 +16,8 @@ const SONG={
  pulso:{n:'Pulso Vermelho',b:5,bpm:88,r:57,m:'frigio',dr:'d13',buff:'dmg',v:.18,ch:[0,1,0,1],mel:['0.4 0.4 1.4 0.4','2.4 1.4 0.4 1.4','0.4 4.4 3.4 2.4','1.4 2.4 0.8']},
  cicatriz:{n:'Cicatriz',b:5,bpm:62,r:57,m:'menor',dr:'d9',buff:'leech',v:.04,ch:[0,5,3,4],mel:['4.8 3.4 2.4','5.8 4.8','3.4 2.4 1.4 2.4','4.4 1.4 0.8']},
  vesperal:{n:'A Canção de Vesperal',sec:'O Andarilho ensina em noites de fogueira',bpm:68,r:62,m:'maior',dr:'d11',buff:'luck',v:.6,ch:[0,4,5,3],mel:['2.4 4.4 5.4 4.4','4.4 6.4 5.4 4.4','5.4 4.4 2.4 0.4','3.4 1.4 0.8']},
- vigilia:{n:'Vigília de Oda',sec:'Oda, a Sineira, canta para quem a visita à noite',bpm:56,r:57,m:'dorico',dr:'d4',buff:'san',v:.6,ch:[0,3,0,6],mel:['0.8 4.8','5.4 4.4 3.8','2.8 3.4 4.4','1.8 0.8']},
- compasso:{n:'O Último Compasso',sec:'O Regente leva consigo. Vença-o',bpm:82,r:57,m:'menor',dr:'d15',buff:'dmg',v:.28,ch:[0,5,3,4],mel:['0.4 2.4 4.4 6.4','7.4 6.4 4.4 2.4','3.4 5.4 4.4 3.4','4.4 4.4 0.8']},
+ vigilia:{n:'Vigília de Oda',sec:'Oda da Torre, canta para quem a visita à noite',bpm:56,r:57,m:'dorico',dr:'d4',buff:'san',v:.6,ch:[0,3,0,6],mel:['0.8 4.8','5.4 4.4 3.8','2.8 3.4 4.4','1.8 0.8']},
+ compasso:{n:'O Último Compasso',sec:'O Rei Quieto leva consigo. Vença-o',bpm:82,r:57,m:'menor',dr:'d15',buff:'dmg',v:.28,ch:[0,5,3,4],mel:['0.4 2.4 4.4 6.4','7.4 6.4 4.4 2.4','3.4 5.4 4.4 3.4','4.4 4.4 0.8']},
  andarilho:{n:'Dueto do Andarilho',sec:'Toque 5 músicas em dupla na fogueira',bpm:74,r:62,m:'dorico',dr:'d12',buff:'crit',v:.18,ch:[0,3,4,0],mel:['0.4 2.4 3.4 4.4','5.4 4.4 3.4 2.4','4.4 3.4 5.4 4.4','2.4 1.4 0.8']}};
 // toda melodia (cancao, criatura, chefe) vira {n,bpm,r,m,mel,ch}
 const MELC={};

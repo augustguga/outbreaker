@@ -15,7 +15,7 @@ const CHEFES=[
   faz:c=>espelho(c.frase(c.i-1)),fim:a=>({quebra:a>=.9})},
  {n:'Contratempo',lab:'NO CONTRATEMPO',col:'#ffe45c',pad:'AADASF',regra:'O tambor empurra tudo para o meio do tempo. Toque no "e", não no número.',
   faz:c=>desloca(c.frase(c.i),2),fim:a=>({quebra:a>=.85})}];
-const REGENTE={n:'Fermata',lab:'SILÊNCIO',col:'#c08aff',pad:'AADASF',regra:'Quando ele ergue a batuta, pare. Qualquer som nesse compasso dói.',
+const REGENTE={n:'Fermata',lab:'SILÊNCIO',col:'#c08aff',pad:'AADASF',regra:'Quando ele ergue o cetro, pare. Qualquer som nesse compasso dói.',
  faz:()=>[],fim:(a,fora)=>({fere:Math.min(1,fora*.3),quebra:!fora,cura:fora?0:.03})};
 // o confronto final passa por todas as regras, uma de cada vez
 const FINAL={n:'Última Partitura',lab:'',col:'#ffd89a',pad:'AASADSAF',regra:'Ele conhece todas as regras. Cada vez, uma delas volta.',final:1};

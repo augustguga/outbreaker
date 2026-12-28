@@ -2,14 +2,14 @@
 /* ================= VIAJANTES: quem anda de noite procura fogo, e quem tem fogo tem plateia =================
    Repertorio = cancoes de fogueira + partituras achadas + melodias de monstros vencidos. O pedido do viajante ensina a ouvir modo e andamento. */
 const PART={
- cartas:{n:'Cartas que Não Chegaram',de:'Nilo',bpm:64,r:62,m:'dorico',ch:[0,3,0,6],mel:['4.6 5.2 4.4 2.4','3.6 4.2 5.8','4.4 2.4 1.4 2.4','1.4 -.4 0.8']},
- covas:{n:'Pá e Lanterna',de:'Zé das Covas',bpm:58,r:57,m:'menor',ch:[0,5,3,4],mel:['0.4 2.4 4.6 3.2','5.8 4.4 2.4','3.4 5.4 7.4 5.4','4.4 1.4 -.8']},
- trilha:{n:'Trilha da Iara',de:'Iara',bpm:88,r:62,m:'mixo',ch:[0,6,3,0],mel:['0.2 2.2 4.4 4.2 5.2 4.4','6.4 5.2 4.2 3.8','3.2 4.2 5.4 7.4 5.4','4.4 2.4 0.8']},
- pipa:{n:'Pipa sem Vento',de:'Téo',bpm:80,r:62,m:'maior',ch:[0,3,4,0],mel:['4.4 7.4 5.2 4.2 2.4','3.4 5.4 5.2 4.2 3.4','1.4 4.4 6.4 4.4','7.4 4.4 0.8']},
- feira:{n:'A Última Feira',de:'Baltazar',bpm:92,r:62,m:'mixo',ch:[0,0,6,3],mel:['0.2 0.2 2.4 4.2 2.2 0.4','4.4 5.4 4.2 2.2 0.4','6.4 5.2 3.2 1.8','3.4 5.4 4.4 2.4']},
+ cartas:{n:'Cartas que Não Chegaram',de:'Nuno',bpm:64,r:62,m:'dorico',ch:[0,3,0,6],mel:['4.6 5.2 4.4 2.4','3.6 4.2 5.8','4.4 2.4 1.4 2.4','1.4 -.4 0.8']},
+ covas:{n:'Pá e Lanterna',de:'Brás Coveiro',bpm:58,r:57,m:'menor',ch:[0,5,3,4],mel:['0.4 2.4 4.6 3.2','5.8 4.4 2.4','3.4 5.4 7.4 5.4','4.4 1.4 -.8']},
+ trilha:{n:'Trilha da Urraca',de:'Urraca',bpm:88,r:62,m:'mixo',ch:[0,6,3,0],mel:['0.2 2.2 4.4 4.2 5.2 4.4','6.4 5.2 4.2 3.8','3.2 4.2 5.4 7.4 5.4','4.4 2.4 0.8']},
+ pipa:{n:'Pipa sem Vento',de:'Telo',bpm:80,r:62,m:'maior',ch:[0,3,4,0],mel:['4.4 7.4 5.2 4.2 2.4','3.4 5.4 5.2 4.2 3.4','1.4 4.4 6.4 4.4','7.4 4.4 0.8']},
+ feira:{n:'A Última Feira',de:'Baltasar',bpm:92,r:62,m:'mixo',ch:[0,0,6,3],mel:['0.2 0.2 2.4 4.2 2.2 0.4','4.4 5.4 4.2 2.2 0.4','6.4 5.2 3.2 1.8','3.4 5.4 4.4 2.4']},
  rede:{n:'Rede e Chuva',de:'Dona Quitéria',bpm:54,r:62,m:'maior',ch:[0,5,3,4],mel:['2.8 4.8','5.6 4.2 2.8','3.6 5.2 7.8','6.8 4.8']},
- anselmo:{n:'Valsa do Anselmo',de:'Mestre Anselmo',bpm:66,r:57,m:'menor',ch:[0,3,4,0],mel:['4.6 5.2 4.4 2.4','3.6 5.2 7.8','6.4 7.4 8.4 6.4','7.8 -.8']},
- mare:{n:'Sal e Saudade',de:'Capitã Rute',bpm:72,r:57,m:'dorico',ch:[0,6,3,0],mel:['0.6 1.2 2.4 4.4','6.6 5.2 3.8','5.6 4.2 3.4 5.4','4.4 2.4 0.8']},
+ anselmo:{n:'Valsa do Anselmo',de:'Frei Anselmo',bpm:66,r:57,m:'menor',ch:[0,3,4,0],mel:['4.6 5.2 4.4 2.4','3.6 5.2 7.8','6.4 7.4 8.4 6.4','7.8 -.8']},
+ mare:{n:'Sal e Saudade',de:'Capitã Berengária',bpm:72,r:57,m:'dorico',ch:[0,6,3,0],mel:['0.6 1.2 2.4 4.4','6.6 5.2 3.8','5.6 4.2 3.4 5.4','4.4 2.4 0.8']},
  vagalume:{n:'Conta de Vagalumes',bpm:76,r:62,m:'maior',ch:[0,4,5,3],mel:['4.2 5.2 7.4 4.4 2.4','1.4 4.4 6.8','7.4 5.4 4.2 2.2 0.4','3.4 5.4 4.8']},
  telhado:{n:'Telhado de Estrelas',bpm:60,r:62,m:'mixo',ch:[0,3,6,0],mel:['2.6 3.2 4.8','5.6 7.2 5.8','6.4 5.4 3.4 1.4','2.4 1.4 0.8']},
  corvo:{n:'O Corvo Educado',bpm:84,r:57,m:'dorico',ch:[0,3,0,6],mel:['0.4 0.2 2.2 4.4 2.4','3.4 5.4 4.2 3.2 2.4','4.4 7.4 6.2 5.2 4.4','3.4 1.4 0.8']},
@@ -23,14 +23,14 @@ const HUM={alegre:['algo alegre','modo maior ou mixolídio, andando',['Meus pés
 const humor=id=>{const S=MELO(id);if(BST[id]||['frigio','dom'].includes(S.m))return'sombria';const M=['maior','mixo'].includes(S.m);return M?(S.bpm>=70?'alegre':'calma'):S.bpm>=76?'valente':'saudade'};
 const MODN={maior:'maior',menor:'menor',dorico:'dórico',frigio:'frígio',mixo:'mixolídio',harm:'menor harmônica',dom:'frígio dominante'};
 const VJ=[
- {id:'nilo',n:'Nilo, o Carteiro',k:'c_t1',g:['saudade','calma'],pt:'cartas',f:['Tenho uma carta sem endereço. Só diz “para quem ainda estiver acordado”.','Aprendi a andar entre as árvores contando. De três em três, sem correr.']},
- {id:'ze',n:'Zé das Covas',k:'c_t2',g:['saudade','sombria'],pt:'covas',f:['Eu enterro todo mundo com o rosto para cima. Assim, se acordarem, veem o céu.','A carpideira não chora por maldade. Ela chora porque alguém tem que.']},
- {id:'iara',n:'Iara, a Caçadora',k:'c_r3',g:['valente','sombria'],pt:'trilha',f:['Bicho nenhum gosta de luz. O problema é que a tocha acaba.','Se um deles parar quando você olha, não pisque.']},
- {id:'teo',n:'Téo',k:'c_t4',g:['alegre','calma'],pt:'pipa',f:['Eu não estou perdido. Eu só não sei onde é aqui.','Você tem pão? Tudo bem se não tiver. Tem música?']},
- {id:'balt',n:'Baltazar, o Mascate',k:'c_t0',g:['alegre','valente'],pt:'feira',f:['Já vendi de tudo. Menos silêncio, que ninguém mais quer comprar.','Cidade boa é a que tem barulho de martelo.'],loja:1},
+ {id:'nilo',n:'Nuno, o Correio',k:'c_t1',g:['saudade','calma'],pt:'cartas',f:['Tenho uma carta sem endereço. Só diz “para quem ainda estiver acordado”.','Aprendi a andar entre as árvores contando. De três em três, sem correr.']},
+ {id:'ze',n:'Brás Coveiro',k:'c_t2',g:['saudade','sombria'],pt:'covas',f:['Eu enterro todo mundo com o rosto para cima. Assim, se acordarem, veem o céu.','A carpideira não chora por maldade. Ela chora porque alguém tem que.']},
+ {id:'iara',n:'Urraca, a Caçadora',k:'c_r3',g:['valente','sombria'],pt:'trilha',f:['Bicho nenhum gosta de luz. O problema é que a tocha acaba.','Se um deles parar quando você olha, não pisque.']},
+ {id:'teo',n:'Telo',k:'c_t4',g:['alegre','calma'],pt:'pipa',f:['Eu não estou perdido. Eu só não sei onde é aqui.','Você tem pão? Tudo bem se não tiver. Tem música?']},
+ {id:'balt',n:'Baltasar, o Mascate',k:'c_t0',g:['alegre','valente'],pt:'feira',f:['Já vendi de tudo. Menos silêncio, que ninguém mais quer comprar.','Cidade boa é a que tem barulho de martelo.'],loja:1},
  {id:'quit',n:'Dona Quitéria',k:'c_r5',g:['calma','alegre'],pt:'rede',f:['Senta direito, criança. Quem toca torto fica torto.','Na minha terra a chuva vinha no compasso.']},
- {id:'ans',n:'Mestre Anselmo',k:'c_t3',g:['saudade','valente'],pt:'anselmo',f:['Toquei vinte anos na taverna. A plateia vai embora, a música não.','O segredo não é a nota certa. É o que você faz depois da errada.']},
- {id:'rute',n:'Capitã Rute',k:'c_r1',g:['valente','saudade'],pt:'mare',f:['Meu barco está no fundo do brejo. Às vezes ouço o sino.','Vento não assusta. O que assusta é quando ele para.']}];
+ {id:'ans',n:'Frei Anselmo',k:'c_t3',g:['saudade','valente'],pt:'anselmo',f:['Toquei vinte anos na taverna. A plateia vai embora, a música não.','O segredo não é a nota certa. É o que você faz depois da errada.']},
+ {id:'rute',n:'Capitã Berengária',k:'c_r1',g:['valente','saudade'],pt:'mare',f:['Meu barco está no fundo do brejo. Às vezes ouço o sino.','Vento não assusta. O que assusta é quando ele para.']}];
 let viaj=null,viajT=30;
 const esperanca=n=>{const m=WM.data;m.esp=Math.min(9999,(m.esp||0)+n);Net.send('esp',n)};Net.on('esp',n=>{if(WM)WM.data.esp=Math.min(9999,(WM.data.esp||0)+clamp(+n||0,0,50))});
 function achaPart(de,id){const d=P.d;d.part??={};const L=Object.keys(PART).filter(k=>d.part[k]==null&&(id?k==id:!PART[k].de));if(!L.length)return false;const k=id&&L.includes(id)?id:pick(L);d.part[k]=0;Au.fx('lvl');UI.toast('Partitura '+(de?'de '+de:'encontrada')+': “'+PART[k].n+'”. Está no seu repertório.','#ffcf6b');addXp(30);save();return true}

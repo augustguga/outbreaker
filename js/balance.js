@@ -99,7 +99,7 @@ const SKR={
  cicatriz:['Cicatriz','atk',24,12,2,'um','S',3,[['leech',.4]],'Rouba 40% do dano como vida.'],
  vesperal:['A Canção de Vesperal','cura',0,16,4,'banda','L',3,[['heal',.2],['cleanse',1]],'Cura grande para todos.'],
  vigilia:['Vigília de Oda','def',0,14,4,'banda','L',3,[['shield',.18],['buff','puro',2]],'Muralha de som contra condições.'],
- compasso:['O Último Compasso','atk',42,18,4,'um','S',4,[['cond','atordoa',.35,1]],'O golpe final do Regente.'],
+ compasso:['O Último Compasso','atk',42,18,4,'um','S',4,[['cond','atordoa',.35,1]],'O golpe final do Rei Quieto.'],
  andarilho:['Dueto do Andarilho','sup',0,12,3,'banda','n',3,[['energy',10],['buff','afin',2]],'Energia e harmonia para a banda.'],
  // assinaturas das criaturas
  murmurador:['Murmúrio','ctrl',14,9,2,'um','S',1,[['cond','confuso',.6,1]],'Sussurros que desorientam.'],
@@ -140,7 +140,7 @@ const SKR={
 const SK={};for(const k in SKR){const[n,sch,P,en,cd,tg,el,dif,fx,d]=SKR[k];SK[k]={id:k,n,sch,P,en,cd,tg,el,dif,fx,d,rar:k=='basica'?0:dif>=4?2:dif==3?1:0}}
 /* ---------- criaturas ---------- r raridade; b biomas; m multiplicadores [vida,ataque,defesa,velocidade,resistencia]; wk/rs elementos; bh comportamento; v timbre; mel assinatura de 2 compassos */
 const BST={
- murmurador:{n:'Murmurador',r:0,b:[0,1],h:36,m:[.9,.95,.8,1,1],el:'S',wk:'L',rs:'S',bh:'noite',v:'voz',bpm:66,mo:'menor',mel:'0.4 1.4 0.8|2.4 1.4 0.8',d:'Fala o nome de quem se perdeu.'},
+ murmurador:{n:'Vulto do Umbral',r:0,b:[0,1],h:36,m:[.9,.95,.8,1,1],el:'S',wk:'L',rs:'S',bh:'noite',v:'voz',bpm:66,mo:'menor',mel:'0.4 1.4 0.8|2.4 1.4 0.8',d:'Fala o nome de quem se perdeu.'},
  rastejante:{n:'Rastejante',r:0,b:[0,5],h:20,m:[1.1,1,1,.7,.8],el:'S',wk:'F',rs:'N',bh:'terr',v:'grave',bpm:64,mo:'frigio',mel:'0.4 0.4 1.4 0.4|0.4 0.4 1.8',d:'Segue o calor dos passos.'},
  carpideira:{n:'Carpideira',r:1,b:[1,2],h:35,m:[1,1.05,.9,1.1,1.2],el:'S',wk:'F',rs:'S',bh:'noite',v:'voz',bpm:58,mo:'menor',mel:'4.6 3.2 2.8|2.4 1.4 0.8',d:'Chora por quem ainda está vivo.'},
  enxame:{n:'Enxame',r:0,b:[0,3],h:30,m:[.65,.9,.6,1.5,.8],el:'R',wk:'F',rs:'n',bh:'bando',v:'vidro',bpm:78,mo:'dorico',mel:'0.4 2.4 4.4 2.4|4.4 2.4 0.4 2.4',d:'Muitas asas, uma vontade.'},
@@ -148,17 +148,17 @@ const BST={
  afogado:{n:'Afogado',r:0,b:[2],h:42,m:[1.4,.95,1,.6,1],el:'G',wk:'R',rs:'G',bh:'chuva',v:'grave',bpm:56,mo:'menor',mel:'0.8 2.8|1.8 0.8',d:'Sobe quando chove.'},
  costela:{n:'Costela-Seca',r:0,b:[3,4,7],h:34,m:[.95,1.1,.9,1.05,.9],el:'n',wk:'L',rs:'S',bh:'cacador',v:'osso',bpm:74,mo:'frigio',mel:'0.4 3.4 0.4 3.4|2.4 1.4 0.8',d:'Bate os dentes no compasso.'},
  geada:{n:'Geada',r:1,b:[4],h:34,m:[1,1.05,.9,1.15,1.1],el:'G',wk:'F',rs:'G',bh:'noite',v:'vidro',bpm:62,mo:'maior',mel:'4.4 2.4 4.8|5.4 4.4 2.8',d:'Um sopro que ficou preso no gelo.'},
- lebre:{n:'Lebre-Tambor',r:0,b:[0,1,6],h:19,m:[.6,.6,.6,1.9,.8],el:'n',wk:'S',rs:'',bh:'presa',v:'osso',bpm:80,mo:'maior',mel:'0.4 0.4 4.4 0.4|0.4 0.4 4.8',d:'Avisa a mata batendo os pés.'},
+ lebre:{n:'Lebre Enforcada',r:0,b:[0,1,6],h:19,m:[.6,.6,.6,1.9,.8],el:'n',wk:'S',rs:'',bh:'presa',v:'osso',bpm:80,mo:'maior',mel:'0.4 0.4 4.4 0.4|0.4 0.4 4.8',d:'Avisa a mata batendo os pés.'},
  lume:{n:'Vagalume-Mãe',r:0,b:[6,0],h:26,m:[.8,.7,.8,1.2,1.2],el:'L',wk:'S',rs:'L',bh:'presa',v:'sino',bpm:66,mo:'maior',mel:'2.4 4.4 5.8|4.4 2.4 0.8',d:'Carrega a ninhada na luz.'},
  medusa:{n:'Medusa de Seiva',r:1,b:[6],h:40,m:[1,1.25,.7,1,1.1],el:'R',wk:'N',rs:'G',bh:'calma',v:'vidro',bpm:60,mo:'dorico',mel:'0.4 2.4 4.4 6.4|5.8 4.8',d:'Flutua entre as copas como no mar.'},
- chapeu:{n:'Chapéu-Canto',r:0,b:[6,1],h:28,m:[1.1,.8,1.1,.6,1],el:'N',wk:'F',rs:'N',bh:'calma',v:'sopro',bpm:62,mo:'mixo',mel:'0.4 2.4 0.8|3.4 2.4 0.8',d:'Só canta quando pisam na raiz.'},
+ chapeu:{n:'Chapéu-de-Defunto',r:0,b:[6,1],h:28,m:[1.1,.8,1.1,.6,1],el:'N',wk:'F',rs:'N',bh:'calma',v:'sopro',bpm:62,mo:'mixo',mel:'0.4 2.4 0.8|3.4 2.4 0.8',d:'Só canta quando pisam na raiz.'},
  sapo:{n:'Sapo Monge',r:1,b:[2],h:36,m:[1.2,1,1.1,.8,1.5],el:'N',wk:'G',rs:'N',bh:'calma',v:'grave',bpm:54,mo:'dorico',mel:'0.8 0.8|3.4 2.4 0.8',d:'Fez voto de silêncio. Espera o mesmo de você.'},
- lira:{n:'Sanguessuga-Lira',r:0,b:[2],h:24,m:[1.05,1,.8,.8,.9],el:'S',wk:'F',rs:'G',bh:'cacador',v:'corda',bpm:64,mo:'menor',mel:'4.4 0.4 4.4 0.4|3.4 2.4 0.8',d:'As cordas são veias.'},
+ lira:{n:'Sugadora do Charco',r:0,b:[2],h:24,m:[1.05,1,.8,.8,.9],el:'S',wk:'F',rs:'G',bh:'cacador',v:'corda',bpm:64,mo:'menor',mel:'4.4 0.4 4.4 0.4|3.4 2.4 0.8',d:'As cordas são veias.'},
  vibora:{n:'Víbora de Vidro',r:0,b:[7],h:24,m:[.8,1.05,.7,1.4,.9],el:'N',wk:'G',rs:'N',bh:'terr',v:'vidro',bpm:72,mo:'frigio',mel:'0.4 1.4 4.4 1.4|0.4 1.4 0.8',d:'Só se vê a sombra dela.'},
- escorpiao:{n:'Escorpião-Diapasão',r:1,b:[7],h:32,m:[1.2,1.2,1.3,.9,1],el:'R',wk:'G',rs:'F',bh:'terr',v:'sino',bpm:70,mo:'frigio',mel:'4.4 4.4 1.8|0.4 1.4 4.8',d:'A cauda vibra em Lá.'},
+ escorpiao:{n:'Ferrão-de-Cova',r:1,b:[7],h:32,m:[1.2,1.2,1.3,.9,1],el:'R',wk:'G',rs:'F',bh:'terr',v:'sino',bpm:70,mo:'frigio',mel:'4.4 4.4 1.8|0.4 1.4 4.8',d:'A cauda vibra em Lá.'},
  golem:{n:'Gólem de Quartzo',r:1,b:[7,3],h:44,m:[1.5,1,1.8,.45,1.4],el:'n',wk:'R',rs:'nF',bh:'calma',v:'osso',bpm:52,mo:'maior',mel:'0.8 4.8|0.8 2.8',d:'Acorda uma vez por século, de mau humor.'},
  lobo:{n:'Lobo da Neve',r:0,b:[4],h:30,m:[.85,1.05,.8,1.4,.9],el:'n',wk:'F',rs:'G',bh:'bando',v:'voz',bpm:74,mo:'menor',mel:'0.4 4.4 5.8|4.4 2.4 0.8',d:'Nunca vem sozinho.'},
- coruja:{n:'Coruja-Metrônomo',r:1,b:[4,0,1],h:28,m:[.9,.95,.9,1.5,1.2],el:'n',wk:'R',rs:'S',bh:'noite',v:'osso',bpm:76,mo:'maior',mel:'0.4 4.4 0.4 4.4|0.4 4.4 0.8',d:'Vira a cabeça a cada tempo.'},
+ coruja:{n:'Strige da Torre',r:1,b:[4,0,1],h:28,m:[.9,.95,.9,1.5,1.2],el:'n',wk:'R',rs:'S',bh:'noite',v:'osso',bpm:76,mo:'maior',mel:'0.4 4.4 0.4 4.4|0.4 4.4 0.8',d:'Vira a cabeça a cada tempo.'},
  aranha:{n:'Aranha Espinhosa',r:1,b:[5],ev:'car',h:36,m:[1.2,1.2,1,1.2,1],el:'S',wk:'F',rs:'S',bh:'cacador',v:'grave',bpm:68,mo:'frigio',mel:'0.4 1.4 0.4 4.4|3.4 1.4 0.8',d:'O Carmesim deu espinhos ao que já tinha veneno.'},
  olho:{n:'Olho Errante',r:0,b:[5],ev:'car',h:28,m:[.85,1,.8,1.2,1],el:'S',wk:'L',rs:'S',bh:'cacador',v:'voz',bpm:66,mo:'frigio',mel:'0.4 1.4 2.8|1.4 0.4 0.8',d:'Uma mente só, muitos olhos.'},
  devorador:{n:'Devorador',r:0,b:[5],ev:'cor',h:30,m:[.95,1.2,.8,1.2,1],el:'S',wk:'L',rs:'S',bh:'cacador',v:'grave',bpm:72,mo:'frigio',mel:'0.4 0.4 1.4 4.4|1.4 0.4 0.8',d:'Come a cor das coisas primeiro.'},
@@ -168,9 +168,9 @@ const BST={
  morcego:{n:'Morcego Carmim',r:0,b:[],lua:1,h:24,m:[.8,1.2,.7,1.6,1],el:'S',wk:'L',rs:'S',bh:'bando',v:'vidro',bpm:80,mo:'frigio',mel:'4.4 3.4 1.4 0.4|4.4 1.4 0.8',d:'Só nasce quando a lua sangra.'},
  noiva:{n:'Noiva Rubra',r:2,b:[],lua:1,h:46,m:[1.4,1.25,1,1.2,1.4],el:'S',wk:'F',rs:'S',bh:'cacador',v:'voz',bpm:64,mo:'menor',mel:'4.4 2.4 0.4 2.4|5.4 4.4 1.8',d:'O véu nunca secou.'},
  arauto:{n:'Arauto de Sangue',r:2,b:[],lua:1,h:52,m:[1.6,1.35,1.3,.9,1.3],el:'F',wk:'G',rs:'F',bh:'cacador',v:'sopro',bpm:60,mo:'frigio',mel:'0.4 0.4 4.8|1.4 1.4 0.8',d:'Anuncia. Depois executa.'},
- semvoz:{n:'Sem-Voz',r:3,b:[],dim:1,h:58,m:[1.35,1.2,.95,1.1,1.2],el:'S',wk:'L',rs:'S',bh:'cacador',v:'grave',bpm:62,mo:'harm',mel:'0.6 1.2 0.8|4.4 3.4 1.8',cd:'silencio',d:'Levaram a voz e deixaram a fome. Não ouve nada; enxerga demais.'},
- bocaral:{n:'Bocaral',r:3,b:[],dim:1,h:40,m:[1.5,1,1.1,.8,1.3],el:'N',wk:'F',rs:'N',bh:'bando',v:'voz',bpm:74,mo:'frigio',mel:'0.2 1.2 4.4 5.2 4.2 1.4|0.2 0.2 6.4 4.8',cd:'hipnose',d:'Cada boca lembra um verso. Quando vê você, canta todos.'},
- pausa:{n:'A Pausa',r:3,b:[],dim:1,h:52,m:[1.3,1.3,1.4,.9,1],el:'L',wk:'R',rs:'L',bh:'cacador',v:'sino',bpm:66,mo:'dorico',mel:'0.4 -.4 4.4 -.4|2.4 -.4 0.8',cd:'atordoa',d:'Só anda quando você anda.'}};
+ semvoz:{n:'O Desalmado',r:3,b:[],dim:1,h:58,m:[1.35,1.2,.95,1.1,1.2],el:'S',wk:'L',rs:'S',bh:'cacador',v:'grave',bpm:62,mo:'harm',mel:'0.6 1.2 0.8|4.4 3.4 1.8',cd:'silencio',d:'Levaram a voz e deixaram a fome. Não ouve nada; enxerga demais.'},
+ bocaral:{n:'Bocarra',r:3,b:[],dim:1,h:40,m:[1.5,1,1.1,.8,1.3],el:'N',wk:'F',rs:'N',bh:'bando',v:'voz',bpm:74,mo:'frigio',mel:'0.2 1.2 4.4 5.2 4.2 1.4|0.2 0.2 6.4 4.8',cd:'hipnose',d:'Cada boca lembra um verso. Quando vê você, canta todos.'},
+ pausa:{n:'A Quieta',r:3,b:[],dim:1,h:52,m:[1.3,1.3,1.4,.9,1],el:'L',wk:'R',rs:'L',bh:'cacador',v:'sino',bpm:66,mo:'dorico',mel:'0.4 -.4 4.4 -.4|2.4 -.4 0.8',cd:'atordoa',d:'Só anda quando você anda.'}};
 const BOS=[{el:'S',wk:'L',v:'sino',bpm:62,mo:'menor',mel:'0.8 4.4 3.4|2.4 1.4 0.8',cd:'atordoa'},{el:'F',wk:'G',v:'voz',bpm:66,mo:'menor',mel:'4.4 5.4 4.4 2.4|3.4 1.4 0.8',cd:'queima'},{el:'n',wk:'R',v:'sopro',bpm:58,mo:'dorico',mel:'0.4 2.4 4.8|5.4 4.4 2.8',cd:'silencio'},{el:'L',wk:'S',v:'voz',bpm:64,mo:'menor',mel:'4.4 2.4 5.4 4.4|3.4 2.4 1.8',cd:'hipnose'},{el:'L',wk:'S',v:'corda',bpm:70,mo:'maior',mel:'0.4 4.4 7.4 4.4|5.4 4.4 2.8',cd:'confuso'},{el:'R',wk:'N',v:'osso',bpm:76,mo:'frigio',mel:'0.4 0.4 4.4 0.4|1.4 0.4 4.8',cd:'marca'}];
-const REG={n:'O Regente',el:'S',wk:'L',v:'osso',bpm:72,mo:'menor',mel:'0.4 2.4 4.4 6.4|7.4 4.4 0.8',cd:'silencio'};
+const REG={n:'O Rei Quieto',el:'S',wk:'L',v:'osso',bpm:72,mo:'menor',mel:'0.4 2.4 4.4 6.4|7.4 4.4 0.8',cd:'silencio'};
 if(typeof module!='undefined')module.exports={BAL,gradeOf,ATT,CND,EL,SCH,CLS,TREQ,SK,BST,BOS,REG,ktx,KTX};

@@ -1,5 +1,5 @@
 'use strict';
-/* ================= OS TUBOS, a casa do DREADPIPE: visita, monstro, puzzles, celas, som de tensao e desenho. As regras puras estao em dread.js ================= */
+/* ================= OS TUBOS, a casa do GRAVELUNG: visita, monstro, puzzles, celas, som de tensao e desenho. As regras puras estao em dread.js ================= */
 Object.assign(OBJ,{130:{s:1,des:1,n:'Porta dos Tubos',l:[70,'#5affd8']},131:{s:1,des:1,n:'Tubo'},132:{s:1,des:1,n:'Partitura',l:[46,'#e8d8a8']},133:{s:1,des:1,n:'Fole',l:[40,'#ffb45a']},134:{s:1,des:1,n:'Alavanca',l:[40,'#ffb45a']},135:{s:1,des:1,mudo:1,n:'Grade'},136:{s:1,des:1,n:'Cela'},137:{s:1,des:1,n:'Órgão',l:[120,'#5affd8']},138:{s:1,des:1,n:'Confessionário'},139:{s:1,des:1,n:'Altar',l:[56,'#b49aff']},140:{s:1,des:1,mudo:1,n:'Tubos velhos'}});
 Object.assign(VERBV,{130:'Descer aos Tubos',131:'Soprar o tubo',132:'Ler a partitura',133:'Tocar o fole',134:'Puxar a alavanca',136:'Tocar para abrir a cela',137:'Tocar o órgão',138:'Esconder-se',139:'Tocar no altar'});
 ABRIGO[138]='no confessionário';LY[130]=-26;LY[137]=-34;LY[139]=-14;LY[133]=-10;

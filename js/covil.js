@@ -6,7 +6,7 @@ for(const o of[150,151,152])LY[o]=-22;LY[155]=LY[158]=LY[161]=-20;LY[159]=-12;
 const CVK=Object.keys(COVA),covaEm=(x,y)=>{if(!W||!inDun(y>>4))return'';const[a,b]=W.slotAt(x>>4,y>>4);return b==0&&CVK.find(k=>COVA[k].slot[0]==a)||''},naCova=(x=P.x,y=P.y)=>covaEm(x,y);
 let CV=null; // visita atual: s estado comum, m bicho, c medo da matilha
 const orC=()=>W.slotOrigin(...COVA[CV.id].slot),locC=(x,y)=>{const[a,b]=orC();return[(x>>4)-a,(y>>4)-b]},munC=(i,j)=>{const[a,b]=orC();return[(a+i)*16+8,(b+j)*16+8]},onde=(p=P)=>CV?salaC(CV.id,...locC(p.x,p.y)):'';
-const COMU={goela:'#8a3040',cortume:'#7a4a30',espiral:'#5a3a9a'},corMuro=()=>{const k=P&&naCova();return k?COMU[k]:''};
+const COMU={goela:'#8a3040',cortume:'#7a4a30',espiral:'#5a3a9a'},corMuro=()=>{const k=P&&naCova();return k?COMU[k]:P&&typeof naCasa=='function'&&naCasa()>=0?'#6e4a30':''};
 /* ---------- portas no mundo: uma por bioma, no mesmo lugar para todo mundo ---------- */
 const covasDe=()=>WM&&WM.data.cvp||{};
 function achaCova(w,id){const C=COVA[id],s=w.seed,livre=(x,y)=>{if(!C.bio.includes(w.biome(x,y))||Math.hypot(x,y)<58||naCid(x,y,14)||w.ruaEm(x,y)<9||!semCripta(w,x,y,13))return false;for(const k in covasDe()){const q=covasDe()[k];if(Math.hypot(q[0]-x,q[1]-y)<40)return false}for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(w.edits[((x>>4)+i)+','+((y>>4)+j)])return false;

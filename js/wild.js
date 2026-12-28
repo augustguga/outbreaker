@@ -33,15 +33,15 @@ function bed(x,y){const c=cropAt(x,y),d=P.d;if(c&&c.k){const a=WM.data.day-c.d;i
  const L=Object.keys(CROP).filter(k=>d.inv[k]>0);if(!L.length)return UI.toast('Leve uma baga, cogumelo, fibra ou junco para plantar','#ffb45a');UI.dialog('Canteiro','O que você quer plantar?','Gasta 1 e dá colheita em 2 dias.',L.map(k=>[CROP[k][0]+' ('+d.inv[k]+')',()=>{d.inv[k]--;setCrop(x,y,{k,d:WM.data.day});P.act={k:'pick',t:0,d:.5};Au.fx('build');UI.close();UI.hud()}]),null)}
 /* ---------- inscricoes: a historia em pedacos ---------- */
 const LORE=[
- ['A Primeira Voz','Vésper não falava. Ela cantava, e a coisa cantada ficava de pé, sacudia o pó e ia embora viver.'],
- ['O que cada uma guarda','Pergunte a uma criatura o que ela tem de mais precioso. Ela vai cantarolar. É um pedaço de Vésper, mesmo depois de morta.'],
- ['Oficina de respostas','O primeiro violão foi feito para responder a um cervo. O cervo achou graça e ficou.'],
- ['O aluno','Ivo teve um aluno só. Tocava tão bem que os pássaros paravam. Ivo demorou a entender que não era admiração. Era medo.'],
- ['A melodia de fora','“Eu ouço alguém me chamando”, disse o aluno. “É a coisa mais bonita que existe. E ela não vai parar.”'],
- ['A torre','Ele subiu com a batuta e pediu silêncio. O mundo, por educação, obedeceu. Nunca mais soube como desobedecer.'],
+ ['Antes da primeira casa','Ninguém viu Vésper chegar. Quando olharam, o capim já se deitava na direção dela.'],
+ ['O que cada uma guarda','Encoste o ouvido no peito de uma fera morta. Espere. Ainda tem alguma coisa ali dentro, e não é o coração.'],
+ ['O carpinteiro e o cervo','Um cervo chamava toda noite na beira da mata. Um carpinteiro passou o inverno inteiro fazendo uma caixa de madeira só para responder. O cervo ficou.'],
+ ['O menino da torre','Ivo criou um menino só. Quando ele abria a janela, os pássaros paravam. Ivo demorou a entender que não era admiração. Era medo.'],
+ ['Alguém lá fora','“Eu ouço alguém me chamando”, disse o menino. “É a coisa mais bonita que existe. E ela não vai parar.”'],
+ ['A torre','Ele subiu com o cetro e pediu silêncio. O mundo, por educação, obedeceu. Nunca mais soube como desobedecer.'],
  ['Onde ela caiu','O chão que segurou Vésper virou ferida. Umas feridas são vermelhas e querem companhia. Outras são roxas e só têm fome.'],
  ['Regra das feridas','Carmesim e Corrupção nunca dividem o mesmo mundo. Onde uma chega, a outra não encontra o que comer.'],
- ['Cthulhu','Um dos sons que Vésper se recusou a cantar. Ele caiu do céu mesmo assim, aos pedaços, e cada pedaço aprendeu a olhar para nós.'],
+ ['O que ela recusou','Vésper recusou uma única coisa. Ela caiu do céu mesmo assim, aos pedaços, e cada pedaço aprendeu a olhar para nós.'],
  ['As Dríades','Nós, Dríades, regamos o sono dela. Toque perto de uma ferida e a raiz lembra o caminho.'],
  ['Luz sem perdão','O Sagrado veio para limpar. Limpou os monstros. Depois olhou para nós, procurando manchas.'],
  ['Carta sem remetente','“Não me chame de monstro. Se Vésper acordar, ela vai cantar um mundo novo. Pergunte a ela o que acontece com este.”'],
