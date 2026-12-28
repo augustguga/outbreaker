@@ -154,9 +154,9 @@ class Q:
             q=ids==m['i']
             if not q.any():continue
             u,v=s.u[q],s.v[q];tx=m['tex'];b=m['bump'];h=None;col=np.ones(u.shape,np.float32)
-            if tx=='carne':h=fbm(u*.9,v*.9);ve=np.abs(vn(u*.55+20,v*.55)-.5);col=.86+.3*h-.32*np.clip(.05-ve,0,1)/.05*.6;g1=vn(u*2+.35,v*2)-vn(u*2-.35,v*2);g2=vn(u*2,v*2+.35)-vn(u*2,v*2-.35)
-            elif tx=='osso':h=fbm(u*.5,v*3);col=.84+.34*h;col*=1-.35*(vn(u*1.2+9,v*4+2)>.78);g1=vn(u*.7+.3,v*4)-vn(u*.7-.3,v*4);g2=vn(u*.7,v*4+.4)-vn(u*.7,v*4-.4)
-            elif tx=='pelo':v=v+(fbm(u*.5,v*.5)-.5)*2.4;h=vn(u*.75,v*2.6)*.6+vn(u*1.5+4,v*5)*.4;col=.55+.8*h;g1=0*u;g2=(vn(u*.7,v*5+.5)-vn(u*.7,v*5-.5))
+            if tx=='carne':h=fbm(u*.9,v*.9);ve=np.abs(vn(u*.55+20,v*.55)-.5);col=.86+.3*h-.32*np.clip(.05-ve,0,1)/.05*.6;po=vn(u*4.6,v*4.6);ru=np.abs(vn(u*.42+5,v*1.5)-.5);sj=np.clip(.05-ru,0,1)/.05;col=col*(1-.42*sj)*(1-.34*(po>.8))+.10*(po<.16);g1=(vn(u*2+.35,v*2)-vn(u*2-.35,v*2))*1.15+(vn(u*4.6+.4,v*4.6)-vn(u*4.6-.4,v*4.6))*.55;g2=(vn(u*2,v*2+.35)-vn(u*2,v*2-.35))*1.15+(vn(u*4.6,v*4.6+.4)-vn(u*4.6,v*4.6-.4))*.55+sj*.35
+            elif tx=='osso':h=fbm(u*.5,v*3);col=.84+.34*h;col*=1-.35*(vn(u*1.2+9,v*4+2)>.78);rc=np.abs(vn(u*.8+2,v*.8+31)-.5);col*=1-.55*np.clip(.022-rc,0,1)/.022;g1=vn(u*.7+.3,v*4)-vn(u*.7-.3,v*4);g2=vn(u*.7,v*4+.4)-vn(u*.7,v*4-.4)
+            elif tx=='pelo':v=v+(fbm(u*.5,v*.5)-.5)*2.4;h=vn(u*.75,v*2.6)*.6+vn(u*1.5+4,v*5)*.4;mc=vn(u*.32+8,v*1.1);col=(.5+.86*h)*(.66+.62*mc);g1=(mc-.5)*.4;g2=(vn(u*.7,v*5+.5)-vn(u*.7,v*5-.5))+(mc-.5)*.7
             elif tx=='escama':
                 f=v*1.5;r=np.floor(u*1.3);w=(f+.5*(r%2))%1-.5;y=(u*1.3)%1;e=np.sqrt(w*w*1.7+(y-.15)**2*.8);col=1.14-.75*np.clip(e-.18,0,1);g1=-(y-.4)*.9;g2=w*1.2
             elif tx=='madeira':h=vn(u*.35,v*4)*.6+vn(u*.8,v*8+3)*.4;col=.5+.9*h;col*=1-.4*(np.abs(vn(u*.3,v*2.2)-.5)<.05);g1=0*u;g2=(vn(u*.35,v*4+.5)-vn(u*.35,v*4-.5))*1.6
@@ -166,17 +166,25 @@ class Q:
             elif tx=='membrana':ve=np.abs(vn(u*.5,v*.5)-.5);v2=np.abs(vn(u*1.2+5,v*1.2)-.5);col=.92+.2*vn(u*.3,v*.3)-.45*np.clip(.045-ve,0,1)/.045-.25*np.clip(.04-v2,0,1)/.04;g1=0*u;g2=0*u
             else:g1=0*u;g2=0*u
             col=col*(.74+.46*fbm(u*.23+3,v*.23+8));n[q,0]+=np.asarray(g1)*b;n[q,1]+=np.asarray(g2)*b;d[q],md[q],lt[q]=m['c'];spec[q]=m['spec'];bright[q]=col
+        gy,gx=np.mgrid[0:H,0:Wd].astype(np.float32);gx/=S;gy/=S;suj=fbm(gx*.16+11,gy*.16+4);poc=vn(gx*1.1+50,gy*1.1);pe=np.clip(gy/(H/S)-.45,0,1)
+        bright*=np.where(a,1-.34*np.clip((suj-.5)*4,0,1)-.38*pe*np.clip((suj-.36)*4,0,1),1)
         l=np.sqrt((n**2).sum(-1,keepdims=True))+1e-6;n/=l
         K=np.array([-.52,.66,.54],np.float32);K/=np.linalg.norm(K);kd=np.clip(n@K,0,1);R=np.array([.82,.28,-.22],np.float32);rm=np.clip(n@R,0,1)**1.4*np.clip(1-n[...,2],0,1)
         Z=np.where(a,s.z,np.nan);zz=np.where(a,s.z,s.z[a].min()-3 if a.any() else 0);ao=np.zeros_like(zz)
         for sg,w in((5,.16),(13,.09)):ao+=np.clip(gaussian_filter(zz,sg)-zz,0,6)*w
-        ao=np.clip(1-ao,.32,1)
-        yy=np.arange(H)[:,None]/H;val=(.13+.9*kd)*ao*bright*(1.06-.28*yy)
+        ao=np.clip(1-ao,.22,1);so=np.zeros_like(zz)
+        for k in range(1,9):
+            d0=k*4;sx,sy=int(-.62*d0),int(-.78*d0);o=np.full_like(zz,-1e6);y0,y1=max(0,-sy),H+min(0,-sy);x0,x1=max(0,-sx),Wd+min(0,-sx);o[y0:y1,x0:x1]=zz[y0+sy:y1+sy,x0+sx:x1+sx];oa=np.zeros_like(a);oa[y0:y1,x0:x1]=a[y0+sy:y1+sy,x0+sx:x1+sx]
+            so=np.maximum(so,np.clip((o-zz-d0/S*.82)/1.6,0,1)*oa)
+        so=gaussian_filter(so,1.6)*a
+        yy=np.arange(H)[:,None]/H;kd=kd*(1-.8*so);val=(.09+1.02*kd)*ao*bright*(1.1-.42*yy)
         # degraus suaves de luz, como pintura
         val=val*.55+(np.floor(val*6)+np.clip((val*6%1-.35)/.3,0,1))/6*.45;v3=val[...,None]
         col=np.where(v3<.5,d+(md-d)*np.clip(v3/.5,0,1),md+(lt-md)*np.clip((v3-.5)/.55,0,1))
-        col=col*.93+hexc(amb)*.10*(1-v3);col+=hexc(rim)*rm[...,None]*.95*np.clip(bright,.5,1.2)[...,None]
-        Hv=K+np.array([0,0,1]);Hv/=np.linalg.norm(Hv);col+=(np.clip(n@Hv,0,1)**26*spec*.95)[...,None]*np.array([1,.96,.9])
+        term=np.exp(-((kd-.2)/.13)**2)*a;carne=np.isin(ids,[m['i'] for m in MAT.values() if m['tex'] in('carne','membrana')]);col=col*.93+hexc(amb)*.10*(1-v3)
+        col[...,0]+=term*carne*.10;col[...,1]-=term*carne*.02 # luz que atravessa a pele
+        baixo=np.clip(-n[...,1]*.8+.1,0,1)**2*np.clip(n[...,2],0,1);col+=(baixo*.13)[...,None]*hexc(rim)*(1-.6*so[...,None]);col+=hexc(rim)*rm[...,None]*.95*np.clip(bright,.5,1.2)[...,None]
+        Hv=K+np.array([0,0,1]);Hv/=np.linalg.norm(Hv);col+=((np.clip(n@Hv,0,1)**26*spec*.95+np.clip(n@Hv,0,1)**90*spec*np.where(poc>.52,1.5,.25))*(1-.85*so)*np.clip(ao,.4,1))[...,None]*np.array([1,.96,.9])
         em=s.e;has=em.sum(-1)>0;col[has]=em[has]*(.72+.5*n[has][:,2:3])
         # contornos: silhueta e degraus de profundidade
         mn=minimum_filter(zz,5);inner=np.clip((zz-mn-2.2)/3,0,1)*0;mx=maximum_filter(zz,5);edge=np.clip((mx-zz-1.5)/2.2,0,1)*a;col=col*(1-.72*edge[...,None])+hexc('#0b0510')*.72*edge[...,None]
