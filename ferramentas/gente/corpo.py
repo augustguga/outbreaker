@@ -16,12 +16,37 @@ GENTE={
  'loi':dict(cab='d2',w=1.02,skin='#eebc8a',cz=1.12,cores=[dict(jaq='#5c6844',cam='#c8b48a',cal='#4a4450',bot='#5a3a26',det='#d09434'),dict(jaq='#7a2a34',cam='#d8d0c0',cal='#38344a',bot='#3a2a2a',det='#4a7a8a'),dict(jaq='#34466c',cam='#c0a47a',cal='#54483e',bot='#4a3028',det='#b83a34')]),
  # moreno de cabelo curto: camisa dobrada, colete e lenco
  'mor':dict(cab='d0',w=.97,skin='#dca070',cz=1.1,cores=[dict(jaq='#34507a',cam='#e6dcc6',cal='#5a4434',bot='#4a2e22',det='#d4662c'),dict(jaq='#7c3038',cam='#d8c8a4',cal='#3a3a4a',bot='#3a2a2a',det='#d8a43a'),dict(jaq='#4a6a48',cam='#e6dcc6',cal='#4c4250',bot='#5a3a26',det='#8a3a8a')])}
+# moradores: v0 a v13. corpo = de quem e o molde; vest = vestido ate o tornozelo; av = avental
+def _m(cab,corpo,skin,cz,c0,c1,w=None,**k):
+    f=lambda c:dict(zip(('jaq','cam','cal','bot','det'),c.split()));return dict(cab=cab,corpo=corpo,skin=skin,cz=cz,w=w or {'mor':.97,'loi':1.0,'car':1.2}[corpo],cores=[f(c0),f(c1)],**k)
+MORA={
+ 'v0':_m('n4','loi','#dca888',1.02,'#5a3a5e #cbb890 #3a3040 #3a2a26 #8a6a8a','#4a5a4e #d8ccb0 #3a3640 #3a2a26 #a85a3a',vest=1),
+ 'v1':_m('n1','loi','#d8a080',1.02,'#5c5a66 #c8b890 #3e3a44 #3c2c26 #7a3a34','#4e4030 #d0c4a4 #3a3438 #3a2a24 #5a6a7a'),
+ 'v2':_m('n6','mor','#dc9c74',1.02,'#6a4a30 #d8c8a4 #4a3c36 #3c2a22 #a83a2c','#3e5a50 #e0d0ac #4a4048 #3c2a22 #c88a34',av='#c8b48c',w=1.06),
+ 'v3':_m('n7','loi','#96583a',1.0,'#b8802e #e6d4a8 #4a3440 #4a2e24 #9a3a34','#7a2e3a #e0c898 #3e3040 #4a2e24 #d0a040',vest=1,av='#e4d8bc'),
+ 'v4':_m('n9','loi','#e4ac8c',1.0,'#3e6248 #e4d8b8 #3c3440 #4a3026 #c89a4a','#4a4e7a #e0d4c0 #3c3440 #4a3026 #b85a4a',vest=1),
+ 'v5':_m('n5','mor','#d89a74',1.0,'#3a3648 #a89c90 #34303c #2c2226 #6a2a3a','#54382e #c8b48c #3a343a #2c2226 #4a6a6e'),
+ 'v6':_m('n3','mor','#8e5438',1.02,'#7a5a2c #dccca4 #4a4038 #3c2a22 #3a6a6a','#4a3a5a #d4c4a0 #3e3a40 #3c2a22 #c87a30'),
+ 'v7':_m('g1','loi','#eec0a0',1.1,'#2e6a66 #dccfae #3a3644 #4a3226 #2e6a66','#6a3440 #dccfae #3a3644 #4a3226 #6a3440',vest=1),
+ 'v8':_m('n8','car','#e0a484',1.02,'#4a4a56 #6a2a2c #3a3640 #32282a #9a8a78','#5a3a28 #3e4a5a #3c3436 #32282a #b0a088',w=1.12),
+ 'v9':_m('g2','mor','#7e4a40',1.1,'#8a3a34 #e2d6ba #40384a #3a2a26 #d0a048','#3a5870 #e2d6ba #44383c #3a2a26 #c8c0b0'),
+ 'v10':_m('d3','loi','#e4b490',1.1,'#6e5a7a #e0d4b8 #3a3444 #40302c #c8a060','#8a5a3a #e6dabc #3a3444 #40302c #5a7a6a',vest=1),
+ 'v11':_m('d1','loi','#d89c76',1.08,'#a84a34 #eadcb8 #463844 #4a3026 #d8a848','#3a6a7a #eadcb8 #463844 #4a3026 #d87a3a',vest=1,av='#e8dcc0'),
+ 'v12':_m('g0','mor','#e4b08c',1.1,'#5a6a3a #dcd0ac #4e4238 #402e26 #b8502c','#6a4a5a #dcd0ac #40404c #402e26 #4a7a6a'),
+ 'v13':_m('g3','loi','#8e5a50',1.1,'#d8d0c0 #8a9aa0 #4a4450 #403030 #4a8a86','#48405e #c8bca8 #3a3444 #403030 #a88ac8',vest=1)}
+# Osric Breu: o guia. Manto preto ate o chao, pele sem sol
+MORA['v14']=_m('os','loi','#c4a89c',1.06,'#1e1a28 #3a2230 #1a1620 #16121a #5a1c30','#1e1a28 #3a2230 #1a1620 #16121a #5a1c30',w=1.04,vest=1)
+GENTE.update(MORA);CABC={'d0':(112,66,44),'g0':(74,62,60),'d1':(104,58,36),'d3':(70,48,42),'n5':(78,58,50),'n7':(58,40,36),'n3':(60,46,42)}
 _H=json.loads(re.search(r'const HEADS=(\{.*?\});?\s*$',open(RZ+'js/heads.js').read(),re.S|re.M).group(1));_I=Image.open(RZ+'assets/heads.webp').convert('RGBA')
 def cabeca(k,v,z,gira=0):
     """rosto desenhado -> grade de pixels do corpo. devolve rgb, alfa e o ponto do pescoco"""
+    os_=k=='os';k='n5' if os_ else k
     q=_H[k+v];im=_I.crop((q[0],q[1],q[0]+q[2],q[1]+q[3]))
-    if k=='d0': # cabelo e olhos castanhos no lugar do roxo
-        A=np.asarray(im,float).copy();r,g,b=A[...,0],A[...,1],A[...,2];l=.3*r+.59*g+.11*b;m=np.clip((b-g*.98)/18,0,1)*np.clip((175-l)/50,0,1);t=np.clip(l/95,0,1.5)[...,None];alvo=np.array([112,66,44.])*t*.95+np.array([16,8,8.]);A[...,:3]=A[...,:3]*(1-m[...,None])+np.clip(alvo,0,255)*m[...,None];im=Image.fromarray(A.astype(np.uint8))
+    if os_: # sem sol e sem sono: pele cinzenta, mechas brancas, olheiras
+        A=np.asarray(im,float).copy();r,g,b=A[...,0],A[...,1],A[...,2];l=.3*r+.59*g+.11*b;pe=np.clip((r-b-20)/40,0,1)*np.clip((l-80)/40,0,1);al=np.stack([l*.62+82,l*.55+76,l*.56+80],-1);A[...,:3]=A[...,:3]*(1-pe[...,None])+np.clip(al,0,240)*pe[...,None]
+        cb=np.clip((95-l)/30,0,1)*(A[...,3]>60);H_,W_=l.shape;xx=np.arange(W_)[None,:]/W_;yy=np.arange(H_)[:,None]/H_;on=.028*np.sin(yy*7+1);me=((np.abs(xx-.2-on)<.012+.02*yy)|((v!='r')&(np.abs(xx-.79-on)<.008+.016*yy)))*cb*np.clip(yy*4,0,1);A[...,:3]=A[...,:3]*(1-.75*me[...,None])+np.array([176,170,186.])*.75*me[...,None];A[...,:3]=np.where((cb*(1-me))[...,None]>.5,A[...,:3]*np.array([.8,.72,.86]),A[...,:3]);im=Image.fromarray(np.clip(A,0,255).astype(np.uint8))
+    elif k in CABC: # cabelo e olhos castanhos no lugar do roxo
+        A=np.asarray(im,float).copy();r,g,b=A[...,0],A[...,1],A[...,2];l=.3*r+.59*g+.11*b;m=np.clip((b-g*.98)/18,0,1)*np.clip((175-l)/50,0,1);t=np.clip(l/95,0,1.5)[...,None];alvo=np.array(CABC[k],float)*t*.95+np.array([16,8,8.]);A[...,:3]=A[...,:3]*(1-m[...,None])+np.clip(alvo,0,255)*m[...,None];im=Image.fromarray(A.astype(np.uint8))
     if k=='d2' and v=='r': # o recorte original terminava no meio do queixo: completa o maxilar
         A=np.zeros((65,56,4),np.uint8);A[:60]=np.asarray(im);A[53:60,:17,3]=0
         for y in range(54,60):A[y,:17+(y-53)*2,3]=0
@@ -53,11 +78,11 @@ class P:
         s.h=0;s.hx=0;s.hz=0;s.ln=.03;s.ro=0;s.tw=0;s.pe=[V(2.0,0,.2),V(-2.0,0,.2)];s.gp=[0,0];s.vp=[.16,.16];s.mao=[None,None];s.cot=[None,None];s.cur=[.55,.55];s.cab=0;s.cy=0;s.inst=None;s.uso=0;s.st=0;s.nk=0;s.dl=0;s.dr=0;s.saia=V(0,0,0);s.senta=0;s.joe=[None,None];s.fer=None
         for k,v in a.items():setattr(s,k,v)
 def corpo(nome,cor,p,vista):
-    G=GENTE[nome];C=G['cores'][cor];w=G['w'];c=Cena();mats={**M0,'pele':(G['skin'],'liso',0),**{k:(v,{'jaq':'couro','cal':'jeans','bot':'couro'}.get(k,'liso'),{'jaq':1,'bot':1,'det':2 if nome=='mul' else 0}.get(k,0)) for k,v in C.items()}}
+    G=GENTE[nome];C=G['cores'][cor];w=G['w'];c=Cena();nome=G.get('corpo',nome);mats={**M0,'pele':(G['skin'],'liso',0),**{k:(v,{'jaq':'couro','cal':'jeans','bot':'couro'}.get(k,'liso'),{'jaq':1,'bot':1,'det':2 if nome=='mul' else 0}.get(k,0)) for k,v in C.items()}}
     if nome=='mor':mats['jaq']=(C['jaq'],'liso',0)
     if nome=='loi':mats['jaq']=(C['jaq'],'liso',0);mats['det']=(C['det'],'la',0);mats['cal']=(C['cal'],'liso',0)
     if nome=='car':mats['det']=(C['det'],'pelo',0);mats['cal']=(C['cal'],'liso',0)
-    mats['tat']=('#4a3c58','chapado',0);mats['sola']=('#e4dccb' if nome=='mul' else '#241a20','liso',0);mats['joelho']=('#8fa6c4','jeans',0)
+    mats['av']=(G.get('av','#ccb890'),'liso',0);mats['tat']=('#4a3c58','chapado',0);mats['sola']=('#e4dccb' if nome=='mul' else '#241a20','liso',0);mats['joelho']=('#8fa6c4','jeans',0)
     HY=15.4;pel=V(p.hx,HY+p.h,p.hz);RT=ry(p.tw)@rz(p.ro)@rx(p.ln);T=lambda x,y,z:pel+RT@V(x,y,z);RP=ry(p.tw*.4)@rz(p.ro*.3)
     # ---- pernas
     joe=[]
@@ -118,7 +143,7 @@ def corpo(nome,cor,p,vista):
         c.tubo([T(-1.5,10.6,2.4),T(0,8.2,3.35),T(1.5,10.6,2.4)],[.16]*3,'correia',n=6);q=T(0,7.7,3.55);c.placa([(-.35,.8),(.35,.8),(.55,-.2),(0,-1.4),(-.55,-.2)],.4,q,RT,'marfim')
         for sd in(1,-1):c.ell(T(sd*3.6,.7,2.2),(1.25,1.4,.8),'correia',c.parte(),RT,9)
     if nome=='loi':
-        loft(X(.6,11.3),'jaq',*ab(19),inc=.5);saia(-6.9,13,1.7,'jaq',.55);loft([(1.0,3.12,2.15,2.12),(1.9,3.1,2.15,2.1)],'correia',inc=.75);c.caixa(T(0,1.45,3.0),RT,(1.5,1.3,.4),'ouro')
+        loft(X(.6,11.3),'jaq',*ab(19),inc=.5);(saia(-11.6,1,2.5,'jaq',.5),loft(X(.6,10.6),'jaq',*ab(3),inc=.42)) if G.get('vest') else saia(-6.9,13,1.7,'jaq',.55);loft([(1.0,3.12,2.15,2.12),(1.9,3.1,2.15,2.1)],'correia',inc=.75);c.caixa(T(0,1.45,3.0),RT,(1.5,1.3,.4),'ouro')
         for sd in(1,-1):
             lapela(sd,[(.75,10.6),(2.7,10.4),(2.9,8.9),(1.05,6.6)],'jaq',.5)
             for i in range(3):c.ell(T(sd*1.55,7.0-i*1.75,2.95-i*.12),(.32,.32,.25),'ouro',c.parte(),n=6)
@@ -131,6 +156,14 @@ def corpo(nome,cor,p,vista):
         gola(10.7,24,1.2,.35,'cam',.25);L=np.linspace(0,TAU,13);c.tubo([T(math.sin(a)*1.95,11.55-.35*math.cos(a),math.cos(a)*1.8+.15) for a in L],[(.6,.6)]*13,'det',n=10,pontas=0)
         c.placa([(-1.5,.3),(1.5,.3),(.25,-2.7),(-.25,-2.7)],.35,T(0,11.2,2.35),RT@rx(-.12),'det');c.ell(T(0,11.0,2.75),(.6,.5,.45),'det',c.parte(),RT,8)
         c.tubo([T(-.9,4.6,2.75),T(-1.8,3.9,2.8),T(-2.7,4.9,2.3)],[.13]*3,'ouro',n=6)
+    if G.get('av'):
+        A=np.linspace(-.82,.82,15);L=[]
+        for y in np.linspace(7.4,-6.2 if G.get('vest') else -3.4,9):
+            lx,zf=np.interp(y,[a[0] for a in AN],[a[1] for a in AN]),np.interp(y,[a[0] for a in AN],[a[2] for a in AN]);b=max(0,1.4-y);ex=.72+(b*.33 if G.get('vest') else b*.16);e=(.62 if y>4 else 1);q=np.array([T(math.sin(a*e)*(lx*w+ex),y,math.cos(a*e)*(zf*(.5+.5*w)+ex)+.12) for a in A])
+            for j in joe:
+                al=(np.abs(q[:,0]-j[0])<2.8)&(np.abs(q[:,1]-j[1])<4.8);q[:,2]=np.where(al&(q[:,2]<j[2]+2.7),j[2]+2.7,q[:,2])
+            L.append(q+(sx*(b/8)**1.4 if b else 0))
+        c.grade(np.array(L),'av',c.parte(),np.array([[T(0,y,0)] for y in np.linspace(7.4,-6,9)]));loft([(1.1,3.12,2.15,2.12),(1.7,3.1,2.18,2.1)],'av',inc=.95)
     # ---- instrumento e bracos
     omb=[T(4.35*w,9.7,0),T(-4.35*w,9.7,0)];alvo=list(p.mao);pal=[None,None];dd=[None,None];cur=list(p.cur)
     if p.inst and p.inst!='d':
@@ -233,7 +266,10 @@ def quadro(nome,cor,p,v,W=66,H=62,sem=0):
     bd=binary_dilation(hm,np.array([[0,1,0],[1,1,1],[0,1,0]],bool))&~hm&al&(zf<zh);C[bd]=INK;C[yy[ok],xx[ok]]=rgb[ys[ok],xs[ok]];al=al|hm;C,al=contorna(C,al)
     return np.dstack([np.clip(C,0,1),al]),(w/2,h-4.5*D)
 def ferra(c,p):
-    a,f,n=p.palma[1];d=un(p.fer[1]);o=a+un(n)*.5;c.tubo([o-d*2.6,o+d*9.5],[.42,.36],'braco',c.parte(),n=8);t=o+d*9.0;l=un(np.cross(np.cross(d,p.fer[2]),d));B=np.stack([l,d,np.cross(l,d)],1);k=p.fer[0]
+    a,f,n=p.palma[1];d=un(p.fer[1]);o=a+un(n)*.5
+    if p.fer[0]=='caneca':cil(c,o+V(0,.6,.7),V(0,1,.12),1.25,2.3,'braco','marfim');return
+    if p.fer[0]=='vassoura':c.tubo([o-d*7.5,o+d*9.5],[.36,.36],'braco',c.parte(),n=8);c.tubo([o+d*9.0,o+d*10.4,o+d*13.4],[.5,1.0,1.75],'baq',c.parte(),n=10);return
+    c.tubo([o-d*2.6,o+d*9.5],[.42,.36],'braco',c.parte(),n=8);t=o+d*9.0;l=un(np.cross(np.cross(d,p.fer[2]),d));B=np.stack([l,d,np.cross(l,d)],1);k=p.fer[0]
     if k=='machado':c.placa([(-.7,-1.1),(.6,-1.0),(3.2,-2.2),(3.9,0),(3.2,2.0),(.6,1.0),(-.7,1.1)],.8,t,B,'metal')
     elif k=='picareta':c.placa([(-4.6,-1.3),(-2.4,.3),(0,.8),(2.4,.3),(4.6,-1.3),(2.6,1.3),(0,1.9),(-2.6,1.3)],.8,t,B,'metal')
     else:c.caixa(t+d*.2,B,(4.4,2.2,2.0),'metal')

@@ -51,6 +51,25 @@ def quadros(I):
         else:
             L+=[(f'b{n}{k}',v,tambor(l,r,k)) for k in(0,1) for n,l,r in(('00','',''),('sn','sn',''),('hh','','hh'),('hs','sn','hh'),('tm','','tm'),('cy','','cy'),('cs','sn','cy'))]+[(f'c{n}0',v,tambor(l,r,0,1)) for n,l,r in(('00','',''),('sn','sn',''),('tm','','tm'))]
     return L
+def morador():
+    """o que os moradores fazem o dia inteiro"""
+    L=[];I=None
+    def anda(ph):
+        S,d,l,k=3.7,.6,1.5,.4;A=pe(ph,S,d,l,k);B=pe(ph+.5,S,d,l,k);c=cos(TAU*(ph-.02));b=cos(2*TAU*(ph-.3))
+        return P(h=-.35-b*.3,ln=.05,tw=-c*.09,ro=c*.02,pe=[V(1.7,A[1],A[0]),V(-1.7,B[1],B[0])],gp=[A[2]*.7,B[2]*.7],saia=V(0,.1,-.4+c*.2),mao=[V(1.0,-9.9,-c*2.9+.6),V(-1.0,-9.9,c*2.9+.6)],cab=.015*b)
+    for v in 'dru':L+=[(f'idle{i}',v,parado(i,I)) for i in range(4)]+[(f'run{i}',v,anda(i/6)) for i in range(6)]
+    for v in 'dr':
+        L+=[(f'fala{k}',v,P(h=k*.2,cab=.05*(1-2*k),mao=[V(1.1,-10,.8),V(.3,-4.6+k*1.6,5.2+k*.6)],cot=[None,V(-1,-.5,-.4)],cur=[.5,.25])) for k in(0,1)]
+        L+=[(f'sit{k}',v,sentado(P(h=.6*k,mao=[V(-.3,-6.6+k*.2,5.4),V(.3,-6.6+k*.2,5.4)]))) for k in(0,1)]
+    for k in(0,1):
+        p=sentado(P(mao=[V(-.3,-6.6,5.4),V(1.4,(-5.6 if k==0 else 1.2),(6.2 if k==0 else 4.4))],cur=[.5,1.1]));p.fer=('caneca',V(0,1,0),V(0,0,1));p.cab=0 if k==0 else -.12;L.append((f'bebe{k}','d',p))
+        L.append((f'varre{k}','r',P(ln=.2,h=-.6,tw=.12*(1-2*k),pe=[V(2.4,0,1.4),V(-2.4,0,-1.2)],mao=[V(-1.0,-3.2,4.6+k*1.2),V(1.6,-6.4,5.0+k*2.2)],cur=[1.1,1.1],fer=('vassoura',V(.1,-1,.28+k*.5),V(0,.1,1)))))
+        L.append((f'chora{k}','d',P(ln=.2,h=-.6-k*.25,cab=.1*(1 if k else .6),mao=[V(-2.6,3.6-k*.2,3.5),V(2.6,3.6-k*.2,3.5)],cot=[V(1,-.8,.2),V(-1,-.8,.2)],cur=[.5,.5])))
+        L.append((f'reza{k}','u',P(ln=.32,h=-.5-k*.15,mao=[V(-3.6,-3.4,4.4),V(3.6,-3.4,4.4)],cur=[.3,.3])))
+    for k in range(4):
+        a=TAU*k/4;L.append((f'danca{k}','d',P(h=-.4-.7*abs(sin(a)),ro=.07*cos(a),hx=.7*cos(a),pe=[V(2.4+.5*cos(a),max(0,sin(a))*1.8,.6),V(-2.4+.5*cos(a),max(0,-sin(a))*1.8,.6)],mao=[V(3.6,1+5*cos(a),2),V(-3.6,1-5*cos(a),2)],cot=[V(1,-.3,0),V(-1,-.3,0)],cur=[.9,.9],cab=.06*cos(a),saia=V(cos(a)*.8,.3,0))))
+    L+=[(f'martelo{k}','r',golpe(k,I,'martelo')) for k in range(4)]
+    return L
 if __name__=='__main__':
     import sys;from v import folha
     n,I=sys.argv[1],sys.argv[2];Q=quadros(I);sel=sys.argv[3].split(',');folha([(n,int(sys.argv[5]) if len(sys.argv)>5 else 0,p,v) for nm,v,p in Q if any(nm.startswith(s.split(':')[0]) and (':' not in s or v in s.split(':')[1]) for s in sel)],sys.argv[4],2,8)
