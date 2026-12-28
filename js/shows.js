@@ -1,13 +1,13 @@
 'use strict';
 /* ================= SHOWS: a cancao de cada monstro. Forma, melodias e regras, sem tela nem som. Testavel com: node testes/shows.js =================
    A ataque, D defesa, P o monstro toca e voce ouve.
-   GORGE:     G ele engole o que voce tocou e devolve de tras para frente, E voce toca a frase virada
-   FLAYLING:  C corrida: a banda some, sobram os cliques dos ossos, cada nota e um desvio
+   ECHOMAW:     G ele engole o que voce tocou e devolve de tras para frente, E voce toca a frase virada
+   DRUMHIDE:  C corrida: a banda some, sobram os cliques dos ossos, cada nota e um desvio
    HYPNOGOAT: O olhe a frase, M toque com as notas tampadas pela espiral
    Melodia em grau.duracao, 16 passos por compasso. ch: grau do acorde de cada compasso. */
 const vira=b=>b.split(' ').reverse().join(' ');
 const SHOW={
-gorge:{b:[2],fundo:'pantano',n:'GORGE',peca:'Barriga da Terra',medo:'Medo de ser engolido',poder:'Engole o seu compasso e devolve ao contrário',el:'N',cor:['#d8e07a','#5a7a2a','#ff5a4a'],bpm:58,r:40,m:'frigio',h:[86,100],
+gorge:{b:[2],fundo:'pantano',n:'ECHOMAW',peca:'Barriga da Terra',medo:'Medo de ser engolido',poder:'Engole o seu compasso e devolve ao contrário',el:'N',cor:['#d8e07a','#5a7a2a','#ff5a4a'],bpm:58,r:40,m:'frigio',h:[86,100],
  forma:[{k:'intro',n:'Intro',b:4,pad:'AAAA',f:.7,chao:.93},{k:'verso',n:'Verso',b:8,pad:'AGEDAGED',f:1,chao:.74},{k:'pre',n:'Subida',b:4,pad:'AAGE',f:1.1,chao:.66},{k:'ref',n:'Refrão',b:8,pad:'AAADAAAD',f:1.5,chao:.42},{k:'queb',n:'A segunda boca',b:4,pad:'PEPE',f:1.3,chao:.36},{k:'verso',n:'Verso',b:4,pad:'AGED',f:1.2,chao:.28},{k:'fim',n:'Refrão final',b:8,pad:'AAADAAAA',f:2,chao:0}],
  canc:{intro:{m:['0.8 1.8','0.8 1.8','0.4 1.4 3.8','4.4 3.4 1.8'],ch:[0,1,0,1]},
   verso:{m:['0.4 1.2 0.2 3.8','3.8 0.2 1.2 0.4','3.8 0.2 1.2 0.4','0.4 0.4 1.4 1.4','4.4 3.2 1.2 0.8','0.8 1.2 3.2 4.4','0.8 1.2 3.2 4.4','1.4 1.4 0.8'],ch:[0,0,0,1,0,0,0,1]},
@@ -16,7 +16,7 @@ gorge:{b:[2],fundo:'pantano',n:'GORGE',peca:'Barriga da Terra',medo:'Medo de ser
   queb:{m:['0.4 1.4 3.4 4.4','4.4 3.4 1.4 0.4','7.4 5.4 4.4 1.4','1.4 4.4 5.4 7.4'],ch:[0,0,1,1]}},
  fim:{m:'menor',tom:0},
  teor:[['Frase ao contrário','Ele engolia seu compasso e devolvia de trás para frente. Isso tem nome: retrógrado. São as mesmas notas, com outro sentido.'],['O semitom','A música inteira aperta entre a nota de casa e a vizinha colada nela. É o intervalo mais curto que existe na guitarra: uma casa. Por isso ela soa como uma boca fechando.'],['A nota que abre','No refrão final essa vizinha sobe uma casa. Uma única nota mudou, e o que sufocava passou a respirar.']]},
-flayling:{b:[3,5],fundo:'cortume',n:'FLAYLING',peca:'Couro e Corrida',medo:'Medo de ser alcançado',poder:'Vira matilha: cada corrida ruim traz mais um',el:'F',cor:['#ffb08a','#d8301a','#7a94e0'],bpm:140,r:64,m:'menor',h:[48,104],
+flayling:{b:[3,5],fundo:'cortume',n:'DRUMHIDE',peca:'Couro e Corrida',medo:'Medo de ser alcançado',poder:'Vira matilha: cada corrida ruim traz mais um',el:'F',cor:['#ffb08a','#d8301a','#7a94e0'],bpm:140,r:64,m:'menor',h:[48,104],
  forma:[{k:'intro',n:'Intro',b:4,pad:'AAAA',f:.7,chao:.94},{k:'verso',n:'Caçada',b:8,pad:'AACDAACD',f:1,chao:.8},{k:'pre',n:'Aperto',b:4,pad:'AAAC',f:1.1,chao:.73},{k:'ref',n:'Refrão',b:8,pad:'AAADAAAD',f:1.5,chao:.54},{k:'queb',n:'O nó',b:4,pad:'PCPC',f:.8,chao:.52},{k:'fuga',n:'Fuga',b:8,pad:'ACACACAC',f:1.2,chao:.38},{k:'verso',n:'Caçada',b:8,pad:'AACDAACD',f:1.2,chao:.26},{k:'pre',n:'Aperto',b:4,pad:'AAAC',f:1.3,chao:.2},{k:'fim',n:'Refrão final',b:8,pad:'AAAAAADA',f:2,chao:0}],
  canc:{intro:{m:['0.4 0.4 0.8','0.4 0.4 2.8','0.4 0.4 0.4 3.4','4.4 3.4 2.4 1.4'],ch:[0,0,5,4]},
   verso:{m:['0.2 0.2 0.4 2.2 1.2 0.4','0.2 0.2 0.4 4.2 3.2 2.4','0.4 2.4 3.4 4.4','4.2 4.2 3.2 3.2 2.2 2.2 1.4','0.2 0.2 0.4 2.2 1.2 0.4','5.2 5.2 4.4 2.2 3.2 4.4','4.4 5.4 4.4 2.4','1.2 1.2 2.2 2.2 1.4 0.4'],ch:[0,0,5,4,0,3,5,4]},

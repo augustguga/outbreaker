@@ -4,7 +4,7 @@ const OPEN=[40,45,50,55,59,64]; // cordas 6..1 (Mi grave primeiro)
 const INM={g:['Guitarra','guitarra'],a:['Violão','violão'],u:['Ukulele','ukulele'],d:['Bateria','bateria']};
 const STR=['6ª Mi','5ª Lá','4ª Ré','3ª Sol','2ª Si','1ª mi'];
 // acordes: casas das cordas 6..1, -1 = nao toca; dedos
-const CH={Em:{n:'Mi menor',f:[0,2,2,0,0,0],d:[0,2,3,0,0,0]},Am:{n:'Lá menor',f:[-1,0,2,2,1,0],d:[0,0,2,3,1,0]},E:{n:'Mi maior',f:[0,2,2,1,0,0],d:[0,2,3,1,0,0]},A:{n:'Lá maior',f:[-1,0,2,2,2,0],d:[0,0,1,2,3,0]},D:{n:'Ré maior',f:[-1,-1,0,2,3,2],d:[0,0,0,1,3,2]},G:{n:'Sol maior',f:[3,2,0,0,0,3],d:[2,1,0,0,0,3]},C:{n:'Dó maior',f:[-1,3,2,0,1,0],d:[0,3,2,0,1,0]},Dm:{n:'Ré menor',f:[-1,-1,0,2,3,1],d:[0,0,0,2,3,1]},
+const CH={Em:{n:'Mi menor',f:[0,2,2,0,0,0],d:[0,2,3,0,0,0]},Am:{n:'Lá menor',f:[-1,0,2,2,1,0],d:[0,0,2,3,1,0]},E:{n:'Mi maior',f:[0,2,2,1,0,0],d:[0,2,3,1,0,0]},A:{n:'Lá maior',f:[-1,0,2,2,2,0],d:[0,0,1,2,3,0]},D:{n:'Ré maior',f:[-1,-1,0,2,3,2],d:[0,0,0,1,3,2]},G:{n:'Sol maior',f:[3,2,0,0,0,3],d:[2,1,0,0,0,3]},C:{n:'Dó maior',f:[-1,3,2,0,1,0],d:[0,3,2,0,1,0]},Dm:{n:'Ré menor',f:[-1,-1,0,2,3,1],d:[0,0,0,2,3,1]},F:{n:'Fá maior',f:[-1,-1,3,2,1,1],d:[0,0,3,2,1,1]},
 E5:{n:'Mi power chord',f:[0,2,-1,-1,-1,-1],d:[0,1,0,0,0,0]},A5:{n:'Lá power chord',f:[-1,0,2,-1,-1,-1],d:[0,0,1,0,0,0]},G5:{n:'Sol power chord',f:[3,5,-1,-1,-1,-1],d:[1,3,0,0,0,0]},D5:{n:'Ré power chord',f:[-1,5,7,-1,-1,-1],d:[0,1,3,0,0,0]}};
 const chordPcs=(c,i='g')=>{const q=INS[i]||INS.g;return[...new Set(q.c[c].f.map((f,k)=>f<0?-1:(q.o[k]+f)%12).filter(x=>x>=0))]};
 // ukulele: cordas 4..1 (Sol agudo, Do, Mi, La)

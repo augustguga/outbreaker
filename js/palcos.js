@@ -1,5 +1,5 @@
 'use strict';
-/* ================= PALCOS: toda luta acontece num cenario pintado. GORGE, FLAYLING e HYPNOGOAT tem show proprio (js/shows.js):
+/* ================= PALCOS: toda luta acontece num cenario pintado. ECHOMAW, DRUMHIDE e HYPNOGOAT tem show proprio (js/shows.js):
    corpo que se transforma, banda propria, poder e tela que entorta. A pista das notas nunca entorta ================= */
 Object.assign(FRM,{"gorge":[332,269,186.0,251.0,84,47,19,314,258],"gorge2":[332,269,186.0,251.0,84,47,19,314,258],"flayling":[309,156,169.5,138.0,40,63,16,284,152],"flayling2":[441,390,239.0,372.0,96,77,47,415,385],"hypnogoat":[277,375,163.5,357.0,104,77,7,251,364],"hypnogoat2":[351,402,182.0,384.0,116,37,11,326,391]});
 {
@@ -45,7 +45,7 @@ function saida(S){if(D.bus)return D.bus;const c=Au.ctx,i=c.createBiquadFilter(),
 function soltaBus(b){if(!b)return;setTimeout(()=>{if(b.l)b.l.stop();b.p.disconnect()},2500)}
 function ctxB(S,b){const{pt,q}=b.meta,id=S.k+'_'+pt.k,i=pt.i%S.canc[pt.k].m.length,ac=triad(id,i),g=P.d.inst!='d',up=m=>{while(m<55)m+=12;while(m>77)m-=12;return m},B=b.st*4,o=saida(S).i,t=b.t;return{S,pt,q,k:pt.k,i,ac,g,o,t,s:b.st,B,L:D.cam||0,r:Est.bx(ac),A3:ac.map(up).sort((a,z)=>a-z),mel:songBars(id)[i],bat:(n,z,v)=>Au.drum(n,t+z*B,v*.46*(g?1:.5),o),ref:pt.k=='ref'||pt.k=='fim'}}
 const conta4=(c)=>{if(!c.g)for(let q=0;q<4;q++)Au.click(c.t+q*c.B,false)};
-/* GORGE: tudo grave e lento. A tuba e a garganta; o tambor, o passo */
+/* ECHOMAW: tudo grave e lento. A tuba e a garganta; o tambor, o passo */
 function bGorge(b,c){const{pt,q,k,i,ac,o,t,s,B,L,r,A3,mel,bat,ref}=c,F=saida(c.S).i.frequency,tuba=(v,d=0)=>{for(const[st,m,z]of mel){Est.metal([m+d],t+st*s,z*s*.92,v,o);Au.osc('sine',f0(m+d<40?m+d:m+d-12<28?m+d:m+d-12),t+st*s,z*s*.9,v*1.1,o)}},osso=(z,v)=>Au.voz('osso',76+((z*7)|0)%9,t+z*B,.1,v,o);conta4(c);
  Au.osc('sine',f0(r<33?r+12:r),t,B*1.7,.5,o,f0(r<33?r+12:r)*.94);Au.osc('sine',f0(r<33?r+12:r),t+B*2,B*1.7,.4,o,f0(r<33?r+12:r)*.94);Au.nz(t+B*2,B*1.9,.05,'lowpass',420,o);
  if(q=='G'){// desce pela garganta: a banda abafa e ele devolve virado
@@ -59,7 +59,7 @@ function bGorge(b,c){const{pt,q,k,i,ac,o,t,s,B,L,r,A3,mel,bat,ref}=c,F=saida(c.S
  if(q=='E')for(const[st]of mel)Est.taiko(t+st*s,.5,o,124);if(L>=2||ref){for(let n=0;n<8;n++)bat('hh',n/2,n%2?.3:.5);bat('bd',1.75,.5);Est.cordas([r+12,A3[1],A3[2]],t,B*3.8,.13,o)}for(const z of[1.5,3.25])osso(z,.08);
  if(L>=3||ref)Est.coral(ref?A3:[A3[0]-12,A3[2]-12],t,B*3.8,ref?.24:.14,o);if(L>=4||k=='fim')for(let n=0;n<8;n++)Est.arco(A3[[0,1,2,1][n%4]],t+n*B/2,B/2,.075,o);
  if(ref){if(pt.i%4==0)Au.drum('cy',t,.6,o);for(const[st,m,z]of mel){Est.metal([m+12],t+st*s,z*s*.94,.3,o);Est.metal([m],t+st*s,z*s*.94,.2,o);if(k=='fim')Est.guita(m+12,t+st*s,z*s*.92,.09,o,0)}if(pt.i%4==3){for(let n=0;n<4;n++)Est.taiko(t+B*(3+n/4),.5+n*.12,o,120);Est.sobeP(t+B*2,B*1.95,.16,o)}}else tuba(q=='E'?.16:.24)}
-/* FLAYLING: agudo, seco e rapido. Na corrida so restam ossos e um coracao */
+/* DRUMHIDE: agudo, seco e rapido. Na corrida so restam ossos e um coracao */
 function bFlay(b,c){const{pt,q,k,i,o,t,s,B,L,r,A3,mel,bat,ref}=c,A5=A3.map(m=>m+12),clique=(z,v,m=88)=>{Au.voz('osso',m,t+z*s,.06,v,o)};conta4(c);
  if(q=='C'){for(let n=0;n<16;n++)if(n%2==0||n>7&&hash2(n,pt.i,3)<.7)clique(n,.1+.1*(n%4==0)+n*.004,84+((n*5+pt.i)%7));for(const z of[0,.35,2,2.35])Au.osc('sine',z%1?50:58,t+z*B,.18,.8,o,32);for(const[st,m]of mel)Est.arco(m,t+st*s,s*2.5,.12,o);Est.cordas([r+12,r+13],t,B*3.6,.06,o);Est.sobeP(t+B*2,B*1.95,.16,o);return}
  if(q=='P'){Au.osc('sine',56,t,.4,.9,o,28);for(const[st,m,z]of mel){Au.voz('voz',m,t+st*s,z*s*.95,.4,o);Au.voz('voz',m+1,t+st*s,z*s*.95,.2,o)}Au.nz(t,B*3.6,.1,'bandpass',1900,o,4);return}

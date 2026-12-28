@@ -1,19 +1,19 @@
 'use strict';
-/* ================= COVAS: as casas de GORGE, FLAYLING e HYPNOGOAT, a parte sem tela, som nem rede. Teste: node testes/covas.js
+/* ================= COVAS: as casas de ECHOMAW, DRUMHIDE e HYPNOGOAT, a parte sem tela, som nem rede. Teste: node testes/covas.js
    goela: ele ouve pelo chao. Carne faz barulho, osso nao. Enquanto puxa o ar, fica surdo
    cortume: a matilha teme fogo. Leve a brasa de um braseiro a outro; quando rosnarem no escuro, vire para o som
    espiral: o caminho e uma melodia. Subiu, porta da direita; desceu, porta da esquerda; repetiu, porta do meio. E nunca encare o bode ================= */
 /* objetos: 150 a 152 portas no mundo, 153 nervo, 154 bolsa (cela), 155 estomago, 156 braseiro, 157 gancho (cela), 158 ninho, 159 concha, 160 espelho (cela), 161 trono, 162 grade de osso, 163 cortina de couro, 164 veu, 165 dente, 166 pele pendurada, 167 olho de pedra */
 const COVA={
- goela:{slot:[997,0],k:'gorge',n:'A Goela',porta:150,bio:[2],chao:6,W:52,H:62,ini:[25,6],sai:[25,2],fim:155,cela:154,celas:[[21,44],[29,44]],pc:[[21,41],[29,41]],final:[25,53],sai2:[20,58],trava:162,
+ goela:{slot:[997,0],k:'gorge',n:'ECHOMAW',porta:150,bio:[2],chao:6,W:52,H:62,ini:[25,6],sai:[25,2],fim:155,cela:154,celas:[[21,44],[29,44]],pc:[[21,41],[29,41]],final:[25,53],sai2:[20,58],trava:162,
   G:{final:[[25,46],[26,46]]},alvo:[[7,38],[44,38],[25,16]],
   S:{boca:[20,2,12,7],papo:[10,13,32,12],pulmaoO:[2,28,14,13],pulmaoL:[36,28,14,13],bucho:[18,29,16,12],bolsaO:[20,42,4,4],bolsaL:[28,42,4,4],estomago:[17,50,18,11]},
   L:[[24,9,4,4],[5,25,3,3],[44,25,3,3],[24,25,4,4],[16,33,2,3],[34,33,2,3],[25,41,2,9]]},
- cortume:{slot:[996,0],k:'flayling',n:'O Cortume',porta:151,bio:[3],chao:7,W:56,H:60,ini:[28,54],sai:[28,56],fim:158,cela:157,celas:[[21,47],[35,47]],pc:[[21,44],[35,44]],final:[27,5],sai2:[20,11],trava:163,
+ cortume:{slot:[996,0],k:'flayling',n:'DRUMHIDE',porta:151,bio:[3],chao:7,W:56,H:60,ini:[28,54],sai:[28,56],fim:158,cela:157,celas:[[21,47],[35,47]],pc:[[21,44],[35,44]],final:[27,5],sai2:[20,11],trava:163,
   G:{final:[[27,14],[28,14]]},alvo:[[28,36],[8,36],[8,20],[47,36],[47,20],[28,20]],fogo0:[28,52],
   S:{ante:[22,50,12,8],tanque:[16,30,24,14],oeste1:[4,30,10,12],oeste2:[4,15,10,12],leste1:[42,30,10,12],leste2:[42,15,10,12],varal:[18,16,20,11],ganchoO:[20,45,4,4],ganchoL:[33,45,4,4],ninho:[17,2,22,12]},
   L:[[26,44,4,6],[14,35,2,3],[40,35,2,3],[8,27,3,3],[45,27,3,3],[14,20,4,3],[38,20,4,3],[27,27,2,3],[27,14,2,2]]},
- espiral:{slot:[995,0],k:'hypnogoat',n:'A Espiral',porta:152,bio:[1,6],chao:9,W:48,H:58,ini:[23,50],sai:[23,53],fim:161,cela:160,celas:[[11,37],[36,37]],pc:[[13,37],[34,37]],final:[23,6],sai2:[17,12],trava:164,
+ espiral:{slot:[995,0],k:'hypnogoat',n:'HYPNOGOAT',porta:152,bio:[1,6],chao:9,W:48,H:58,ini:[23,50],sai:[23,53],fim:161,cela:160,celas:[[11,37],[36,37]],pc:[[13,37],[34,37]],final:[23,6],sai2:[17,12],trava:164,
   G:{final:[[23,16],[24,16]]},alvo:[[23,28]],
   S:{ante:[17,47,14,8],roda:[14,21,20,19],arcoE:[10,28,4,4],arcoD:[34,28,4,4],arcoM:[22,18,4,3],celaE:[10,35,3,4],celaD:[35,35,3,4],trono:[14,3,20,12]},
   L:[[22,40,4,7],[23,15,2,3]]}};

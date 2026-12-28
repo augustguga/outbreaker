@@ -20,8 +20,8 @@ function depoisT(ix,vel){const t=TF;if(!t)return;const ru=ix.filter(i=>(t.r[i]??
 {const c=UI.p_camp;UI.p_camp=function(e){c.call(this,e);if(!P.sit||!P.sit.fire)return;const b=document.createElement('button');b.className='pri';b.dataset.a='trei';b.textContent='Treinar no fogo';b.style='width:100%;margin:6px 0 10px';const l=e.querySelector('.list,.campn');l&&l.before(b)};const s=standUp;standUp=function(){s();if(TF&&!R.on)TF=null}}
 /* ---------- cenas curtas: uma ou duas telas, so na primeira vez ---------- */
 const CENAC={
- gorge:[{i:'pantano',p:'#d8e07a',ch:[40,41,47,52],t:'O brejo respira. O morro no meio dele também.'},{i:'pantano',z:[1.3,1.6],p:'#ff5a4a',ch:[40,46,52,53],t:'GORGE não morde. Ele engole o que você toca, e devolve ao contrário.'}],
- flayling:[{i:'cortume',p:'#ffb08a',ch:[40,47,52,55],t:'Alguém curtia couro aqui. O couro continuou andando.'},{i:'cortume',z:[1.3,1.6],p:'#ff5a3a',ch:[40,47,53,56],t:'FLAYLING nunca corre sozinho. Se o seu ritmo cair, chega mais um.'}],
+ gorge:[{i:'pantano',p:'#d8e07a',ch:[40,41,47,52],t:'O brejo respira. O morro no meio dele também.'},{i:'pantano',z:[1.3,1.6],p:'#ff5a4a',ch:[40,46,52,53],t:'ECHOMAW não morde. Ele engole o que você toca, e devolve ao contrário.'}],
+ flayling:[{i:'cortume',p:'#ffb08a',ch:[40,47,52,55],t:'Alguém curtia couro aqui. O couro continuou andando.'},{i:'cortume',z:[1.3,1.6],p:'#ff5a3a',ch:[40,47,53,56],t:'DRUMHIDE nunca corre sozinho. Se o seu ritmo cair, chega mais um.'}],
  hypnogoat:[{i:'espiral',p:'#ff5a7a',ch:[45,48,52,56],t:'A mata está girando devagar. Ou é você.'},{i:'espiral',z:[1.3,1.7],p:'#5affd8',ch:[45,51,56,59],t:'HYPNOGOAT cobre as notas e entorta o tempo. Feche os olhos se precisar. O ouvido não gira.'}],
  palco:[{i:'taverna',z:[1.1,1.3],y:[.5,.5],p:'#ffb45a',ch:[50,57,62,65],t:'O palco da taverna está vazio desde a Primeira Noite.'},{i:'taverna',z:[1.3,1.5],p:'#ffd28a',ch:[50,54,57,62],t:'Ninguém ali espera perfeição. Eles esperam alguém que comece.'}],
  obra1:[{i:'taverna',z:[1.4,1.15],y:[0,.2],p:'#ffcf8a',ch:[50,57,62,66],t:'No teto quebrado, dois homens param o martelo para ouvir. Depois voltam a bater, agora no tempo.'}],
