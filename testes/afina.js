@@ -1,0 +1,5 @@
+// afinacoes opcionais: node testes/afina.js. A nota pedida tem de ser a mesma, com casa tocavel
+const{G}=require('./conteudo.js'),{t,fim}=require('./base');let n=0,mau=0,alto=0,solta=0;
+for(const a of[1,2]){G('PF.afin='+a);for(const id of G('Object.keys(BST).concat(Object.keys(CHS))'))for(const i of['g','a'])for(const lv of[2,12]){let b;try{b=G(`chart(${JSON.stringify(id)},'${i}',${lv})`)}catch(e){continue}for(const c of b)for(const x of c){if(x[0]==null)continue;const o={inst:i,o:{song:id}},q=G('OPEN'),N=typeof x[1]=='string'?{chord:x[1]}:{str:6-x[1],fret:x[2],midi:q[6-x[1]]+x[2]},m=N.midi;G('reafina')(N,o);n++;if(N.chord||m!=null&&N.midi!=m||G('AFIN')[a].o[N.str]+N.fret!=N.midi)mau++;if(N.fret>5)alto++;if(!N.fret)solta++}}
+ t('licao continua na padrao '+a,(()=>{const N={str:0,fret:3,midi:43};G('reafina')(N,{inst:'g',o:{song:'x',estudo:1}});return N.str==0&&N.fret==3})())}
+G('PF.afin=0');t('conferiu notas',n>2000);t('mesma nota em outra casa: '+mau,!mau);t('quase tudo ate a casa 5: '+(alto/n*100).toFixed(1)+'%',alto/n<.03);console.log('cordas soltas',(solta/n*100).toFixed(0)+'%');fim('afina')

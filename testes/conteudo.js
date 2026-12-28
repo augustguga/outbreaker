@@ -7,7 +7,7 @@ const L=[...fs.readFileSync(R+'index.html','utf8').matchAll(/src="([^"?]+\.js)/g
 const G=s=>vm.runInContext(s,C);if(process.argv[2])console.log(L.length+' arquivos, '+q+' com erro');t('arquivos carregam',q==0);
 const REC=G('REC'),ITEM=G('ITEM'),BST=G('BST'),FRM=G('FRM'),ks=Object.keys(BST);module.exports={C,G,loja};
 // receitas
-t('94 receitas ('+REC.length+')',REC.length==94);for(const r of REC){const id=r.id,c=r.in;t('ingredientes existem: '+id,c&&Object.keys(c).every(k=>ITEM[k]));t('custo positivo: '+id,Object.values(c||{}).every(n=>n>0&&Number.isInteger(n)))}
+t('88 receitas ('+REC.length+')',REC.length==88);for(const r of REC){const id=r.id,c=r.in;t('ingredientes existem: '+id,c&&Object.keys(c).every(k=>ITEM[k]));t('custo positivo: '+id,Object.values(c||{}).every(n=>n>0&&Number.isInteger(n)))}
 t('receitas sem repetir',new Set(REC.map(r=>r.id)).size==REC.length);
 // monstros
 const ev2=ks.filter(k=>BST[k].ev2&&!BST[k].ag),dim=ks.filter(k=>BST[k].dim),ag=ks.filter(k=>BST[k].ag),com=ks.filter(k=>!BST[k].ev2&&!BST[k].dim&&!BST[k].ag);t('49 monstros do mundo ('+com.length+')',com.length==49);t('5 de evento ('+ev2+')',ev2.length==5);t('12 das aguas ('+ag+')',ag.length==12&&ag.every(k=>FRM[k]&&BST[k].px&&G('PODER')[k]&&G('VOZ')[k]));t('3 da Dimensao',dim.length==3);const EL=G('EL');for(const k of ks){const b=BST[k];t(k+' completo',b.n&&b.d&&b.h>0&&b.m.length==5&&b.m.every(v=>v>0)&&b.mel);t(k+' tem folha de desenho',FRM[k]&&fs.existsSync(R+'assets/bichos/'+k+'.webp'));t(k+' elementos validos',EL[b.el]&&[...(b.wk||'')].every(e=>EL[e])&&!(b.wk||'').includes(b.el==='n'?'*':b.el)||b.el=='S'||b.el=='L');t(k+' nasce em algum lugar',b.b.length||b.lua||b.ev2||b.dim||b.ag&&b.agb.length)}
