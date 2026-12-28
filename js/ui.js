@@ -28,7 +28,7 @@ const UI={open:null,typing:false,
 function addKeyCal(){const f=e=>{if(!UI.calT)return removeEventListener('keydown',f,true);if(In.src=='key'&&In.key(e)){e.preventDefault();e.stopPropagation()}};addEventListener('keydown',f,true)}
 const prefs=()=>LS.set('prefs',{gate:In.gate,offs:In.offs,strict:In.strict,vol:Au.vol,map:In.map,echo:In.echo,pf:PF});
 /* preferencias de tela: tremor, clarao, particulas, nitidez */
-const PF={tremor:1,clarao:1,part:1,nit:'auto',dica:1};
+const PF={tremor:1,clarao:1,part:1,mini:1,nit:'auto',dica:1};
 /* ---------- telas iniciais ---------- */
 const scr=h=>{$('#screen').innerHTML=h;return $('#screen')};
 // abertura: o titulo e uma acao so, no meio da pintura. O primeiro clique tambem libera o som

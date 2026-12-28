@@ -14,7 +14,7 @@ const CHR={
  d3:{hs:.97,lk:1,skin:'#f0cfae',top:'#54507a',in:'#b394bc',st:'robe',leg:'#302d44',shoe:'#34303c',acc:'#b79be6',sl:1,tails:'#2c1a30'}};
 const HERO={a:['manu','g1','g3','d3','g0'],d:['gu','d0','d1','d2','d3'],g:['g0','g2','manu','g1','g3'],u:['g3','manu','d1','g1','gu']},OLDH={g:['g0','g1','g2','g3'],d:['d0','d1','d2','d3']};
 const iKey=i=>i=='drums'?'d':i=='guitar'?'g':i||'g';
-const heroKey=(l,i)=>l&&Array.isArray(l.v)&&typeof lookKey=='function'?lookKey(l):l&&CHR[l.k]?l.k:(OLDH[iKey(i)]||OLDH.g)[(l&&l.c)|0]||'g0';
+let heroKey=(l,i)=>l&&Array.isArray(l.v)&&typeof lookKey=='function'?lookKey(l):l&&CHR[l.k]?l.k:(OLDH[iKey(i)]||OLDH.g)[(l&&l.c)|0]||'g0';
 const INK='#1a0f22';
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16),q=v=>clamp(Math.round(v*f),0,255);return'#'+[(n>>16),(n>>8&255),(n&255)].map(v=>q(v).toString(16).padStart(2,'0')).join('')};
 const ss=(x,a,b)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
