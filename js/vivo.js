@@ -94,7 +94,7 @@ function vivoTick(dt){if(D){vivoTick.d=1;return}if(vivoTick.d){vivoTick.d=0;P.pa
  if(!inDun(P.y>>4)){const u=trilha[trilha.length-1];if(!u||Math.hypot(u.x-P.x,u.y-P.y)>9){trilha.push({x:P.x,y:P.y,i:(u?u.i:0)+1});if(trilha.length>90)trilha.shift()}}
  HIP=Math.max(0,HIP-dt*.8);brasas=brasas.filter(b=>b.t>tick);for(const b of brasas)if(Math.hypot(b.x-P.x,b.y-P.y)<9&&!(P.qb>tick)&&!(P.z>0)){P.qb=tick+1.4;P.d.hp=Math.max(1,P.d.hp-3);txt(P.x,P.y-32,'-3','#ff8a3d');Au.nz(Au.t,.2,.2,'highpass',1800);UI.hud()}
  // aviso de entrada no acampamento
- const c=inDun(P.y>>4)?null:campo(),on=vale(c)&&Math.hypot(c.x-P.x,c.y-P.y)<c.r-10?c.n:0;if(on!=P.cmp){if(on&&!P.cmp&&!(P.cmt>tick)){P.cmt=tick+40;UI.toast(CAMPN[on]+': a luz segura os monstros lá fora.','#ffcf6b')}if(!on&&P.cmp&&night()>.35&&!P.toc&&!(P.cmu>tick)){P.cmu=tick+60;UI.toast('Você saiu da luz do acampamento.','#b99af5')}P.cmp=on}}
+ const c=inDun(P.y>>4)?null:campo(),on=vale(c)&&Math.hypot(c.x-P.x,c.y-P.y)<c.r-10?c.n:0;if(on!=P.cmp){if(on&&!P.cmp&&!(P.cmt>tick)){P.cmt=tick+40;UI.toast(CAMPN[on]+(on>2?': nem os grandes caçadores entram.':': a luz segura as criaturas comuns.'),'#ffcf6b')}if(!on&&P.cmp&&night()>.35&&!P.toc&&!(P.cmu>tick)){P.cmu=tick+60;UI.toast('Você saiu da luz do acampamento.','#b99af5')}P.cmp=on}}
 function brasaFx(x){for(const b of brasas){const u=Math.max(0,(b.t-tick)/6);x.globalAlpha=u;x.fillStyle='#3a1208';x.beginPath();x.ellipse(b.x,b.y+2,5,2.4,0,0,TAU);x.fill();x.fillStyle='#ff7a2a';x.beginPath();x.ellipse(b.x,b.y+2,2.8+Math.sin(tick*8+b.x)*.6,1.3,0,0,TAU);x.fill()}x.globalAlpha=1}
 {const a=furtivoTick;furtivoTick=function(dt,b){a(dt,b);vivoTick(dt);viajTick(dt)}}
 {const a=wildFx;wildFx=function(x){brasaFx(x);a(x)}}

@@ -33,20 +33,20 @@ function bed(x,y){const c=cropAt(x,y),d=P.d;if(c&&c.k){const a=WM.data.day-c.d;i
  const L=Object.keys(CROP).filter(k=>d.inv[k]>0);if(!L.length)return UI.toast('Leve uma baga, cogumelo, fibra ou junco para plantar','#ffb45a');UI.dialog('Canteiro','O que você quer plantar?','Gasta 1 e dá colheita em 2 dias.',L.map(k=>[CROP[k][0]+' ('+d.inv[k]+')',()=>{d.inv[k]--;setCrop(x,y,{k,d:WM.data.day});P.act={k:'pick',t:0,d:.5};Au.fx('build');UI.close();UI.hud()}]),null)}
 /* ---------- inscricoes: a historia em pedacos ---------- */
 const LORE=[
- ['Antes da primeira casa','Ninguém viu Vésper chegar. Quando olharam, o capim já se deitava na direção dela.'],
- ['O que cada uma guarda','Encoste o ouvido no peito de uma fera morta. Espere. Ainda tem alguma coisa ali dentro, e não é o coração.'],
- ['O carpinteiro e o cervo','Um cervo chamava toda noite na beira da mata. Um carpinteiro passou o inverno inteiro fazendo uma caixa de madeira só para responder. O cervo ficou.'],
- ['O menino da torre','Ivo criou um menino só. Quando ele abria a janela, os pássaros paravam. Ivo demorou a entender que não era admiração. Era medo.'],
- ['Alguém lá fora','“Eu ouço alguém me chamando”, disse o menino. “É a coisa mais bonita que existe. E ela não vai parar.”'],
- ['A torre','Ele subiu com o cetro e pediu silêncio. O mundo, por educação, obedeceu. Nunca mais soube como desobedecer.'],
- ['Onde ela caiu','O chão que segurou Vésper virou ferida. Umas feridas são vermelhas e querem companhia. Outras são roxas e só têm fome.'],
- ['Regra das feridas','Carmesim e Corrupção nunca dividem o mesmo mundo. Onde uma chega, a outra não encontra o que comer.'],
- ['O que ela recusou','Vésper recusou uma única coisa. Ela caiu do céu mesmo assim, aos pedaços, e cada pedaço aprendeu a olhar para nós.'],
- ['As Dríades','Nós, Dríades, regamos o sono dela. Toque perto de uma ferida e a raiz lembra o caminho.'],
- ['Luz sem perdão','O Sagrado veio para limpar. Limpou os monstros. Depois olhou para nós, procurando manchas.'],
- ['Carta sem remetente','“Não me chame de monstro. Se Vésper acordar, ela vai cantar um mundo novo. Pergunte a ela o que acontece com este.”'],
- ['Resposta na margem','Outra letra, mais velha: “Você podia ter perguntado, menino. Em vez disso, tampou os ouvidos do mundo.” Assinado, Ivo.'],
- ['O último verso','Vésper não quer acordar sozinha. Ela procura alguém que saiba a parte de baixo da canção. A melodia que você ouve é o convite.']];
+ ['Antes da primeira casa','Vésper andou por aqui quando isto era só capim. Onde ela parava para cantar, nascia um bicho. Ela deu nome a todos.'],
+ ['O que ela pedia','Ela pedia uma coisa só: que alguém cantasse para ela dormir no inverno, e para acordar na primavera. Os primeiros bardos eram isso.'],
+ ['O hóspede','Num inverno apareceu um homem que não dormia. Comeu conosco, agradeceu, e ficou de pé no quarto até de manhã. De manhã, as crianças não acordaram.'],
+ ['Sete tochas','No ano em que ela não acordou, sete bardos desceram para buscá-la. Deixaram sete nomes nesta parede. Estão todos riscados, e a tinta do risco é nova.'],
+ ['A Primeira Noite','Os bichos mudaram todos ao mesmo tempo. O cachorro voltou sem pele e ainda abanava o rabo. Eu fechei a porta. Ele esperou lá fora até morrer de velho.'],
+ ['Os que já existiam','Os bichos antigos às vezes param, como quem lembra de alguma coisa. Toque para eles até o fim. Não são maus. Estão doentes.'],
+ ['Os que vieram depois','Os outros não lembram de nada, porque não houve nada antes. Saíram do escuro já prontos, e com fome.'],
+ ['Terra doente','A terra também adoeceu. Umas regiões sangram, outras apodrecem. No meio de cada uma há um coração. Faça-o parar, e o capim volta.'],
+ ['O chão branco','Os monges queimaram um vale inteiro para que nada escuro entrasse. Nada entrou. Eles também não saíram.'],
+ ['A regra da luz','Os pequenos têm medo do fogo. Os grandes aprenderam a atravessar. Se um grande vier, feche a porta. Não perca tempo com a vela.'],
+ ['O menino da torre','Osric trouxe um menino e o ensinou numa torre, de porta fechada. O menino aprendia depressa. Um dia parou de tocar e não quis dizer por quê.'],
+ ['Carta sem remetente','“Vou trancar por dentro. Se ele mandar outro aluno, assustem o aluno. Se não adiantar, peçam desculpa por mim.”'],
+ ['Conta de estalagem','Hóspede: O. Breu. Quarenta noites. Cama: sem uso. Velas: nenhuma. Pagou adiantado e não pediu o troco.'],
+ ['A última linha','Só canção viva abre o Portão. Quem toca não precisa tocar bem. Precisa estar vivo.']];
 function readLore(x,y){const d=P.d,i=Math.floor(hash2(x,y,WM.seed%9973)*LORE.length);let j=i;for(let q=0;q<LORE.length&&d.lore.includes(j);q++)j=(j+1)%LORE.length;if(d.lread[x+','+y]!=null)j=d.lread[x+','+y];else{d.lread[x+','+y]=j;if(!d.lore.includes(j)){d.lore.push(j);addXp(25);if(d.lore.length%4==0)ganhaRuna('inscrição')}}UI.dialog(LORE[j][0],LORE[j][1],'Inscrição '+(d.lore.indexOf(j)+1)+' de '+LORE.length+'. Fica guardada no Caderno (N).',[],null)}
 /* ---------- regra noturna de cada bioma ---------- */
 const NIGHTR={1:['A mata petrificada estala. Aqui, à noite, eles enxergam 25% mais longe.',1.25],2:['O pântano sussurra. Sua lucidez cai mais rápido.',1.7],3:['O frio do Ossário tira o fôlego: você prende o ar por menos tempo.',1.3],4:['Frio de serra: longe do fogo, você perde vida.',1.4],5:['A praga cresce no escuro: mais monstros nascem infectados.',1.8],6:['A floresta acende. Aqui o medo pesa menos.',.35],7:['Os cristais cantam e atraem o que tem ferrão e veneno.',1.2],9:['O Sagrado observa. O escuro não entra aqui, mas nada é perdoado.',.5]};

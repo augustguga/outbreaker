@@ -25,7 +25,7 @@ const MODN={maior:'maior',menor:'menor',dorico:'dórico',frigio:'frígio',mixo:'
 const VJ=[
  {id:'nilo',n:'Nuno, o Correio',k:'c_t1',g:['saudade','calma'],pt:'cartas',f:['Tenho uma carta sem endereço. Só diz “para quem ainda estiver acordado”.','Aprendi a andar entre as árvores contando. De três em três, sem correr.']},
  {id:'ze',n:'Brás Coveiro',k:'c_t2',g:['saudade','sombria'],pt:'covas',f:['Eu enterro todo mundo com o rosto para cima. Assim, se acordarem, veem o céu.','A carpideira não chora por maldade. Ela chora porque alguém tem que.']},
- {id:'iara',n:'Urraca, a Caçadora',k:'c_r3',g:['valente','sombria'],pt:'trilha',f:['Bicho nenhum gosta de luz. O problema é que a tocha acaba.','Se um deles parar quando você olha, não pisque.']},
+ {id:'iara',n:'Urraca, a Caçadora',k:'c_r3',g:['valente','sombria'],pt:'trilha',f:['Bicho pequeno foge de luz. Os grandes atravessam. Aprenda qual é qual.','Se um deles parar quando você olha, não pisque.']},
  {id:'teo',n:'Telo',k:'c_t4',g:['alegre','calma'],pt:'pipa',f:['Eu não estou perdido. Eu só não sei onde é aqui.','Você tem pão? Tudo bem se não tiver. Tem música?']},
  {id:'balt',n:'Baltasar, o Mascate',k:'c_t0',g:['alegre','valente'],pt:'feira',f:['Já vendi de tudo. Menos silêncio, que ninguém mais quer comprar.','Cidade boa é a que tem barulho de martelo.'],loja:1},
  {id:'quit',n:'Dona Quitéria',k:'c_r5',g:['calma','alegre'],pt:'rede',f:['Senta direito, criança. Quem toca torto fica torto.','Na minha terra a chuva vinha no compasso.']},
