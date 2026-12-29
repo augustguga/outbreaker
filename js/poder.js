@@ -19,7 +19,7 @@ function captura(p,rr=0){const s=SOLOS[p];if(!s)return;const M=mels(),m=M[p]=M[p
  const e=endWin;endWin=function(m,...r){e(m,...r);if(!m)return;const p=m.dread?'m_dread':'m_'+m.k;if(SOLOS[p]&&!m.boss||m.dread)captura(p,m.raro||0)}}
 /* ---------- raras: a mesma criatura, mais forte, com outra cor. A chance sobe um pouco a cada comum ---------- */
 const NRARO=['','rara','maldita'];
-{const k0=mkMob;mkMob=function(k,x,y,l){const m=k0(k,x,y,l);if(!m||inDun(y>>4)||BST[k].ev2||m.mut)return m;const d=P.d,cz=d.cacaR==WM.data.day;m.raro=raroDe(Math.random(),{noite:night(),praga:m.inf?1:0,seca:d.seca||0,sorte:Math.min(1,stats().luck||0),caca:cz?1:0});if(m.raro){d.seca=0;m.lvl+=m.raro}else d.seca=Math.min(16,(d.seca||0)+.1);return m};
+{const k0=mkMob;mkMob=function(k,x,y,l){const m=k0(k,x,y,l);if(!m||inDun(y>>4)||BST[k].ev2||m.mut)return m;const d=P.d,cz=d.cacaR==WM.data.day;m.raro=raroDe(Math.random(),{noite:night(),praga:m.inf?1:0,seca:d.seca||0,sorte:Math.min(1,stats().luck||0)+(d.cls=='assassino'?.75:0),caca:cz?1:0});if(m.raro){d.seca=0;m.lvl+=m.raro}else d.seca=Math.min(16,(d.seca||0)+.1);return m};
  const mo=monstro;monstro=function(m,id){const u=mo(m,id);if(m.raro){u.raro=m.raro;const z=1+m.raro*.22;u.max=Math.round(u.max*z);u.hp=Math.round(u.hp*z);u.name=u.name+(m.raro>1?', maldito':', raro')}return u}}
 const TINR=[null,['#ffc83a',.36],['#3a0a5a',.5]];
 /* ---------- treino inteiro na fogueira ---------- */
