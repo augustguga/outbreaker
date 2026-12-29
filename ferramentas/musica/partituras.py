@@ -4,6 +4,7 @@ import sys,os
 from estudio import *
 from modos import MF,LOG
 D={}
+def so_b(v=52):return baixo('contra',[(0,5.4,0,1)],v=v)
 def peca(fn):D[fn.__name__.replace('_','-')]=fn;return fn
 # ---- a balada de Vesper (6/8, re menor antigo, com o mi bemol que escurece a cadencia)
 VA=MF('D','dor',6,'Dm Dm C Dm Bb C Dm A Dm Dm C Dm Gm Eb A Dm','D4.3 A4.2 G4.1|F4.2 E4.1 D4.3|E4.2 F4.1 G4.2 E4.1|F4.1 E4.1 D4.1 A3.3|Bb3.2 D4.1 F4.2 G4.1|E4.2 G4.1 C5.2 Bb4.1|A4.2 G4.1 F4.2 E4.1|E4.3 C#4.3|D4.3 A4.2 G4.1|F4.2 G4.1 A4.3|C5.2 Bb4.1 G4.2 E4.1|A4.1 G4.1 F4.1 D4.3|Bb4.2 A4.1 G4.2 D4.1|G4.2 F4.1 Eb4.3|E4.2 F4.1 E4.2 C#4.1|D4.6',
@@ -182,7 +183,40 @@ def dimensao():
 def desperta():
     P=Peca('desperta',6,212,sala=2.8,molhado=.34);n=arp('nylon',[9,2,3,1,3,2],c=57,v=56,pan=-.3,dur=2.2);d=arp('dulcimer',[9,-1,2,3,-1,4],c=62,v=44,pan=.35,dur=2);b=baixo('contra',[(0,2.6,0,1),(3,2.4,5,.7)],v=72);ba=arp('bandolim',[-1,3,2,-1,3,4],c=64,v=42,pan=.45,dur=.9,tag='u')
     P.sec(WA,mel('nylon',92,0),d,b);P.sec(WB,mel('oohs',48,0,-.3,de='org'),mel('rabeca',88,0,-.1),mel('apito',56,0,.2),n,d,ba,b,AD(1.1),pad('cordas',c=57,v=44),pad('coro',c=57,v=44,tag='p2',so=(8,17)),toque('sinos','1:0:D4:6 9:0:D4:6 16:0:D4:9',44),rit=.2);return P
+# ---- as cenas curtas (js/render.js, Cut): cada tipo de cena tem a sua peca, e nenhuma e a do menu
+@peca
+def cena_medo():
+    "a chegada a casa de um monstro: a cantiga de Vesper em pedacos, e um coracao por baixo"
+    P=Peca('cena-medo',6,112,sala=5,molhado=.6,semente=31)
+    A=MF('D','fri',6,'D5 D5 Eb D5 Cm D5 Eb A','A3.4 Bb3.2|A3.6|G3.3 Bb3.3|A3.5 -.1|C4.4 Eb4.2|D4.3 A3.3|G3.2 F3.1 Eb3.3|E3.5 -.1')
+    bo=bordao('contra','D2',50,0,tag='z');h=perc('coracao',[(0,36,1),(1.1,36,.6)],64,cada=2);q=toque('trem','3:0:Eb5:5 7:0:Eb5:5 7:0:D5:5',40,pan=.3);g=toque('vibra','2:3:A5:3 4:2:Bb5:3 6:4:Ab5:2 8:2:C#5:4',30,pan=.45);z=toque('pizz','1:4:D3:1 1:5:Eb3:1 5:4:D3:1 5:5:Ab3:1',52,pan=-.3)
+    P.sec(A,bo,h,mel('cello',76,0,-.1),g);P.sec(A,bo,h,mel('oohs',58,1,.2),mel('fagote',62,0,-.2),q,z,pad('misterio',c=50,v=28));return P
+@peca
+def cena_queda():
+    "o Rei e Ulric: uma valsa de corte, polida, com uma nota que nao devia estar ali"
+    P=Peca('cena-queda',6,126,sala=3.4,molhado=.44,semente=32)
+    A=MF('G','fri',6,'Gm Ab Gm Cm Gm Ab Cm D','D5.3 Eb5.2 D5.1|C5.3 Ab4.3|Bb4.2 C5.1 D5.3|Eb5.5 -.1|G5.3 F5.2 D5.1|Eb5.2 C5.1 Ab4.3|C5.2 Bb4.1 Ab4.2 C5.1|D5.5 -.1')
+    B=MF('G','eol',6,'Eb Cm Gm D Eb Cm Ab D','G5.4 F5.2|Eb5.3 C5.3|D5.4 Bb4.2|A4.5 -.1|Bb4.2 Eb5.1 G5.3|F5.2 Eb5.1 C5.3|Eb5.3 C5.3|F#5.5 -.1')
+    b=baixo('contra',[(0,1.6,0,1),(3,1.6,5,.7)],v=62);v=comp('pizz',[(1,.5,.7),(2,.5,.6),(4,.5,.7),(5,.5,.6)],c=57,v=46,pan=-.25)
+    P.sec(A,mel('caixinha',66,0,.15),b);P.sec(A,mel('oboe',72,0,-.1),mel('caixinha',44,0,.3),b,v);P.sec(B,mel('cello',82,-1,.05),b,v,pad('cordas',c=55,v=34),perc('timpano',[(0,43,1),(5,43,.4)],50,cada=4,em=3));P.sec(A,mel('coro',58,-1,-.2),mel('caixinha',52,1,.3),b,pad('trem',c=62,v=24),rit=.12);return P
+@peca
+def cena_sonho():
+    "o sono de Vesper: a cantiga dela inteira, sem chao"
+    P=Peca('cena-sonho',6,104,sala=6,molhado=.7,semente=33);h=arp('harpa',[9,1,2,3,2,1],c=57,v=40,pan=-.3,dur=4);c=arp('celesta',[-1,-1,3,-1,4,-1],c=74,v=32,pan=.4,dur=3,tag='u')
+    P.sec(VA,mel('oohs',74,0,0),h,c,pad('voz',c=55,v=26),so_b());return P
+@peca
+def cena_lar():
+    "gente: taverna, obra, viajante. Violao, flauta e quase nada mais"
+    P=Peca('cena-lar',6,148,sala=2,molhado=.3,semente=34);n=arp('nylon',[9,2,3,1,3,2],c=54,v=54,pan=-.2,dur=2.4)
+    A=MF('G','mix',6,'G D Em C G Am D G','D4.2 G4.1 B4.3|A4.2 G4.1 F#4.3|G4.2 B4.1 E5.3|D5.2 C5.1 G4.3|B4.2 A4.1 G4.2 D4.1|E4.2 G4.1 C5.3|B4.2 A4.1 F#4.2 A4.1|G4.5 -.1')
+    B=MF('G','mix',6,'C G Am Em C G Am D','E5.3 G5.2 E5.1|D5.4 B4.2|C5.3 E5.2 C5.1|B4.4 G4.2|E5.2 D5.1 C5.2 E5.1|D5.2 B4.1 G4.3|A4.2 B4.1 C5.3|D5.5 -.1')
+    P.sec(A,mel('nylon',84,0,.1),n);P.sec(A,mel('flauta',70,1,.15),n,pad('cordas',c=55,v=22));P.sec(B,mel('rabeca',58,0,-.15),n,so_b(58),pad('cordas',c=55,v=26));P.sec(A,mel('oboe',62,0,.1),mel('nylon',56,0,-.2),n,so_b(58),rit=.12);return P
+@peca
+def cena_fim():
+    "os finais: a parte B da cantiga, devagar, com a orquestra segurando a mao de quem ouve"
+    P=Peca('cena-fim',6,138,sala=3.8,molhado=.46,semente=35);n=arp('nylon',[9,2,3,1,3,2],c=52,v=46,pan=-.25,dur=2.6);h=arp('harpa',[9,-1,2,3,4,3],c=57,v=40,pan=.35,dur=3,tag='u')
+    P.sec(VB,mel('cello',88,-1,0),n,so_b(64));P.sec(WA,mel('oohs',62,0,-.2),mel('oboe',66,0,.15),n,h,so_b(70),pad('cordas',c=55,v=40),pad('coro',c=52,v=28,tag='p2',so=(8,16)),rit=.15);return P
 if __name__=='__main__':
     out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../musicas/pecas');os.makedirs(out,exist_ok=True)
     for k in sys.argv[1:] or D:
-        grava(D[k](),os.path.join(out,k),laco=k!='desperta',lufs={'caca':-16,'lua':-16,'cripta':-20,'noite':-20,'fogueira':-18}.get(k,-18 if k.startswith('bioma') else -17))
+        grava(D[k](),os.path.join(out,k),laco=k!='desperta',lufs={'caca':-16,'lua':-16,'cripta':-20,'noite':-20,'fogueira':-18,'cena-medo':-19,'cena-sonho':-19}.get(k,-18 if k.startswith('bioma') else -17))
