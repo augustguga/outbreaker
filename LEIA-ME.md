@@ -78,6 +78,13 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v32
+- Uma música por vez. A abertura fecha todo o resto, e cada tipo de cena tem peça própria (`cena-medo`, `cena-queda`, `cena-sonho`, `cena-lar`, `cena-fim`). Uma peça espera a outra calar.
+- Ambiente gravado para cada lugar, hora e tempo (`js/natureza.js`, `musicas/natureza`). As gravações são de domínio público: ver `musicas/natureza/CREDITOS.md`.
+- O mato balança e faz barulho quando você ou um monstro passa. Os passos mudam com o chão.
+- Coruja, lobo, sapo, sino e avisos do jogo cantam no tom da peça que está tocando (`tomA`).
+- Depois de tocar inteira, a música do lugar descansa cerca de um minuto e deixa só a natureza.
+
 ## O que mudou na v31
 - Abertura com pinturas em pixel art (`assets/abertura`), feitas com IA no Magnific. O que muda na hora da música continua vivo: tochas que apagam, olhos que abrem, a mata que se corrompe (`abViva` em `js/abertura.js`).
 
