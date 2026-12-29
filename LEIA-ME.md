@@ -49,7 +49,8 @@ Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão,
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
 - As cinco abrem o Portão de Vésper, na praça da cidade. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
-## DIRGEPIPE, a primeira casa refeita
+## As quatro casas
+### DIRGEPIPE
 A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só quatro tipos de item. A casa ensina a música do monstro, um trecho por sala:
 1. Folha na sala do oeste: o verso, lento e depois no tempo.
 2. Quatro tubos no leste: os acordes do verso (Am, F, Dm, Em), treinando a troca. Na bateria, a levada.
@@ -58,7 +59,14 @@ A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só 
 5. Órgão: o solo, sem perigo por perto. Depois, a música inteira.
 Nota errada faz barulho, e barulho demais traz o monstro. Tocando limpo, ele passa por você. Se ele pegar, tem luta: 8 compassos com o que você já treinou, começando pelo que você toca pior, mais lento. Ganhou, ele recua. Perdeu, uma vela se apaga e você volta para a última sala resolvida. Velas: 6 em dupla, 4 sozinho.
 Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
-As outras três casas agora se chamam ECHOMAW, DRUMHIDE e HYPNOGOAT, e ainda usam as regras antigas.
+
+### ECHOMAW (Pântano), treina o ouvido
+Três nervos, em qualquer ordem: verso, subida e refrão. Primeiro você lê devagar. Depois ele toca e você devolve de memória, às vezes de trás para frente. Nota errada faz barulho e ele cava até você.
+### DRUMHIDE (Ossário), treina ritmo e velocidade
+Seis braseiros em três pares. O primeiro fogo ensina o trecho lento, o par cobra a mesma frase no tempo. Com os dois acesos, o fogo não apaga mais. A matilha se afasta de quem toca no tempo e chega perto de quem erra.
+### HYPNOGOAT (Floresta Petrificada ou Bioluminescente), treina o pulso
+A concha ensina um trecho e depois o relógio da sala começa a mentir: o clique sai do lugar e você mantém o tempo. Em seguida, ouça as notas e escolha a porta: subiu, direita; desceu, esquerda; repetiu, meio. Errar demais tira o seu pulso, e ele pega você.
+Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último trecho se aprende na sala do monstro, sem perigo.
 
 ## Versão 25: a caçada
 - História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Ulric Stein ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
@@ -69,6 +77,9 @@ As outras três casas agora se chamam ECHOMAW, DRUMHIDE e HYPNOGOAT, e ainda usa
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v30
+- ECHOMAW, DRUMHIDE e HYPNOGOAT sem prisão, com as mesmas regras de DIRGEPIPE: trechos por sala, erro que atrai o monstro e luta quando ele pega (`js/covil.js`, `js/covas.js`, `js/shows.js`).
 
 ## O que mudou na v29
 - DIRGEPIPE (antes, os Tubos) sem prisão: cada sala ensina um trecho da música do monstro, e ser pego vira luta (`js/pipe.js`, `js/dread.js`).
