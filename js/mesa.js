@@ -30,7 +30,7 @@ const Mesa=window.Mesa={f:null,al:0,av:0,t:0,nome:'',r:0,ps:0,q:null,
  procurando(){return mobs.some(m=>!m.dead&&BST[m.k]&&(m.st=='busca'||m.st=='susp'||m.st=='caca'&&!m.viu)&&Math.hypot(m.x-P.x,m.y-P.y)<210)},
  estado(){const hid=P.hid?ESC_SOM[P.hid.o]||'folha':'';return{luta:!!D,toca:R.on||Cut.on||!!UI.hv,sub:!!P.sub,hid,caca:Caca.CAC.f,procura:this.procurando(),san:P.d.san,casa:!!P.safe&&!naCid(P.x>>4,P.y>>4),alivio:this.al,imer:PF.imer}},
  tick(dt){if(!Au.ctx||Au.ctx.state!='running')return;if(!this.f)this.liga();const ok=running&&P&&P.d&&W;let e={luta:1,san:100,imer:PF.imer};if(ok){if(Caca.CAC.f>.45)this.per=1;else if(this.per&&Caca.CAC.f<.2&&!this.procurando()){this.per=0;this.al=2.6}this.al=Math.max(0,this.al-dt);e=this.estado()}
-  if((this.t-=dt)<0){this.t=.1;const o=alvoMesa(e),t=Au.t,abriu=this.nome=='agua'&&o.nome!='agua',tc=abriu?.03:this.nome=='alivio'&&!o.nome?1.6:o.tc;this.nome=o.nome;for(const k of['mus','sfx','amb']){const n=this.f[k];n.b.frequency.setTargetAtTime(o[k].f,t,tc);n.v.gain.setTargetAtTime(o[k].g,t,tc)}this.rv.gain.setTargetAtTime(o.rev,t,tc);Au.corpo.gain.value=Au.vol.sfx;
+  if((this.t-=dt)<0){this.t=.1;const ab=typeof Aber!='undefined'&&Aber.on,o=alvoMesa(e),t=Au.t;if(ab){o.mus.g=o.amb.g=o.sfx.g=o.rev=0;o.tc=.09}const abriu=this.nome=='agua'&&o.nome!='agua',tc=abriu?.03:this.nome=='alivio'&&!o.nome?1.6:o.tc;this.nome=o.nome;for(const k of['mus','sfx','amb']){const n=this.f[k];n.b.frequency.setTargetAtTime(o[k].f,t,tc);n.v.gain.setTargetAtTime(o[k].g,t,tc)}this.rv.gain.setTargetAtTime(o.rev,t,tc);Au.corpo.gain.value=Au.vol.sfx;
    // a cabeca cansada desafina a musica, devagar, como fita velha
    if(Orq.no&&Orq.no.detune)Orq.no.detune.setTargetAtTime(o.des>0?-24*o.des+30*o.des*Math.sin(t*.37)+14*o.des*Math.sin(t*1.13):0,t,.5)}
   if(!ok)return;this.corpo(dt,e);this.buscas(dt);this.pressagio(dt);this.silencio(dt)},
@@ -63,7 +63,7 @@ const Mesa=window.Mesa={f:null,al:0,av:0,t:0,nome:'',r:0,ps:0,q:null,
   if(a>SIL.curto&&!this.dd){this.dd=1;barulho(P.x,P.y,130,{meu:1});UI.toast('Alguma coisa ouviu você.','#ffb45a')}if(a<.05)this.dd=0;if(a>=SIL.longo){this.q.a=.2;barulho(P.x,P.y,260,{meu:1});let b=null;for(const m of mobs)if(!m.dead&&BST[m.k]&&!m.ev&&!(m.stun>0)){const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<190&&(!b||d<b.d))b={m,d}}if(b){b.m.viu=1;b.m.al=1.1;b.m.st='caca';P.hid.visto=true;grunhe(b.m,'viu');UI.toast('A sua voz entregou você.','#ff7a6b')}}}};
 const elS=document.createElement('div');elS.id='silv';elS.hidden=true;elS.innerHTML='<i></i><span>Silêncio</span>';document.body.append(elS);
 // toca o motivo de alguem, vindo de um lugar do mundo
-window.motivo=function(S,x,y,v=.5){const A=MODE[S.m],s=60/S.bpm/4*1.15,N=NAIPE[S.k];somEm(x,y,g=>{let t=Au.t+.1;for(const q of S.marca.split(' ')){const[a,d]=q.split('.');if(a!='-'){const m=S.r-12+A[+a%7]+12*Math.floor(+a/7);Orq2.toca(N.que,m<45?m+12:m,t,+d*s*1.3,.5,g,{rev:1,at:.04});}t+=+d*s}},9000,v)};
+window.motivo=function(S,x,y,v=.5){const A=MODE[S.m],s=60/S.bpm/4*1.15,N=NAIPE[S.k],tr=!D&&window.tomA?(tomA().r-S.r%12+18)%12-6:0;somEm(x,y,g=>{let t=Au.t+.1;for(const q of S.marca.split(' ')){const[a,d]=q.split('.');if(a!='-'){const m=S.r-12+tr+A[+a%7]+12*Math.floor(+a/7);Orq2.toca(N.que,m<45?m+12:m,t,+d*s*1.3,.5,g,{rev:1,at:.04});}t+=+d*s}},9000,v)};
 /* o motivo aparece tambem no grito de quem tem cancao */
 {const g0=grunhe;grunhe=function(q,st,o={}){const r=g0(q,st,o);if(r&&st=='viu'&&!D&&Au.ctx){const S=cancaoDe(q);if(S)motivo(S,q.x,q.y,.7)}return r}}
 // bichos do mato calam quando ha caca

@@ -96,8 +96,8 @@ const Aber={
   this.res=()=>{c.width=innerWidth;c.height=innerHeight};addEventListener('resize',this.res);for(const n of ABIMG)if(!abIm[n]){const o=new Image();o.src='assets/abertura/'+n+'.webp?'+VERS;abIm[n]=o}
   this.cala(1);if(Au.ctx&&!this.b){const p=fetch('musicas/pecas/abertura.mp3?'+VERS).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((s,n)=>Au.ctx.decodeAudioData(a,s,n))).then(b=>this.b=b,()=>null);await Promise.race([p,new Promise(r=>setTimeout(r,5000))])}
   if(!this.on)return;this.vai(0);this.q()},
- // a trilha do mundo e o ambiente calam enquanto a abertura fala
- cala(v){if(!Au.ctx)return;const t=Au.t;if(v){for(const g of[Au.mus,Au.lug])if(g)g.gain.setTargetAtTime(0,t,.25)}else{for(const g of[Au.mus,Au.lug])if(g)g.gain.cancelScheduledValues(t);Au.setVol()}},
+ // a abertura tem a trilha dela: a do menu para de vez (Trk.para) e a mesa fecha musica, ambiente e sala (js/mesa.js)
+ cala(v){if(v&&Au.ctx)Trk.para()},
  vai(i){this.i=i;const t=ABT[i];this.t0=(this.som()?Au.t:performance.now()/1000)-t;if(this.s){const s=this.s,g=this.g;g.gain.setTargetAtTime(0,Au.t,.02);s.stop(Au.t+.2);this.s=null}if(this.som()){const c=Au.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=this.b;g.gain.value=clamp(Au.vol.mus*1.5,0,1.2);s.connect(g);g.connect(Au.master);s.start(0,t);this.s=s;this.g=g}},
  som(){return!!(this.b&&Au.ctx&&Au.ctx.state=='running')},
  agora(){return(this.s?Au.t:performance.now()/1000)-this.t0},

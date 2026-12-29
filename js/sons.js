@@ -1,7 +1,7 @@
 'use strict';
-/* ================= SONS: cada efeito refeito em camadas (material, corpo e sala), afinado no mesmo re dorico da trilha =================
+/* ================= SONS: cada efeito refeito em camadas (material, corpo e sala), afinado no tom da peca que esta tocando (tomA, em js/natureza.js) =================
    Nada se repete igual: altura, forca e lado mudam a cada vez. Se faltar um nome aqui, vale o som antigo de js/audio.js */
-{const DOR=[0,2,3,5,7,9,10],nt=(g,b=62)=>b+DOR[(g%7+7)%7]+12*Math.floor(g/7),v1=(a=.16)=>1+(Math.random()*2-1)*a;
+{const DOR=[0,2,3,5,7,9,10],nt=(g,b=62)=>{const q=window.tomA?tomA():{r:2,S:DOR};return b+((q.r-2+18)%12-6)+q.S[(g%7+7)%7]+12*Math.floor(g/7)},v1=(a=.16)=>1+(Math.random()*2-1)*a;
  // o banco gravado pode ainda nao ter chegado: a corda sintetica cobre
  const toca=(k,m,t,d,v,o,x)=>typeof Orq2!='undefined'&&(Orq2.b||Turma.b)?Orq2.toca(k,m,t,d,v,o,x):Au.pluck(m,t,v*1.4,d,o),
   S={
@@ -40,7 +40,7 @@
   win:(A,t,o)=>{[0,2,4,7].forEach((g,i)=>toca('nylon',nt(g,50),t+i*.09,1.6,.34,o,{rev:.4}));toca('flauta',nt(4,62),t+.36,.8,.14,o,{at:.03,rev:.5})},
   capt:(A,t,o)=>{[0,4,7,9,11,14].forEach((g,i)=>toca('harpa',nt(g,50),t+i*.08,1.6,.24,o,{rev:.7}))},
   react:(A,t,o)=>{toca('bandolim',nt(4),t,.4,.24,o);toca('bandolim',nt(7),t+.08,.6,.24,o)}};
- const f0=Au.fx;Au.fx=function(n){if(!this.ctx||PF.nit=='leve'||!S[n])return f0.call(this,n);const c=this.corpo&&['ui','bad','lvl','win','open','coin','perf','heal','pick'].includes(n)?this.corpo:this.sfx;
+ const f0=Au.fx;Au.fx=function(n){if(this.ctx&&window.Nat&&Nat.fx(n,this))return;if(!this.ctx||PF.nit=='leve'||!S[n])return f0.call(this,n);const c=this.corpo&&['ui','bad','lvl','win','open','coin','perf','heal','pick'].includes(n)?this.corpo:this.sfx;
   // passo: um pouco para cada lado, mais baixo agachado
   if(['step','snow','mud','wood','tap'].includes(n)&&this.ctx.createStereoPanner){this.pe=!this.pe;const p=this.ctx.createStereoPanner(),g=this.ctx.createGain();p.pan.value=this.pe?.22:-.22;g.gain.value=typeof agachado=='function'&&P&&agachado()?.45:P&&P.dash>.2?1.9:1.25;p.connect(g);g.connect(c);S[n](this,this.t,p);setTimeout(()=>g.disconnect(),900);return}
   S[n](this,this.t,c)};
