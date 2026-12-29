@@ -78,6 +78,15 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v35
+
+- **Chão do mundo**: grama pintada com lâminas e texturas de floresta, musgo, areia, neve e carne sem repetição visível. `assets/chao.webp`, feito por `ferramentas/cidade/chao.py`
+- **Fronteiras entre regiões** onduladas, com relva caindo por cima da borda e grãos espalhados. A colisão não mudou.
+- **Água**: fundo escuro no meio, raso claro, espuma e pedras na margem.
+- **Árvores e pedras**: cada uma com um tom, sombra de contato, raízes e folhas no pé.
+- **Ruínas** com a mesma pedra dos muros da cidade e colunas acorrentadas.
+- Noite um pouco mais clara. Código em `js/mundo2.js`, teste em `testes/mundo2.js`.
+
 ## O que mudou na v34
 
 - **Casas por dentro**: lareira de pedra, parede de reboco com vigas e janelas, tapete de cor sorteada, cama, estantes, mesa e cadeira pintadas. Cada ofício tem as suas peças (ervas e frascos, bancada do luthier, prateleiras do mercador). `js/dentro.js`
