@@ -78,6 +78,15 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v34
+
+- **Casas por dentro**: lareira de pedra, parede de reboco com vigas e janelas, tapete de cor sorteada, cama, estantes, mesa e cadeira pintadas. Cada ofício tem as suas peças (ervas e frascos, bancada do luthier, prateleiras do mercador). `js/dentro.js`
+- **Criptas por dentro**: sarcófagos, jaulas, crânios, esqueletos, colunas acorrentadas, gárgulas e braseiros roxos na sala do chefe, com círculo riscado no chão. Lajes com rachadura, musgo, poça e sangue antigo.
+- **Meio-fio** de pedra em volta do calçamento da cidade e das estradas.
+- Sombra das paredes assada no chão e borda nas paredes laterais.
+- A câmera acompanha na hora quando o personagem é levado para longe, em vez de atravessar o mundo.
+- Teste novo: `testes/dentro.js` confere que nenhum móvel fecha caminho em casas e criptas.
+
 ## O que mudou na v33
 - Cidade pintada: casas, arena, muro, fonte, mural, postes, bancos, portais do DIRGEPIPE e de Vésper e as entradas de ECHOMAW, DRUMHIDE e HYPNOGOAT (`assets/cidade.webp`, `js/cidade2.js`, `ferramentas/cidade/atlas.py`). A colisão, as portas e os mundos salvos não mudaram.
 - Calçamento novo de 256 unidades, sem emenda (`assets/calcada.webp`).
