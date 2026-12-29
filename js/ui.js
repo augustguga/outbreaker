@@ -1,6 +1,6 @@
 'use strict';
 const UI={open:null,typing:false,
- toast(m,c='#efe6d0'){const e=document.createElement('div');e.className='t';e.style.color=c;e.textContent=m;$('#toasts').append(e);while($('#toasts').children.length>6)$('#toasts').firstChild.remove();setTimeout(()=>e.remove(),4200)},
+ toast(m,c='#efe6d0'){const e=document.createElement('div');e.className='t';e.style.color=c;e.textContent=m;$('#toasts').append(e);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();setTimeout(()=>e.remove(),4200)},
  pop(m,c){this.toast(m,c)},big(m){const e=$('#big');e.textContent=m;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');clearTimeout(this.bt);this.bt=setTimeout(()=>e.classList.remove('go'),2400)},
  chat(n,t){const e=document.createElement('div');e.textContent=n+': '+t;$('#chat').append(e);setTimeout(()=>e.remove(),14000)},
  openChat(){this.typing=true;const i=document.createElement('input');i.maxLength=160;i.placeholder='Mensagem para a dupla';i.setAttribute('aria-label','Mensagem');$('#chat').append(i);i.focus();const end=()=>{this.typing=false;i.remove()};i.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter'){if(i.value.trim()){Net.send('chat',{t:i.value});this.chat(P.name,i.value)}end()}if(e.key=='Escape')end()};i.onblur=end},
