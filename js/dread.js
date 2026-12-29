@@ -93,7 +93,8 @@ function parteD(i,F=FORMA){const T=F.reduce((a,q)=>a+q.b,0),U=F[F.length-1].b;le
    sabe: trechos aprendidos nesta visita. h: historico {trecho:{q media de 0 a 100}}. O pior vem primeiro, e mais lento */
 const lentoD=q=>q==null?.8:q<50?.7:q<65?.78:q<80?.88:1;
 function escapa(sabe,h={}){if(!sabe.length)return'verso|.7|1';const q=k=>h[k]?h[k].q:null,L=[...sabe].sort((a,b)=>(q(a)??55)-(q(b)??55));return[L[0]+(L[1]?'.'+L[1]:''),String(lentoD(q(L[0]))),0].join('|')}
-const ESCM={};function formaE(s){if(ESCM[s])return ESCM[s];const[a,v,novo]=String(s).split('|'),L=a.split('.').filter(k=>TRECHO[k]);if(!L.length)L.push('verso');const F=novo==1?[{k:'verso',n:'Verso',b:8,pad:'PAPAPAPA',f:1.2,chao:0}]:L.length>1?[{k:L[0],n:TRECHO[L[0]].n,b:4,pad:'AADA',f:1.1,chao:.4},{k:L[1],n:TRECHO[L[1]].n,b:4,pad:'AADA',f:1.4,chao:0}]:[{k:L[0],n:TRECHO[L[0]].n,b:8,pad:'AADAAADA',f:1.2,chao:0}];F.v=Math.min(1,Math.max(.6,+v||.8));return ESCM[s]=F}
+const velE=s=>Math.min(1,Math.max(.6,+String(s).split('|')[1]||.8));
+const ESCM={};function formaE(s){if(ESCM[s])return ESCM[s];const[a,,novo]=String(s).split('|'),L=a.split('.').filter(k=>TRECHO[k]);if(!L.length)L.push('verso');const F=novo==1?[{k:'verso',n:'Verso',b:8,pad:'PAPAPAPA',f:1.2,chao:0}]:L.length>1?[{k:L[0],n:TRECHO[L[0]].n,b:4,pad:'AADA',f:1.1,chao:.4},{k:L[1],n:TRECHO[L[1]].n,b:4,pad:'AADA',f:1.4,chao:0}]:[{k:L[0],n:TRECHO[L[0]].n,b:8,pad:'AADAAADA',f:1.2,chao:0}];F.v=velE(s);return ESCM[s]=F}
 // media que da mais peso ao que acabou de ser tocado
 const anotaT=(h,k,q)=>{const a=h[k]||{q,n:0};h[k]={q:Math.round(a.n?a.q*.55+q*.45:q),n:a.n+1};return h};
 /* barulho: cada nota errada soma, tocar limpo e o tempo abaixam. Lento faz metade. Em 1 ele vem */
@@ -116,4 +117,4 @@ const DREADR={n:'Fôlego',lab:'IMÓVEL',col:'#5affd8',pad:'AADASF',regra:'Ele pu
 /* mochila da porta: quatro escolhas, cada uma com um limite */
 const LEVA={tocha:2,pedra:6,bandagem:2,pocao:1,tonico:2,isca:1,caixinha:1,fumaca:1},VAGAS=4;
 function separa(inv,esc){const d={},g={};for(const k in LEVA){const n=inv[k]||0,f=esc.includes(k)?Math.min(n,LEVA[k]):0;d[k]=f;if(n>f)g[k]=n-f}return{fica:d,guarda:g}}
-if(typeof module!='undefined')module.exports={DP,plantaD,salaD,novoD,ordemD,aplicaD,gradesD,pressaoD,melhorD,rotaD,corridaD,posD,pegaD,FORMA,TOTF,parteD,CANC,vozB2,vezD,camadaD,LEVA,VAGAS,separa,TOCAS,DREADR,TRECHO,ACR,trocaD,sabeD,voltaD,escapa,formaE,anotaT,ruidoD,lentoD};
+if(typeof module!='undefined')module.exports={DP,plantaD,salaD,novoD,ordemD,aplicaD,gradesD,pressaoD,melhorD,rotaD,corridaD,posD,pegaD,FORMA,TOTF,parteD,CANC,vozB2,vezD,camadaD,LEVA,VAGAS,separa,TOCAS,DREADR,TRECHO,ACR,trocaD,sabeD,voltaD,escapa,velE,formaE,anotaT,ruidoD,lentoD};

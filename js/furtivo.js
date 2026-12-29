@@ -67,7 +67,7 @@ function fumo(x,y,net){fumos.push({x,y,r:62,t:!net&&naVila('mecanica')?11:7});Au
 /* ---------- por quadro ---------- */
 function furtivoTick(dt,busy){const d=P.d;escTick(dt);avisa(dt);P.mato=noMato();if((P.psT=(P.psT||0)-dt)<0){P.psT=1.5;P.ps0=stats().u.ps}P.xp=expo();
  // passos
- const sp=Math.hypot(P.rvx||0,P.rvy||0);P.som=!P.mv||P.z>0?0:agachado()?0:(P.dash>.4?150:sp>60?BAL.furt.corre:BAL.furt.anda)*(1-psd('passo'))*(rainA>.4?.6:1)*(P.wet?1.25:1);if(R.on&&!D&&!naCid(P.x>>4,P.y>>4)){P.som=P.sit&&P.sit.fire?0:190;if(P.som&&(P.sn=(P.sn||0)-dt)<0){P.sn=2.5;barulho(P.x,P.y,200,{meu:1})}}
+ const sp=Math.hypot(P.rvx||0,P.rvy||0);P.som=!P.mv||P.z>0?0:agachado()?0:(P.dash>.4?150:sp>60?BAL.furt.corre:BAL.furt.anda)*(1-psd('passo'))*(rainA>.4?.6:1)*(P.wet?1.25:1);/* nas casas dos monstros, tocar limpo nao faz barulho: so o erro soa */const lar=naDread()||typeof naCova=='function'&&naCova();if(R.on&&!D&&lar)P.som=(naDread()?limpoD():limpoC())?0:200;else if(R.on&&!D&&!naCid(P.x>>4,P.y>>4)){P.som=P.sit&&P.sit.fire?0:190;if(P.som&&(P.sn=(P.sn||0)-dt)<0){P.sn=2.5;barulho(P.x,P.y,200,{meu:1})}}
  if(P.som>30&&(P.ond=(P.ond||0)-dt)<0){P.ond=.62;ondas.push({x:P.x,y:P.y+3,r:P.som*.42,t0:tick,c:'#ffffff',al:.11})}
  // folego preso: segure Espaco agachado
  const q=agachado()&&keys.Space&&!busy&&!(P.semF>0)&&!P.mv;P.fmx=7*(1+psd('folego'))*(night()>.45&&!inDun(P.y>>4)&&W.biome(P.x>>4,P.y>>4)==3?.7:1);P.fle??=P.fmx;if(P.semF>0)P.semF-=dt;if(q){if(!P.fol)Au.nz(Au.t,.4,.16,'bandpass',900);P.fol=1;P.fle-=dt;if(P.fle<=0){P.fle=0;P.fol=0;P.semF=3;Au.nz(Au.t,.7,.4,'bandpass',700);barulho(P.x,P.y,90,{meu:1});UI.toast('Você soltou o ar. Alto demais.','#ff9a8a')}}else{if(P.fol)Au.nz(Au.t,.35,.12,'bandpass',600);P.fol=0;P.fle=Math.min(P.fmx,P.fle+dt*1.2)}

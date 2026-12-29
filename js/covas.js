@@ -17,7 +17,7 @@ const COVA={
   G:{final:[[23,16],[24,16]]},alvo:[[23,28]],
   S:{ante:[17,47,14,8],roda:[14,21,20,19],arcoE:[10,28,4,4],arcoD:[34,28,4,4],arcoM:[22,18,4,3],celaE:[10,35,3,4],celaD:[35,35,3,4],trono:[14,3,20,12]},
   L:[[22,40,4,7],[23,15,2,3]]}};
-const MOVS=[1,1,1,2,2,3],TOTM=MOVS.reduce((a,b)=>a+b,0); // quantas portas cada frase da concha pede
+const MOVS=[2,2,3],TOTM=MOVS.reduce((a,b)=>a+b,0); // quantas portas cada frase da concha pede
 const TAMB={calmo:15,puxa:5.5,fundo:.5,aviso:1.35,fecha:5,raio:44,brasa:15,arde:n=>n>1?66:105,cerco:7.5,vira:2.1,olho:6.5,pisca:13,puxo:54};
 function plantaC(id){const C=COVA[id],{W,H,S}=C,t=new Uint8Array(W*H).fill(99),set=(x,y,v)=>{if(x>=0&&y>=0&&x<W&&y<H)t[y*W+x]=v},sala=([a,b,w,h])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(a+i,b+j,0)},livre=(x,y,v)=>{if(!t[y*W+x])set(x,y,v)};
  for(const k in S)sala(S[k]);C.L.forEach(sala);
@@ -25,7 +25,8 @@ function plantaC(id){const C=COVA[id],{W,H,S}=C,t=new Uint8Array(W*H).fill(99),s
  for(const k in S){const[a,b,w,h]=S[k];if(w>9&&h>9)for(const[x,y,p,q]of[[a,b,1,1],[a+w-1,b,-1,1],[a,b+h-1,1,-1],[a+w-1,b+h-1,-1,-1]])for(const[i,j]of[[0,0],[1,0],[0,1]])set(x+i*p,y+j*q,99)}
  C.L.forEach(sala);
  if(id=='espiral'){const[a,b,w,h]=S.roda;for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)if(Math.hypot((x-a-w/2+.5)/(w/2),(y-b-h/2+.5)/(h/2))>1.03)set(x,y,99);sala([13,29,3,3]);sala([32,29,3,3]);sala([22,20,4,3]);sala([22,38,4,3]);sala([14,36,4,2]);sala([30,36,4,2])}
- for(const[x,y]of C.pc)set(x,y,C.cela);for(const[x,y]of C.G.final)set(x,y,C.trava);set(...C.sai,31);set(...C.final,C.fim);
+ // os nichos ficam abertos: sao refugio, nao prisao
+ for(const[x,y]of C.pc)set(x,y,0);for(const[x,y]of C.G.final)set(x,y,C.trava);set(...C.sai,31);set(...C.final,C.fim);
  C.alvo.forEach(([x,y])=>set(x,y,{goela:153,cortume:156,espiral:159}[id]));if(C.fogo0)set(...C.fogo0,156);
  const luz={goela:[],cortume:[],espiral:[[19,49],[28,49],[17,5],[30,5]]}[id];for(const[x,y]of luz)livre(x,y,23);
  const enf={goela:[[22,4,165],[29,4,165],[23,9,165],[28,9,165],[13,15,165],[38,15,165],[12,22,165],[39,22,165],[4,31,165],[13,30,165],[38,30,165],[47,31,165],[20,31,165],[31,31,165],[19,52,165],[32,52,165],[18,57,165],[33,57,165]],
@@ -36,22 +37,39 @@ const salaC=(id,x,y)=>{for(const k in COVA[id].S){const[a,b,w,h]=COVA[id].S[k];i
 // caminho de osso na goela: anda sem som. Liga as salas, mas nunca chega ao nervo
 const ossoC=(x,y)=>{const h=(x*7+y*13)%11;if(y>=13&&y<25&&(y==19||x==25&&y>19)&&h)return true;if(y>=25&&y<30&&(x==6||x==45||x==25))return true;if(y>=29&&y<41&&x>17&&x<34&&(y==34||x==25)&&h)return true;if(y>=30&&y<36&&(x==6||x==45))return true;return(y==34)&&(x>5&&x<18||x>33&&x<46)};
 const h33=(a,b)=>{let h=(a^b*0x9E3779B1)>>>0;h=Math.imul(h^h>>>16,0x45d9f3b)>>>0;h=Math.imul(h^h>>>16,0x45d9f3b)>>>0;return(h^h>>>16)>>>0};
+/* ---------- cada casa ensina a cancao do bicho dela. id da casa: [trecho de cada etapa], ult o trecho que se aprende no fim, sem perigo ---------- */
+const AULA={goela:{L:['verso','pre','ref'],ult:'queb',v:.8,rot:'barulho'},cortume:{L:['verso','pre','ref'],ult:'fuga',v:.6,rot:'fora do tempo'},espiral:{L:['verso','pre','ref'],ult:'queb',v:.75,rot:'vertigem'}};
+const SEMPRE=1e6,PARES=[[0,5],[1,2],[3,4]],parF=i=>{const p=PARES.find(q=>q.includes(i));return p[0]==i?p[1]:p[0]},trF=i=>AULA.cortume.L[PARES.findIndex(q=>q.includes(i))];
+const sabeK=s=>AULA[s.id].L.filter((k,i)=>s.id=='goela'?s.feito[i]:s.id=='cortume'?PARES[i].every(q=>s.feito[q]>=SEMPRE):s.tr>i);
+/* passadas de um trecho. modo por compasso: A le e toca, G so ouve, M toca de memoria. mapa: que compasso da cancao */
+function passosC(id,k){const v=AULA[id].v,le={v,lento:1,modo:'AAAA',mapa:[0,1,2,3]};
+ if(id=='goela')return[le,{v:1,...({verso:{modo:'AGMAAGMA',mapa:[0,1,2,3,4,5,6,7]},pre:{modo:'AAGMAAGM',mapa:[0,1,2,3,0,1,2,3]},ref:{modo:'GMGMGMGM',mapa:[0,0,1,1,2,2,3,3]},queb:{modo:'GMGM',mapa:[0,1,2,3]}}[k])}];
+ if(id=='cortume')return[le,{v:.8,modo:'AAAA',mapa:[0,1,2,3]},{v:1,modo:'AAAA',mapa:[0,1,2,3]}];
+ return[le,k=='queb'?{v:1,modo:'GMGM',mapa:[0,1,2,3]}:{v:1,modo:'AAAAAAAA',mapa:k=='pre'?[0,1,2,3,0,1,2,3]:[0,1,2,3,4,5,6,7],mente:1}]}
+// o relogio mente: de quanto o clique sai do lugar, em passos. A pista e a musica continuam certas
+const menteC=i=>i<2?0:[1.2,-1.6,2.2,-1,1.8,-2.4][(i-2)%6];
+const voltaC=s=>{const C=COVA[s.id],a=C.alvo[s.ult];return s.id!='espiral'&&a?[a[0],a[1]+1]:s.id=='espiral'?[23,44]:C.ini};
 const velasC=n=>n>1?6:5;
-const novoC=(id,seed,n=1)=>({id,n:0,seed:seed>>>0,velas:velasC(n),cap:0,cel:{},t:0,fora:0,final:0,venc:0,feito:{},fr:0,pa:0,er:0});
+const novoC=(id,seed,n=1)=>({id,n:0,seed:seed>>>0,velas:velasC(n),cap:0,lut:'',bat:0,paz:0,rui:0,ult:-1,tr:0,t:0,fora:0,final:0,venc:0,feito:{},fr:0,pa:0,er:0});
 /* a frase da concha: notas em graus da escala. Cada passo sobe, desce ou repete */
 function fraseC(s,fr=s.fr){const q=MOVS[Math.min(fr,MOVS.length-1)],o=[];let g=2+h33(s.seed+s.er*31,fr*9+1)%3;o.push(g);for(let i=0;i<q;i++){let m=[-1,1,0,1,-1][h33(s.seed+s.er*31,fr*9+i+2)%5];if(i&&m==0&&o[i]==o[i-1])m=1;const p=m*(2+h33(s.seed,fr*9+i+20)%3);let v=g+p;if(v<0||v>9)v=g-p;g=v;o.push(g)}return o}
 const portaC=(s,i=s.pa)=>{const f=fraseC(s),d=f[i+1]-f[i];return d>0?'d':d<0?'e':'m'};
 const feitasC=s=>MOVS.slice(0,s.fr).reduce((a,b)=>a+b,0)+s.pa;
 /* tudo que muda a visita passa por aqui, na mesma ordem para todo mundo. now: segundos da visita */
 function aplicaC(s,e){s=JSON.parse(JSON.stringify(s));s.n++;const k=e.k,C=COVA[s.id];
- if(k=='nervo'&&s.id=='goela'&&e.i>=0&&e.i<3){s.feito[e.i]=1;if(Object.keys(s.feito).length>2)s.final=1}
- if(k=='fogo'&&s.id=='cortume'&&!s.final&&e.i>=0&&e.i<C.alvo.length){s.feito[e.i]=+(s.t+TAMB.arde(e.g)).toFixed(1);if(C.alvo.every((_,i)=>s.feito[i]>s.t))s.final=1}
- if(k=='porta'&&s.id=='espiral'&&!s.final&&e.f==feitasC(s)&&e.r==s.er){if(portaC(s)==e.p){s.pa++;if(s.pa>=MOVS[s.fr]){s.pa=0;s.fr++;if(s.fr>=MOVS.length){s.final=1;s.fr=MOVS.length-1;s.pa=MOVS[s.fr]}}}else{s.er++;s.pa=0;if(s.fr>0)s.fr--;s.err=s.n}}
- if(k=='pego'&&!s.cel[e.id]&&!s.venc){const oc=Object.values(s.cel);s.cel[e.id]=oc.includes(1)&&!oc.includes(2)?2:1;s.velas--;s.cap++;if(s.velas<=0)s.fora=1}
+ if(k=='nervo'&&s.id=='goela'&&e.i>=0&&e.i<3){s.feito[e.i]=1;s.ult=e.i;if(Object.keys(s.feito).length>2)s.final=1}
+ // dois braseiros por trecho: o primeiro lento, o par no tempo. Com os dois acesos, o fogo nao apaga mais
+ if(k=='fogo'&&s.id=='cortume'&&!s.final&&e.i>=0&&e.i<C.alvo.length&&!(s.feito[e.i]>=SEMPRE)){const p=parF(e.i);s.ult=e.i;if((s.feito[p]||0)>s.t)s.feito[e.i]=s.feito[p]=SEMPRE;else s.feito[e.i]=+(s.t+TAMB.arde(e.g)).toFixed(1);if(C.alvo.every((_,i)=>s.feito[i]>=SEMPRE))s.final=1}
+ if(k=='trecho'&&s.id=='espiral'&&e.i==s.tr&&s.tr<=s.fr)s.tr++;
+ if(k=='porta'&&s.id=='espiral'&&!s.final&&s.tr>s.fr&&e.f==feitasC(s)&&e.r==s.er){if(portaC(s)==e.p){s.pa++;if(s.pa>=MOVS[s.fr]){s.pa=0;s.fr++;if(s.fr>=MOVS.length){s.final=1;s.fr=MOVS.length-1;s.pa=MOVS[s.fr]}}}else{s.er++;s.pa=0;if(s.fr>0)s.fr--;s.err=s.n}}
+ // ser pego nao custa nada: quem decide e a luta. paz: ate quando o bicho fica longe
+ if(k=='pego'&&!s.lut&&!s.venc)s.lut=e.id;
+ if(k=='bati'&&s.lut==e.id){s.lut='';s.bat++;s.paz=s.t+40}
+ if(k=='perd'&&s.lut==e.id){s.lut='';s.velas--;s.cap++;s.paz=s.t+12;if(s.velas<=0)s.fora=1}
+ if(k=='saiu'&&s.lut==e.id)s.lut='';
+ if(k=='ruido')s.rui++;
  if(k=='caiu'&&!s.venc){s.velas--;s.cap++;if(s.velas<=0)s.fora=1}
- if(k=='sol')for(const id in s.cel)if(s.cel[id]==e.c)delete s.cel[id];
- if(k=='saiu')delete s.cel[e.id];
- if(k=='venc'){s.venc=1;s.final=1;s.cel={}}
+ if(k=='venc'){s.venc=1;s.final=1;s.lut=''}
  return s}
 const melhorC=(a,ia,b,ib)=>!a||b.n>a.n||b.n==a.n&&ib<ia;
 /* ---------- a barriga: o que ele ouve e para onde cava. m: {x,y,v,f,t}; fontes: [{x,y,s}] em pixels; s e a forca do som ---------- */
@@ -64,8 +82,8 @@ function cavaC(m,fontes,dt,puxa){m={...m};m.t+=dt;if(m.f=='fecha'){if(m.t>=TAMB.
  if(m.ax!=null&&!puxa){const dx=m.ax-m.x,dy=m.ay-m.y,d=Math.hypot(dx,dy),sp=14+92*m.v;if(d>5){const k=Math.min(1,sp*dt/d);m.x+=dx*k;m.y+=dy*k}else if(!b)m.ax=null;if(d<13&&m.v>.34&&b){m.f='aviso';m.t=0}}return m}
 /* ---------- a matilha: medo que cresce no escuro. c: {m medo, r rosnado, a angulo, q quantas mordidas}. luz 0 escuro, 1 brasa na mao, 2 fogo; vira: olhando para o som ---------- */
 function cercoC(c,dt,{luz,vira,toca,ang}){c={...c,ev:''};if(luz>1){c.m=Math.max(0,c.m-dt*.6);c.r=0;c.q=Math.max(0,c.q-dt*.03);return c}
- if(c.r>0){if(vira){c.r=0;c.m=.42;c.ev='recuou';return c}if(toca)return c;c.r-=dt;if(c.r<=0){c.r=0;c.m=.5;c.q++;c.ev=c.q>=3?'levou':'mordeu'}return c}
- c.m=Math.min(1,c.m+dt/TAMB.cerco*(luz?.42:1)*(toca?.3:1));if(c.m>=1&&!toca){c.r=TAMB.vira;c.a=ang;c.ev='rosna'}return c}
+ if(c.r>0){if(vira){c.r=0;c.m=.42;c.ev='recuou';return c}if(toca){c.r+=dt*.9;if(c.r>=TAMB.vira){c.r=0;c.m=.42;c.ev='recuou'}return c}c.r-=dt;if(c.r<=0){c.r=0;c.m=.5;c.q++;c.ev=c.q>=2?'levou':'mordeu'}return c}
+ c.m=toca?Math.max(0,c.m-dt*.05):Math.min(1,c.m+dt/TAMB.cerco*(luz?.42:1));if(c.m>=1&&!toca){c.r=TAMB.vira;c.a=ang;c.ev='rosna'}return c}
 // a direcao do corpo aponta para o angulo? tolera 60 graus para cada lado
 const DIRA={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2};const olhaC=(dir,ang)=>Math.cos((DIRA[dir]||0)-ang)>.5;
-if(typeof module!='undefined')module.exports={COVA,MOVS,TOTM,TAMB,plantaC,salaC,ossoC,velasC,novoC,fraseC,portaC,feitasC,aplicaC,melhorC,soaC,cavaC,cercoC,olhaC,DIRA};
+if(typeof module!='undefined')module.exports={COVA,MOVS,TOTM,TAMB,plantaC,salaC,ossoC,velasC,novoC,fraseC,portaC,feitasC,aplicaC,melhorC,soaC,cavaC,cercoC,olhaC,DIRA,AULA,SEMPRE,PARES,parF,trF,sabeK,passosC,menteC,voltaC};

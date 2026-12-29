@@ -42,7 +42,7 @@ function sustoTick(dt){if(SUS.t0==null)SUS.t0=tick;if(!SUS.ped&&PF.susto>1&&tick
 function apagaS(){if(P.toc&&!temR(P.d,'lanterna')&&Math.random()<.5)apaga('A tocha se apagou sozinha')}
 {const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);sustoTick(dt)};
  // quem alcanca voce sem ser notado aparece de cara; esconderijo descoberto tambem
- const sD=startDuel;startDuel=function(m,o={}){const n=o.pego&&m&&!m.boss&&!m.reg&&FRM[m.k]&&tick-SUS.ultG>75&&SUS.n<SUSTO.porDia+2;const r=sD(m,o);if(D&&n)rosto(m.k,{d:560});return r};
+ const sD=startDuel;startDuel=function(m,o={}){const n=o.pego&&m&&!m.esc&&!m.boss&&!m.reg&&FRM[m.k]&&tick-SUS.ultG>75&&SUS.n<SUSTO.porDia+2;const r=sD(m,o);if(D&&n)rosto(m.k,{d:560});return r};
  const eE=evEnt;evEnt=function(ent,x,t){eE(ent,x,t);const v=SUS.v;if(v&&!D){const a=Math.min(1,v.t*2)*.9;ent(v.x,v.y,()=>mob(x,v.k,v.x,v.y+4,t*.25,{al:a,tint:['#080410',.86],r:P.x>v.x}),{r:9})}};
  const pc=UI.p_cfg;UI.p_cfg=function(e){pc.call(UI,e);const s=e.querySelector('.cfg section:last-child h4');if(!s)return;const b=document.createElement('div');b.innerHTML='<h4>Sustos</h4><div class="row">'+['Desligados','Leves','Completos'].map((n,i)=>`<button class="sm ${PF.susto==i?'on':''}" data-a="sus|${i}">${n}</button>`).join('')+'</div><small class="dim">'+['Nada pula na tela.','Vultos, passos e sussurros, sem rostos.','Às vezes um rosto enche a tela, com som forte.'][PF.susto]+'</small>';s.before(b)}}
 window.Susto={rosto,pedeR,NR,susLeve,grito,CARAS};

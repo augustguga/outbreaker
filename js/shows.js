@@ -39,10 +39,12 @@ hypnogoat:{b:[1,6],fundo:'espiral',n:'HYPNOGOAT',peca:'Valsa Torta',medo:'Medo d
 for(const k in SHOW){const S=SHOW[k];S.k=k;S.canc.fim={m:S.fim.mel||S.canc.ref.m,ch:S.canc.ref.ch,esc:S.fim.m,tom:S.fim.tom};S.tot=S.forma.reduce((a,q)=>a+q.b,0)}
 // em que parte a musica esta; depois do fim, o refrao final volta mais forte
 function parteS(S,i){const F=S.forma,U=F[F.length-1].b;let z=Math.max(0,i),n=0,v=0;if(z>=S.tot){v=Math.floor((z-S.tot)/U)+1;z=S.tot-U+(z-S.tot)%U}for(;n<F.length-1&&z>=F[n].b;n++)z-=F[n].b;const p=F[n];return{n,k:p.k,nome:p.n,i:z,b:p.b,tp:p.pad[z%p.pad.length],f:p.f*(1+v*.25),chao:p.chao,volta:v,fim:z==p.b-1}}
+/* foi pego: 8 compassos dos trechos treinados, com as mesmas regras do bicho. esc: 'pior.outro|andamento|novo' */
+const ESCS={};function showE(S,esc){const q=S.k+esc;if(ESCS[q])return ESCS[q];const[a]=String(esc).split('|'),L=a.split('.').filter(k=>S.canc[k]&&S.forma.some(p=>p.k==k));if(!L.length)L.push('verso');const P=(k,b,f,chao)=>{const p=S.forma.find(z=>z.k==k);return{k,n:p.n,b,f,chao,pad:(p.pad+p.pad).slice(0,b)}},F=L.length>1?[P(L[0],4,1.1,.4),P(L[1],4,1.4,0)]:[P(L[0],8,1.2,0)];return ESCS[q]={...S,forma:F,tot:8,esc:1}}
 // quais ataques cada nivel toca. No compasso torto valem os tres pulsos, nao a grade reta
 function entraS(S,parte,step,lv,passos){if(S.torto&&parte!='fim'){if(lv<3)return step==0||step==6;if(lv<8)return step%6==0;return true}const g=lv<3?8:lv<9?4:2;return step%g==0}
 // andamento da valsa: balanca devagar, com amplitude maior depois que ele se abre. No fim, reto
 const balancoS=(S,i,tr)=>{if(!S.torto)return 1;return parteS(S,i).k=='fim'?1.04:1+(tr?.12:.08)*Math.sin(i*Math.PI/2)};
 // matilha: corrida boa tira um, corrida ruim traz mais um
 const matilha=(n,a)=>Math.max(1,Math.min(5,a>=.8?n-1:a<.5?n+1:n));
-if(typeof module!='undefined')module.exports={SHOW,parteS,vira,entraS,balancoS,matilha};
+if(typeof module!='undefined')module.exports={showE,SHOW,parteS,vira,entraS,balancoS,matilha};

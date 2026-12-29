@@ -25,8 +25,11 @@ const minhaVoz=()=>{const me=P.d.inst;if(me=='d')return'';const L=[Net.me,...all
   if(pt.k=='queb'&&!D.tr)vira2();if(!D.tr&&pt.n>4)D.tr=tick-9;D.cam=Math.max(D.cam||0,pt.k=='ref'?1:pt.k=='fim'?2:0);D.canta=b.meta.tp=='P'&&!b.meta.q?tick+16*b.st:0;
   const px=R.bars.find(q=>q.i==b.i+1);if(px&&px.meta&&px.meta.tp=='S'){Ten.inspira(Au.sfx,b.t+4*b.st,12*b.st,.5);D.puxa=tick}
   if(b.meta.tp=='P'){b.d0=0;b.gh=R.gh||0;return tela()}bA(b)};
- termina=function(b){if(!noShow())return tA(b);if(!D||D.fim)return;if(b.meta.tp=='P'){R.notes=R.notes.filter(n=>n.bar.i>b.i-3);R.bars=R.bars.filter(q=>q.i>b.i-3);return}const a=b.n?b.q/b.n:null,pt=b.meta.pt;tA(b);if(!D||D.fim)return;/* na luta curta, frase mal tocada custa vida, e ele cansa de esperar */if(D.m.esc){if(a!=null&&b.meta.tp=='A'&&a<.45){leva(foes()[0].at*.55*couro(eu()),foes()[0]);if(!D||D.fim)return}if(b.i+D.i0>=23)return cai()}if(a!=null){const T=D.apt||(D.apt={}),q=pt.k=='fim'?'ref':pt.k;if(TRECHO[q]){T[q]=T[q]||[0,0];T[q][0]+=a;T[q][1]++}const c=D.cam||0;D.cam=camadaD(c,a,pt.k=='ref'?1:pt.k=='fim'?2:0);if(Math.floor(D.cam)>Math.floor(c)&&PF.clarao)CLARAO={t:tick-.1,c:'#5affd8'}}};
+ termina=function(b){if(!noShow())return tA(b);if(!D||D.fim)return;if(b.meta.tp=='P'){R.notes=R.notes.filter(n=>n.bar.i>b.i-3);R.bars=R.bars.filter(q=>q.i>b.i-3);return}const a=b.n?b.q/b.n:null,pt=b.meta.pt;tA(b);if(!D||D.fim)return;if(D.m.esc?provaE(b,a):(anotaP(pt.k,a),0))return;if(a!=null){const c=D.cam||0;D.cam=camadaD(c,a,pt.k=='ref'?1:pt.k=='fim'?2:0);if(Math.floor(D.cam)>Math.floor(c)&&PF.clarao)CLARAO={t:tick-.1,c:'#5affd8'}}};
  fundo=function(b){if(!noShow())return fA(b);banda17(b);return true}}
+// quanto se acertou em cada trecho, e a luta curta: frase mal tocada custa vida, e ele cansa de esperar
+function anotaP(k,a){if(a==null)return;const T=D.apt||(D.apt={}),q=k=='fim'?'ref':k;T[q]=T[q]||[0,0];T[q][0]+=a;T[q][1]++}
+function provaE(b,a){anotaP(b.meta.pt.k,a);if(a!=null&&b.meta.tp=='A'&&a<.45){leva(foes()[0].at*.55*couro(eu()),foes()[0]);if(!D||D.fim)return 1}if(b.i+D.i0>=23){cai();return 1}return 0}
 // o meio da luta: silencio, e ele cresce para dentro do chao
 function vira2(){D.tr=tick;shake=14;grunhe({k:'boss',x:P.x+100,y:P.y},'grito',{perto:1,v:1.4});Ten.grito(Au.sfx,Au.t,2.4,.7);const[x,y]=posU('m0');for(let i=0;i<60;i++)parts.push({x:x+rnd(-40,40),y:y+rnd(-6,8),vx:rnd(-30,30),vy:rnd(-90,-20),c:pick(['#ff2a6a','#5affd8','#3a1420']),l:rnd(.5,1.6),g:70,z:2})}
 /* ---------- arranjo: cinco camadas. Tocar bem acende, errar apaga ---------- */

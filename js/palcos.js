@@ -12,7 +12,7 @@ const CEN={floresta:[.7,['#a8c8ff','#6a5a9a']],pantano:[.655,['#d8e07a','#5a7a2a
 const fundoIm=k=>IMF[k]||(IMF[k]=Object.assign(new Image(),{src:'assets/fundos/'+k+'.webp?'+VERS}));
 const cenaDe=()=>{const S=meu();if(S)return S.fundo;if(naVesp())return'espiral';if(inDun(P.y>>4))return'cripta';return['floresta','floresta','pantano','ossario','neve',W.evil=='cor'?'fungos':'carmesim','fungos','ossario','floresta','fungos'][W.biome(P.x>>4,P.y>>4)]||'floresta'};
 const noPalco=()=>!!D&&!D.m.dread;
-const meu=()=>D&&D.m&&SHOW[D.m.k]||null,parteA=()=>{const S=meu(),b=R.now();return parteS(S,b?b.i+D.i0:D.bar||0)},trP=()=>D&&D.tr?tick-D.tr:-1;
+const meu=()=>{const S=D&&D.m&&SHOW[D.m.k]||null;return S&&D.m.esc?showE(S,D.m.esc):S},parteA=()=>{const S=meu(),b=R.now();return parteS(S,b?b.i+D.i0:D.bar||0)},trP=()=>D&&D.tr?tick-D.tr:-1;
 /* ---------- partitura para cada instrumento e nivel ---------- */
 const CT={};
 function carta(S,k,inst,lv){const id=S.k+'_'+k,q=id+inst+Math.round(lv*2);if(CT[q])return CT[q];const torto=S.torto&&k!='fim';return CT[q]=songBars(id).map((b,i)=>{const L=b.filter(n=>entraS(S,k,n[0],lv));
@@ -20,6 +20,7 @@ function carta(S,k,inst,lv){const id=S.k+'_'+k,q=id+inst+Math.round(lv*2);if(CT[
  const I=INS[inst],op=I.o,mx=inst=='u'?(lv<6?3:7):(lv<4?3:5);if(inst!='g'&&lv>=9&&(k=='ref'||k=='fim')&&i%2==0){const c=chordOf(id,i,inst);if(c)return(torto?[0,6,12]:[0,8]).map(s=>[s,c])}
  const o=[];for(const[s,m0]of L){let B=null;for(const sh of[0,12,-12,24,-24]){const m=m0+sh;op.forEach((z,j)=>{const f=m-z;if(f<0||f>mx)return;const c=f+(sh?(lv<4?1:3)*Math.abs(sh)/12:0)+(inst=='u'&&!j?1:0);if(!B||c<B.c)B={c,str:op.length-j,f}})}if(B)o.push([s,B.str,B.f])}return o})}
 const ROT={P:['ELE CANTA','#ff9ab0'],G:['ELE ENGOLIU: OUÇA AO CONTRÁRIO','#d8e07a'],E:['TOQUE AO CONTRÁRIO','#d8e07a'],C:['CORRA','#ff7a5a'],O:['OLHE E GUARDE','#5affd8'],M:['DE MEMÓRIA','#5affd8'],D:['DEFENDA','#ff6a5a']};
+window.carta=carta;
 {const cA=compasso,fA=fundo,bA=comeca,tA=termina,feA=fere,mA=marcaFase,tlA=tela;
  marcaFase=f=>{if(!meu())mA(f)};
  tela=function(){tlA();const S=meu(),e=$('#dls');if(S&&e)e.textContent=S.peca+' · '+S.poder};
@@ -30,13 +31,13 @@ const ROT={P:['ELE CANTA','#ff9ab0'],G:['ELE ENGOLIU: OUÇA AO CONTRÁRIO','#d8e
  comeca=function(b){const S=meu();if(!S)return bA(b);const{pt,q}=b.meta;D.bar=b.i+D.i0;if(!pt.i&&!(pt.volta&&pt.volta==D.volta)){D.volta=pt.volta;UI.grade(pt.volta?'MAIS UMA VEZ':pt.nome.toUpperCase(),S.cor[0],'')}
   if(pt.k=='queb'&&!D.tr)muda();D.cam=Math.max(D.cam||0,pt.k=='ref'?1:pt.k=='fim'?2:0);D.q=q;D.qt=tick;
   if(b.meta.tp=='P'){b.d0=0;b.gh=R.gh||0;D.canta=tick+16*b.st;return tela()}bA(b);if(q=='C')D.off.m0={t:tick,k:-1}};
- termina=function(b){const S=meu();if(!S)return tA(b);if(!D||D.fim)return;if(b.meta.tp=='P'){R.notes=R.notes.filter(n=>n.bar.i>b.i-3);R.bars=R.bars.filter(q=>q.i>b.i-3);return}const a=b.n?b.q/b.n:null,{pt,q}=b.meta;tA(b);if(!D||D.fim||a==null)return;D.cam=camadaD(D.cam||0,a,pt.k=='ref'?1:pt.k=='fim'?2:0);const t=foes()[0];
+ termina=function(b){const S=meu();if(!S)return tA(b);if(!D||D.fim)return;if(b.meta.tp=='P'){R.notes=R.notes.filter(n=>n.bar.i>b.i-3);R.bars=R.bars.filter(q=>q.i>b.i-3);return}const a=b.n?b.q/b.n:null,{pt,q}=b.meta;tA(b);if(!D||D.fim)return;if(D.m.esc&&provaE(b,a)||a==null)return;D.cam=camadaD(D.cam||0,a,pt.k=='ref'?1:pt.k=='fim'?2:0);const t=foes()[0];
   if(q=='E'||q=='M'){if(a>=.8){UI.grade(q=='E'?'DEVOLVIDO':'DE CABEÇA',S.cor[0],'golpe dobrado');fere('m0',t.max*.012,1);bate(t.el,'m0',1,1)}else if(a<.45){D.cam=0;UI.toast(q=='E'?'Ele engoliu a banda. Acerte para trazer de volta.':'Você se perdeu na espiral. A banda sumiu.',S.cor[0]);leva(t.at*.3,t)}}
   if(q=='C'){const m=D.mat||1;D.mat=matilha(m,a);D.at0=D.at0||t.at;t.at=D.at0*(1+.12*(D.mat-1));if(D.mat!=m)txt(P.x+90,P.y-70,D.mat>m?'mais um':'um a menos',D.mat>m?'#ff7a5a':'#8fe3a0',1)}};
  // a cancao sempre chega ao refrao final: cada parte tem um piso de vida
  fere=function(id,v,cr,tp){const S=meu();if(S&&D&&!D.fim&&S.k!=null){const u=foes().find(q=>q.id==id),p=parteA();if(!u||u.hp<=0)return;D.fase=2;v=Math.min(v*p.f,u.hp-p.chao*u.max);if(v<=0)return}return feA(id,v,cr,tp)};
  fundo=function(b){const S=meu();if(!S)return fA(b);({gorge:bGorge,flayling:bFlay,hypnogoat:bHypno})[S.k](b,ctxB(S,b));return true}}
-{const mA=monstro;monstro=function(m,id){const u=mA(m,id);if(!m.boss&&!m.reg&&SHOW[m.k]){u.gdm=100;if(!u.gd)u.gd=100}return u};
+{const mA=monstro;monstro=function(m,id){const u=mA(m,id);if(!m.boss&&!m.reg&&SHOW[m.k]){u.gdm=100;if(!u.gd)u.gd=100;if(m.esc){u.esc=m.esc;u.gdm=u.gd=0}}return u};
  const sA=startDuel;startDuel=function(m,o={}){if(m&&!m.boss&&!m.reg&&SHOW[m.k]&&!o.ms)o={...o,ms:[m]};fundoIm(m&&SHOW[m.k]?SHOW[m.k].fundo:'floresta');return sA(m,o)};
  const fcA=fecha;fecha=function(){if(D)soltaBus(D.bus);VS.e=VS.c=VS.o=0;return fcA()}}
 function muda(){D.tr=tick;shake=14;grunhe({k:D.m.k,x:P.x+100,y:P.y},'grito',{perto:1,v:1.3});const[x,y]=posU('m0'),c=meu().cor;for(let i=0;i<70;i++)parts.push({x:x+rnd(-34,34),y:y-rnd(0,70),vx:rnd(-60,60),vy:rnd(-90,10),c:pick(c),l:rnd(.5,1.7),g:60,z:2})}
@@ -165,6 +166,6 @@ const s0=h=>h/205,tinge0=tinge(ESP,'#5a2a10');
   const x0=w*.44;x.strokeText('Banda',x0,Y+14);x.fillStyle='#e8d8c8';x.fillText('Banda',x0,Y+14);for(let i=0;i<5;i++){x.fillStyle='#130b16';x.fillRect(x0+56+i*17,Y+8-i*4,13,8+i*4);x.fillStyle=(D.cam||0)>=i?S.cor[0]:'#3c3040';x.fillRect(x0+58+i*17,Y+10-i*4,9,4+i*4)}x.restore()}}
 /* ---------- depois da luta: o que a musica fez, e a pagina no Caderno ---------- */
 const teorS=S=>S.teor.map(q=>`<p style="margin:8px 0"><b class="amb">${q[0]}.</b> ${q[1]}</p>`).join('');
-{const eW=endWin;endWin=function(m,...r){eW(m,...r);const S=!m.boss&&!m.reg&&SHOW[m.k];if(!S||PALCO.solo)return;const d=P.d;d.shv=d.shv||{};const n=d.shv[m.k]=(d.shv[m.k]||0)+1;loot(makeGear(pick(['inst','manto','amuleto']),m.lvl+1,Math.random,d.inst,rint(1,3)));if(n<2){const f=()=>{if(!P||D||Cut.on)return;if(R.on||UI.open)return setTimeout(f,1500);UI.dialog('O que você acabou de tocar',teorS(S),'Fica guardado no Caderno, na página dele.',[['Entendi',()=>UI.close()]],null)};setTimeout(f,6500)}};
+{const eW=endWin;endWin=function(m,...r){eW(m,...r);const S=!m.boss&&!m.reg&&!m.esc&&SHOW[m.k];if(!S||PALCO.solo)return;const d=P.d;d.shv=d.shv||{};const n=d.shv[m.k]=(d.shv[m.k]||0)+1;loot(makeGear(pick(['inst','manto','amuleto']),m.lvl+1,Math.random,d.inst,rint(1,3)));if(n<2){const f=()=>{if(!P||D||Cut.on)return;if(R.on||UI.open)return setTimeout(f,1500);UI.dialog('O que você acabou de tocar',teorS(S),'Fica guardado no Caderno, na página dele.',[['Entendi',()=>UI.close()]],null)};setTimeout(f,6500)}};
  const pB=UI.p_best;UI.p_best=function(e){pB.call(UI,e);const S=SHOW[this.bk];if(this.lo||!S||!(P.d.shv||{})[this.bk])return;const b=e.querySelector('.det');if(b)b.insertAdjacentHTML('beforeend','<h4>A música que você venceu</h4>'+teorS(S))}}
 }
