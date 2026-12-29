@@ -7,7 +7,7 @@ const FACH={cura:['cura',32,531],ofi:['ofi',34,455],merc:['merc',34,455],pous:['
 if(typeof module!='undefined')module.exports={FACH};
 if(typeof document!='undefined'){
 Object.assign(OBJ,{171:{s:1,mudo:1,n:'Vaso de flores'},172:{s:1,mudo:1,n:'Carroça'},173:{s:1,mudo:1,n:'Caixas'}});
-const liga2=()=>{const im=IMG.cidade;for(const k in ATC)ATLAS['k_'+k]=[...ATC[k],im];Object.assign(SP,{119:[['k_poste'],[52]],43:[['k_poco'],[40]],59:[['k_banco'],[21]],66:[['k_barril'],[20]],171:[['k_vaso'],[19]],172:[['k_carroca'],[24]],173:[['k_caixas'],[23]]});LY[119]=-41;A.c.clear()};
+const liga2=()=>{const im=IMG.cidade;for(const k in ATC)ATLAS['k_'+k]=[...ATC[k],im];Object.assign(SP,{119:[['k_poste'],[52]],43:[['k_poco'],[40]],59:[['k_banco'],[21]],66:[['k_barril'],[20]],171:[['k_vaso'],[19]],172:[['k_carroca'],[24]],173:[['k_caixas'],[23]]});LY[119]=-41;if(IMG.cidadeP)IMG.cidadeP();A.c.clear();if(W)W.ch.forEach(c=>c.suja=1)};
 {const a=new Image(),b=new Image();a.onload=()=>{IMG.cidade=a;liga2()};b.onload=()=>{IMG.calc=b;if(W)W.ch.forEach(c=>c.suja=1)};a.src='assets/cidade.webp?'+VERS;b.src='assets/calcada.webp?'+VERS}
 /* objetos nos vaos entre as casas, onde ninguem passa */
 const VAOS={'-8,-6':171,'-7,-6':173,'6,-6':171,'7,-6':66,'14,-6':172,'-15,-6':171,'-17,11':171,'17,11':171,'-7,11':173,'6,11':66};
