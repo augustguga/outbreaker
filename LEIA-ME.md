@@ -78,6 +78,12 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v33
+- Cidade pintada: casas, arena, muro, fonte, mural, postes, bancos, portais do DIRGEPIPE e de Vésper e as entradas de ECHOMAW, DRUMHIDE e HYPNOGOAT (`assets/cidade.webp`, `js/cidade2.js`, `ferramentas/cidade/atlas.py`). A colisão, as portas e os mundos salvos não mudaram.
+- Calçamento novo de 256 unidades, sem emenda (`assets/calcada.webp`).
+- O chão é pintado em passos curtos antes de você chegar. Mudar a nitidez não apaga mais o chão pronto: era a causa das travadas longas.
+- Dia mais claro e quente. No máximo três avisos na tela.
+
 ## O que mudou na v32
 - Uma música por vez. A abertura fecha todo o resto, e cada tipo de cena tem peça própria (`cena-medo`, `cena-queda`, `cena-sonho`, `cena-lar`, `cena-fim`). Uma peça espera a outra calar.
 - Ambiente gravado para cada lugar, hora e tempo (`js/natureza.js`, `musicas/natureza`). As gravações são de domínio público: ver `musicas/natureza/CREDITOS.md`.
