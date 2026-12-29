@@ -58,6 +58,10 @@ def fundo(f,cx,claro=1,k=1.5,cor=1):
     for nm,x0,y0,x1,y1 in cx:
         q=np.zeros_like(al);q[y0:y1,x0:x1]=al[y0:y1,x0:x1];n,l,st,_=cv2.connectedComponentsWithStats((q>.4).astype(np.uint8));keep=np.isin(l,[i for i in range(1,n) if st[i,4]>60]);q*=cv2.dilate(keep.astype(np.uint8),np.ones((3,3),np.uint8));guarda(nm,im,q,k,claro,.35)
 fundo('arena.jpg',[('arena',200,95,825,420)],1.35,1.5,.5);fundo('tocas.jpg',[('goela',40,170,300,460),('cortume',355,150,655,440),('espiral',730,190,960,445)],1.12,1.2,.85);fundo('props.jpg',[('fonte',165,85,325,275),('banco',385,155,520,270),('poste',600,75,650,270),('barril',740,150,835,270),('caixas',165,340,305,470),('carroca',370,350,530,470),('poco',575,310,685,470),('vaso',745,360,850,470)],1.05,1.3)
+# ---- moveis e criptas (moveis.jpg, Magnific)
+fundo('moveis.jpg',[('lareira',22,20,152,128),('candelabro',185,0,249,122),('sarcofago',350,5,480,120),('estante',520,0,640,128),('guarda',665,0,775,132),('cama',352,145,476,254),('livros',516,143,640,252),('ervas',24,270,122,478),('jaula',178,268,308,534),('prateleira',22,479,134,592),('luthier',165,645,332,784),('mesa',348,645,492,784),('cadeira',535,518,618,632),('esqueleto',362,398,474,514),('cranios',360,533,482,604),('braseiro',40,645,120,768),('coluna',686,488,755,628),('gargula',684,638,758,782),('feira',530,262,628,365)],1.08,1.25)
+# janela da casa 1, para as paredes de dentro
+_w=a[420:464,243:278];S['janela']=np.dstack([np.clip(cv2.resize(_w,None,fx=1.5,fy=1.5,interpolation=cv2.INTER_CUBIC),0,255),np.full((66,round(35*1.5)),255.)]).astype(np.uint8)
 # ---- muralha: tijolo de frente (uma casa de largura por peca) e o topo visto de cima
 def bloco(n,im,x0,y0,x1,y1,w=72,h=126,cl=1):
     c=cv2.resize(im[y0:y1,x0:x1]*cl,(w,h),interpolation=cv2.INTER_CUBIC);c=c+.5*(c-cv2.GaussianBlur(c,(0,0),1.2));S[n]=np.dstack([np.clip(c,0,255),np.full((h,w),255.)]).astype(np.uint8)
