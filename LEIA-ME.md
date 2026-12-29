@@ -47,26 +47,27 @@ Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão,
 - Guardas fazem ronda entre as salas e dão alarme. O selo do chefe pede uma frase, uma frase de memória ou duas cordas afinadas antes.
 - Em banda, escolha um papel (O): Escudo, Batedor, Voz ou Alento.
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
-- As cinco abrem o Portão de Vésper, na praça da cidade. Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
+- O Portão de Vésper, na praça da cidade, abre com os cinco cristais (veja As cinco casas). Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
-## As quatro casas
-### DIRGEPIPE
-A porta cercada de tubos fica na praça da cidade, ao lado do Portão. Leve só quatro tipos de item. A casa ensina a música do monstro, um trecho por sala:
-1. Folha na sala do oeste: o verso, lento e depois no tempo.
-2. Quatro tubos no leste: os acordes do verso (Am, F, Dm, Em), treinando a troca. Na bateria, a levada.
-3. Fole: a subida, que acelera enquanto alguém passa pela grade.
-4. Altares: o refrão. Metade aprendida, metade de ouvido.
-5. Órgão: o solo, sem perigo por perto. Depois, a música inteira.
-Nota errada faz barulho, e barulho demais traz o monstro. Tocando limpo, ele passa por você. Se ele pegar, tem luta: 8 compassos com o que você já treinou, começando pelo que você toca pior, mais lento. Ganhou, ele recua. Perdeu, uma vela se apaga e você volta para a última sala resolvida. Velas: 6 em dupla, 4 sozinho.
-Quem fecha o jogo lá dentro acorda na porta com a mochila inteira, mas a visita recomeça.
+## As cinco casas
 
-### ECHOMAW (Pântano), treina o ouvido
-Três nervos, em qualquer ordem: verso, subida e refrão. Primeiro você lê devagar. Depois ele toca e você devolve de memória, às vezes de trás para frente. Nota errada faz barulho e ele cava até você.
-### DRUMHIDE (Ossário), treina ritmo e velocidade
-Seis braseiros em três pares. O primeiro fogo ensina o trecho lento, o par cobra a mesma frase no tempo. Com os dois acesos, o fogo não apaga mais. A matilha se afasta de quem toca no tempo e chega perto de quem erra.
-### HYPNOGOAT (Floresta Petrificada ou Bioluminescente), treina o pulso
-A concha ensina um trecho e depois o relógio da sala começa a mentir: o clique sai do lugar e você mantém o tempo. Em seguida, ouça as notas e escolha a porta: subiu, direita; desceu, esquerda; repetiu, meio. Errar demais tira o seu pulso, e ele pega você.
-Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último trecho se aprende na sala do monstro, sem perigo.
+Cinco portais ficam em lugares sorteados do mundo. Um pedaço da música do dono vem de longe, com uma seta na borda da tela.
+
+- Cada visita sorteia de 10 a 12 salas, montadas com 16 desenhos feitos à mão. Não há puzzle.
+- Cinco runas (Verso, Subida, Refrão, Quebra, Final). Fique parado 8 segundos ao lado de cada uma (E). O que você leu nunca se perde.
+- O dono pegou você: toque a música inteira. As partes sem runa vêm cobertas e só aparecem perto da linha.
+- Com as cinco runas, as luzes se apagam e ele vem. A música é a mesma, toda aberta.
+- Quem vence ganha o cristal. Os cinco abrem o Portão de Vésper.
+
+| Casa | Como ele acha você | Como escapar |
+|---|---|---|
+| DIRGEPIPE | barulho; ouve mais longe quando puxa o ar | agachar, parar |
+| ECHOMAW | cheiro: suor de quem corre, sangue | poças de lodo, bandagem |
+| DRUMHIDE | movimento; são três | congelar, couros pendurados |
+| HYPNOGOAT | sabe quando você olha para ele | virar o rosto |
+| CARNIPTERA | luz: lamparina, vela, leitura | apagar (F), acender uma vela longe |
+
+Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste com robôs: `node testes/covas.js`.
 
 ## Versão 25: a caçada
 - História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Ulric Stein ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
@@ -77,6 +78,17 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v36
+
+- **As cinco casas** refeitas: salas sorteadas, esconderijos, runas e um dono que caça. Saem os tubos, foles, nervos, braseiros, velas e a luta curta.
+- **CARNIPTERA**: quinta casa, corpo, música e luta novos (`ferramentas/forno/bichos10.py`).
+- **Músicas**: ECHOMAW reescrito (84 BPM, 2:29), DRUMHIDE com segunda caçada e cerco (2:24). HYPNOGOAT não mudou.
+- **Arenas** próprias para DIRGEPIPE, ECHOMAW e CARNIPTERA (provisórias).
+- **Portais** espalhados e **cinco cristais** no lugar das relíquias como chave do Portão. As relíquias continuam, com seus poderes.
+- **Final**: o Rei Quieto cita a música dos cinco donos; o último refrão de Ulric traz as cinco notas dos cristais.
+- **Monstros da superfície** (`js/bando.js`): chamam ajuda, cercam, vão para onde você ia, desconfiam de truque repetido e guardam o caminho dos portais.
+- Quem já tinha vencido uma casa recebe o cristal dela.
 
 ## O que mudou na v35
 
