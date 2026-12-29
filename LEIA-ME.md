@@ -78,6 +78,9 @@ Em todas: ser pego é luta de 8 compassos com o que você treinou, e o último t
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v31
+- Abertura com pinturas em pixel art (`assets/abertura`), feitas com IA no Magnific. O que muda na hora da música continua vivo: tochas que apagam, olhos que abrem, a mata que se corrompe (`abViva` em `js/abertura.js`).
+
 ## O que mudou na v30
 - ECHOMAW, DRUMHIDE e HYPNOGOAT sem prisão, com as mesmas regras de DIRGEPIPE: trechos por sala, erro que atrai o monstro e luta quando ele pega (`js/covil.js`, `js/covas.js`, `js/shows.js`).
 
