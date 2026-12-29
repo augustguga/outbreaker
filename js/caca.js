@@ -71,7 +71,7 @@ EVF.velador=function(e,dt){const m=e.m;if(!m)return;const d=Math.hypot(m.x-P.x,m
  // cabeça cansada chama o Velador; ferida já chamava o Wendigo
  const so=sorteia;sorteia=function(){return EVD.ult!='velador'&&P.d.lvl>=3&&P.d.san<45&&Math.random()<.45?'velador':so()}}
 // o Rei Quieto não vem matar: vem avisar. Cada visita deixa uma frase
-const AVISOR=['O Rei Quieto, longe: “Volte. Aquele portão tranca pelo lado certo.”','O Rei Quieto, longe: “Pergunte a ele por que não toca.”','O Rei Quieto, longe: “Eu também tive um guia.”','O Rei Quieto, longe: “Você já o viu dormir?”','O Rei Quieto, longe: “Cinco relíquias. Cinco nomes. Leia os nomes.”'];
+const AVISOR=['O Rei Quieto, longe: “Volte. Aquele portão tranca pelo lado certo.”','O Rei Quieto, longe: “Pergunte a ele por que não toca.”','O Rei Quieto, longe: “Eu também tive um guia.”','O Rei Quieto, longe: “Você já o viu dormir?”','O Rei Quieto, longe: “Quem lhe pediu cinco cristais? Pergunte para quê.”'];
 // refúgio e casa seguram os caçadores de evento
 {const et=eventoTick;eventoTick=function(dt){et(dt);const e=EVT;if(!e||D)return;if(refugio()&&['wendigo','cego','velador'].includes(e.k)&&e.t>6){e.rf=(e.rf||0)+dt;if(e.m&&!e.m.dead){e.m.viu=0;e.m.al=0;e.m.st='';const a=Math.atan2(e.m.y-P.y,e.m.x-P.x);e.m.alvo=[P.x+Math.cos(a)*210,P.y+Math.sin(a)*180]}if(e.rf>7)evFim(1,'O refúgio segurou '+(e.k=='wendigo'?'o Wendigo':e.k=='cego'?'o Cego':'o Velador'))}else if(e.rf)e.rf=0}}
 /* ---------- caderno: por qual sentido cada um acha voce ---------- */

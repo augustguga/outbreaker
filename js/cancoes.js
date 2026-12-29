@@ -88,10 +88,12 @@ reg:{peca:'Volte por Onde Veio',bpm:72,r:62,m:'menor',marca:'0.4 2.4 -.4 4.4',co
   verso:{m:['0.4 2.4 -.4 4.4','5.4 4.4 -.4 2.4','3.4 5.4 -.4 4.4','4.4 1.4 -.8','0.4 2.4 -.4 4.4','7.4 6.4 -.4 4.4','5.4 4.4 -.4 2.4','1.4 0.4 -.8'],ch:[0,5,3,4,0,0,5,0]},
   pre:{m:['3.4 4.4 5.4 -.4','4.4 5.4 6.4 -.4','5.4 6.4 7.4 -.4','8.8 -.8'],ch:[3,2,5,4]},
   ref:{m:['7.6 8.2 9.4 -.4','8.6 7.2 6.4 -.4','7.6 6.2 5.4 4.4','4.8 -.8','7.6 8.2 9.4 -.4','8.6 7.2 6.4 4.4','5.4 4.4 2.4 1.4','0.8 -.8'],ch:[0,6,5,4,0,6,3,0]},
-  queb:{m:['0.4 -.12','2.4 -.12','4.4 -.4 3.4 -.4','2.4 1.4 0.4 -.4'],ch:[0,0,2,0]}},
+  queb:{m:['0.4 -.12','2.4 -.12','4.4 -.4 3.4 -.4','2.4 1.4 0.4 -.4'],ch:[0,0,2,0]},
+  // no trono: cada par de compassos e a musica de um dono de portal. DIRGEPIPE, ECHOMAW, DRUMHIDE, HYPNOGOAT, CARNIPTERA
+  cita:{m:['7.4 7.4 4.4 5.4','4.4 2.4 4.8','7.4 7.2 8.2 7.8','5.4 4.4 5.8','7.4 7.2 6.2 4.8','5.4 5.2 4.2 2.8','7.6 6.6 7.4','4.6 5.6 4.4','7.6 8.2 7.4 5.4','4.6 5.2 4.8'],ch:[0,0,0,5,0,3,0,3,0,3]}},
  teor:[['A pausa é uma nota','A melodia dele sempre deixava o terceiro tempo vazio. Quem conta a pausa toca melhor o que vem depois.'],['Um aviso','A frase sobe e não resolve. Ele não queria vencer, queria que você voltasse.']]},
 insone:{peca:'A Última Lição',bpm:72,r:57,m:'frigio',marca:'0.4 1.4 2.4 1.4',cor:['#ff9ae0','#3a0a3a'],
- forma:[{k:'intro',n:'A primeira lição',b:4,pad:'AAAA',f:.8,chao:.93},{k:'verso',n:'Repita comigo',b:8,pad:'PAPASADA',f:1,chao:.76},{k:'pre',n:'Subida',b:4,pad:'AAFF',f:1.1,chao:.68},{k:'ref',n:'Refrão',b:8,pad:'AAADAASA',f:1.4,chao:.46},{k:'queb',n:'Ele abre os olhos',b:4,pad:'PSPS',f:1.2,chao:.4},{k:'cita',n:'Todas as lições',b:8,pad:'ASASASAD',f:1.3,chao:.24},{k:'fim',n:'A canção de Vésper',b:8,pad:'AAAAAADA',f:2,chao:0}],
+ forma:[{k:'intro',n:'A primeira lição',b:4,pad:'AAAA',f:.8,chao:.93},{k:'verso',n:'Repita comigo',b:8,pad:'PAPASADA',f:1,chao:.76},{k:'pre',n:'Subida',b:4,pad:'AAFF',f:1.1,chao:.68},{k:'ref',n:'Refrão',b:8,pad:'AAADAASA',f:1.4,chao:.46},{k:'queb',n:'Ele abre os olhos',b:4,pad:'PSPS',f:1.2,chao:.4},{k:'cita',n:'Todas as lições',b:8,pad:'ASASASAD',f:1.3,chao:.24},{k:'fim',n:'A canção de Vésper',b:12,pad:'AAAAAADAAAAA',f:2,chao:0}],
  bt:{verso:[[0,'bd',0],[4,'hh',3],[8,'sn',0],[12,'hh',3]],ref:[[0,'bd',0],[3,'bd',8],[4,'sn',1],[8,'bd',0],[12,'sn',1],[14,'sn',7],[2,'hh',5],[6,'hh',5],[10,'hh',5]]},
  canc:{intro:{m:['0.4 1.4 2.4 1.4','0.8 4.8','0.4 1.4 2.4 3.4','4.8 1.8'],ch:[0,0,0,1]},
   verso:{m:['0.4 1.4 2.4 1.4','0.4 1.4 2.4 1.4','0.4 4.4 3.4 1.4','0.4 4.4 3.4 1.4','7.4 5.4 4.4 5.4','4.4 3.4 1.4 3.4','0.4 1.4 2.4 1.4','1.4 1.4 0.8'],ch:[0,0,1,1,5,1,0,0]},
@@ -101,7 +103,7 @@ insone:{peca:'A Última Lição',bpm:72,r:57,m:'frigio',marca:'0.4 1.4 2.4 1.4',
   // cada compasso e o comeco de um refrao que o jogador ja venceu, entortado pelo modo dele
   cita:{m:['7.6 4.2 5.8','7.4 7.4 8.4 7.4','7.10 6.2 5.4','9.8 8.4 7.4','7.4 9.4 8.4 7.4','7.6 7.2 5.4 4.4','7.6 8.2 9.4 -.4','5.4 3.4 1.8'],ch:[0,0,5,0,0,5,0,1]},
   // a cancao de Vesper: o tema da abertura, em dorico, cala o dele
-  fim:{m:['4.4 7.4 9.4 8.4','7.8 5.8','6.4 8.4 7.4 6.4','4.12 2.4','4.4 7.4 9.4 8.4','7.4 5.4 3.8','8.4 6.4 4.4 6.4','7.12 4.4'],ch:[0,3,6,0,0,3,4,0],esc:'dorico',tom:5}},
+  fim:{m:['4.4 7.4 9.4 8.4','7.8 5.8','6.4 8.4 7.4 6.4','4.12 2.4','4.4 7.4 9.4 8.4','7.4 5.4 3.8','8.4 6.4 4.4 6.4','7.12 4.4','0.4 2.4 4.4 6.4','7.8 7.8','0.2 2.2 4.2 6.2 7.8','9.4 8.4 7.8'],ch:[0,3,6,0,0,3,4,0,0,0,0,0],esc:'dorico',tom:5}},
  teor:[['Citação','No meio da luta, cada compasso era o começo de uma música que você já tinha vencido. Uma canção pode conversar com outra.'],['Trocar de modo','No fim, a segunda e a sexta nota da escala subiram uma casa. O frígio dele virou o dórico de Vésper, e a mesma mão passou a dizer outra coisa.']]},
 /* ---------- os cacadores ---------- */
 wendigo:{caca:1,peca:'Fome Antiga',bpm:84,r:57,m:'frigio',marca:'0.4 1.4 4.4 1.4',cor:['#ff6a6a','#4a1a1a'],
@@ -123,8 +125,10 @@ velador:{caca:1,peca:'Janela Acesa',bpm:66,r:62,m:'frigio',marca:'4.6 5.2 4.8',c
   queb:{m:['4.12 3.4','5.12 4.4','4.12 3.4','1.8 3.8'],ch:[0,5,0,1]},
   fim:{m:['7.6 8.2 5.8','4.6 5.2 4.8','7.6 8.2 9.8','8.6 7.2 5.8','7.6 8.2 5.8','4.6 3.2 1.8','3.4 4.4 5.4 3.4','1.4 1.4 0.8'],ch:[5,0,0,1,5,1,1,0]}}}};
 for(const k in CHS){const S=CHS[k],c=S.canc;S.k=k;S.forma=S.forma||(S.caca?FORMAH:FORMAC);if(!c.volta&&!S.caca&&k!='insone')c.volta=c.verso;if(!c.fim)c.fim={m:c.ref.m,ch:c.ref.ch,tom:2};S.tot=S.forma.reduce((a,q)=>a+q.b,0)}
+/* no trono a musica dele fica maior: lembra os cinco donos de portal, um por um */
+CHS.reg.k='reg';const TRONO={...CHS.reg,peca:'Os Cinco Que Vieram Antes',forma:[{k:'intro',n:'Intro',b:4,pad:'AAAA',f:.7,chao:.94},{k:'verso',n:'Verso',b:8,pad:'AADAAADA',f:1,chao:.8},{k:'pre',n:'Subida',b:4,pad:'AAAD',f:1.1,chao:.73},{k:'ref',n:'Refrão',b:8,pad:'AAADAAAD',f:1.4,chao:.55},{k:'cita',n:'Os cinco donos',b:10,pad:'AAAAAAAAAA',f:1.2,chao:.38},{k:'queb',n:'Quebra',b:4,pad:'ADAD',f:1.1,chao:.33},{k:'pre',n:'Subida',b:4,pad:'AAAD',f:1.2,chao:.28},{k:'fim',n:'Refrão final',b:8,pad:'AAADAAAA',f:2,chao:0}]};TRONO.tot=TRONO.forma.reduce((a,q)=>a+q.b,0);
 // de quem e a cancao desta luta
-const cancaoDe=m=>!m||m.dread?null:m.boss?CHS['b'+((m.seed||0)%6)]:m.reg?CHS.reg:CHS[m.k]||null;
+const cancaoDe=m=>!m||m.dread?null:m.boss?CHS['b'+((m.seed||0)%6)]:m.trono?TRONO:m.reg?CHS.reg:CHS[m.k]||null;
 // batida de bateria: base do chefe mais os acentos da melodia, conforme o nivel
 function batidaC(S,k,b,lv){const B=S.bt[['ref','fim','cita','pre'].includes(k)?'ref':'verso'],o=[],u={},poe=(s,p)=>{const q=s+p;if(!u[q]){u[q]=1;o.push([s,p])}};if(k=='queb')for(const[s]of b)if(lv>2||s%8==0)poe(s,'tm');if(k!='queb')for(const[s,p,l]of B)if(lv>=l)poe(s,p);if(lv>=6&&k!='queb')for(const[s,,d,g]of b)if(s%4==0&&d>=4&&g>4)poe(s,'cy'==p0(o,s)?'tm':'hh');return o.sort((a,z)=>a[0]-z[0])}
 const p0=(o,s)=>(o.find(q=>q[0]==s)||[])[1];
