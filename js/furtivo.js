@@ -44,12 +44,12 @@ function mobAI(q,dt){const S=BST[q.k];if(!S)return;const lu=blood(),dun=inDun(q.
  if(!lu&&!q.ev&&lit(q.x,q.y)&&n>.3)return go(Math.atan2(-dy,-dx),sp0*.7);
  if(q.rota&&patrulha(q,dt,go,sp0))return toca(q);
  if(q.t<0){q.t=rnd(1.4,4);const an=Math.hypot(q.x-q.hx,q.y-q.hy)>90?Math.atan2(q.hy-q.y,q.hx-q.x):Math.random()*TAU,st=Math.random()<.4;q.vx=st?0:Math.cos(an);q.vy=st?0:Math.sin(an)}mv(q,q.vx*sp0*.5*dt,q.vy*sp0*.5*dt,'mob');
- const o=OBJ[W.o(q.x>>4,q.y>>4)];if(o&&o.trap&&!(q.trp>tick)){q.trp=tick+6;q.stun=6;P.d.trp=(P.d.trp||0)+1;step();q.al=0;q.viu=0;q.st='';Au.fx('hurt');burst(q.x,q.y,'#efe4c8',8);UI.toast(S.n+' caiu no estrepe','#8fe3c8')}
+ const o=OBJ[W.o(q.x>>4,q.y>>4)];if(o&&o.trap&&!(q.trp>tick)){q.trp=tick+6;q.stun=6;P.d.trp=(P.d.trp||0)+1;step();q.al=0;q.viu=0;q.st='';Au.fx('hurt');burst(q.x,q.y,'#efe4c8',8);UI.toast(S.n+' caiu na estaca','#8fe3c8')}
  toca(q)}
 function toca(q){if(Math.hypot(P.x-q.x,P.y-q.y)<15&&P.inv<=0&&!D&&!R.on&&P.z<14&&!P.safe&&fd<.2&&!P.hid&&!(some()&&!q.viu))startDuel(q,{pego:1})}
 /* ---------- emboscada ---------- */
 /* ---------- esconderijo: barril, toco, moita alta e o que voce construir. Quem viu voce entrar vem tirar ---------- */
-const ABRIGO={7:'na moita',66:'no barril',42:'atrás do toco',2:'no tronco oco',72:'no abrigo de folhas',9:'atrás do casulo'};
+const ABRIGO={7:'na moita',66:'no barril',42:'atrás do toco',2:'no tronco oco',72:'na camuflagem de folhas',9:'atrás do casulo'};
 function achaEsc(){let b=null;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const x=(P.x>>4)+i,y=(P.y>>4)+j,o=W.o(x,y);if(!ABRIGO[o])continue;const d=Math.hypot(x*16+8-P.x,y*16+8-P.y);if(d<25&&(!b||d<b.d))b={x,y,o,d}}return b}
 function esconde(){if(P.hid)return saiEsc();if(D||R.on||P.act||P.sit||P.z>0)return;const e=achaEsc();if(!e)return UI.toast('Nada para se esconder aqui. Procure moitas, tocos, troncos secos, barris ou água.','#ffb45a');const v=mobs.filter(m=>m.viu&&!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<150);if(P.toc)apaga('Você abafou a tocha');P.hid={...e,t:0,ox:P.x,oy:P.y,visto:v.length>0,ar:16*(1+psd('folego'))};P.vx=P.vy=0;buildSel=null;P.sel=-1;Au.nz(Au.t,.3,.2,'lowpass',700);barulho(P.x,P.y,40,{meu:1});for(const m of v){m.alvo=[P.x,P.y];m.tt=5}UI.toast(v.length?'Viram você entrar!':'Escondido '+ABRIGO[e.o]+'. Ande para sair.',v.length?'#ff7a6b':'#8fe3a0')}
 function saiEsc(m){const h=P.hid;if(!h)return;P.hid=null;P.x=h.ox;P.y=h.oy;P.inv=Math.max(P.inv||0,.5);Au.nz(Au.t,.25,.18,'lowpass',900);if(m)UI.toast(m,'#ff9a8a')}

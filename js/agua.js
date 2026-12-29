@@ -8,9 +8,9 @@ const tamPx=(a,r,g=0)=>Math.round(a[0]+(a[1]-a[0])*Math.min(1,Math.pow(r,2.1)*(1
 if(typeof module!='undefined')module.exports={fisgada,tamPx};
 if(typeof document!='undefined'&&typeof furtivoTick=='function'){
 /* ---------- itens novos ---------- */
-Object.assign(ITEM,{vara:'Vara de pesca',folhas:'Manto de folhas',peixe:'Peixe',peixe_a:'Peixe na brasa',oleo:'Óleo de peixe',o72:'Abrigo de folhas'});
+Object.assign(ITEM,{vara:'Vara de pesca',folhas:'Manto de folhas',peixe:'Peixe',peixe_a:'Peixe na brasa',oleo:'Óleo de peixe',o72:'Camuflagem de folhas'});
 Object.assign(ICOL,{vara:'#c9a06a',folhas:'#8fd06a',peixe:'#a8c8d8',peixe_a:'#e0a060',oleo:'#e8c05a'});
-Object.assign(DESC,{vara:'Use de frente para a água. Espere afundar, puxe com E e canse a presa tocando. Segure Shift ao lançar para gastar uma isca de carne e chamar as grandes.',folhas:'Vista por 2 minutos e meio. Parado, você some. Correr arranca as folhas.',peixe:'Asse na fogueira ou tire o óleo.',peixe_a:'Peito cheio: 60% mais ar por 5 minutos, na água e escondido.',oleo:'Queima devagar. Rende muito em tochas.',o24:'As criaturas comuns não entram na luz dela. Os grandes caçadores entram. Palco das músicas da noite.'});
+Object.assign(DESC,{vara:'Use de frente para a água. Espere afundar, puxe com E e canse a presa tocando. Segure Shift ao lançar para gastar uma isca de carne e chamar as grandes.',folhas:'Vista por 2 minutos e meio. Parado, você some. Correr arranca as folhas.',peixe:'Asse na fogueira ou tire o óleo.',peixe_a:'Peito cheio: 60% mais ar por 5 minutos, na água e escondido.',oleo:'Queima devagar. Rende muito em tochas.',o24:'As criaturas comuns não entram na luz dela. Os grandes caçadores entram. Nela você treina, cozinha e dorme.'});
 for(const k of['vara','folhas','peixe_a'])CATOF[k]='com';for(const k of['peixe','oleo'])CATOF[k]='rec';
 ST.fogueira='Fogueira';STO.fogueira=24;Object.assign(HINT,{peixe:'a pesca',oleo:'peixe, na fogueira'});Object.assign(VAL,{peixe:3,peixe_a:6,oleo:5});
 rc('vara','mao',{madeira:3,corda:2});rc('folhas','mao',{fibra:6});rc('peixe_a','fogueira',{peixe:1});rc('oleo','fogueira',{peixe:2});rc('tocha','mao',{madeira:2,oleo:1},6,{id:'toc4'});

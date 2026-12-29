@@ -23,14 +23,14 @@ const HUM={alegre:['algo alegre','modo maior ou mixolídio, andando',['Meus pés
 const humor=id=>{const S=MELO(id);if(BST[id]||['frigio','dom'].includes(S.m))return'sombria';const M=['maior','mixo'].includes(S.m);return M?(S.bpm>=70?'alegre':'calma'):S.bpm>=76?'valente':'saudade'};
 const MODN={maior:'maior',menor:'menor',dorico:'dórico',frigio:'frígio',mixo:'mixolídio',harm:'menor harmônica',dom:'frígio dominante'};
 const VJ=[
- {id:'nilo',n:'Nuno, o Correio',k:'c_t1',g:['saudade','calma'],pt:'cartas',f:['Tenho uma carta sem endereço. Só diz “para quem ainda estiver acordado”.','Aprendi a andar entre as árvores contando. De três em três, sem correr.']},
- {id:'ze',n:'Brás Coveiro',k:'c_t2',g:['saudade','sombria'],pt:'covas',f:['Eu enterro todo mundo com o rosto para cima. Assim, se acordarem, veem o céu.','A carpideira não chora por maldade. Ela chora porque alguém tem que.']},
- {id:'iara',n:'Urraca, a Caçadora',k:'c_r3',g:['valente','sombria'],pt:'trilha',f:['Bicho pequeno foge de luz. Os grandes atravessam. Aprenda qual é qual.','Se um deles parar quando você olha, não pisque.']},
- {id:'teo',n:'Telo',k:'c_t4',g:['alegre','calma'],pt:'pipa',f:['Eu não estou perdido. Eu só não sei onde é aqui.','Você tem pão? Tudo bem se não tiver. Tem música?']},
- {id:'balt',n:'Baltasar, o Mascate',k:'c_t0',g:['alegre','valente'],pt:'feira',f:['Já vendi de tudo. Menos silêncio, que ninguém mais quer comprar.','Cidade boa é a que tem barulho de martelo.'],loja:1},
- {id:'quit',n:'Dona Quitéria',k:'c_r5',g:['calma','alegre'],pt:'rede',f:['Senta direito, criança. Quem toca torto fica torto.','Na minha terra a chuva vinha no compasso.']},
- {id:'ans',n:'Frei Anselmo',k:'c_t3',g:['saudade','valente'],pt:'anselmo',f:['Toquei vinte anos na taverna. A plateia vai embora, a música não.','O segredo não é a nota certa. É o que você faz depois da errada.']},
- {id:'rute',n:'Capitã Berengária',k:'c_r1',g:['valente','saudade'],pt:'mare',f:['Meu barco está no fundo do brejo. Às vezes ouço o sino.','Vento não assusta. O que assusta é quando ele para.']}];
+ {id:'nilo',n:'Nuno, o Correio',k:'$v120',g:['saudade','calma'],pt:'cartas',f:['Tenho uma carta sem endereço. Só diz “para quem ainda estiver acordado”.','Aprendi a andar entre as árvores contando. De três em três, sem correr.']},
+ {id:'ze',n:'Brás Coveiro',k:'$v11',g:['saudade','sombria'],pt:'covas',f:['Eu enterro todo mundo com o rosto para cima. Assim, se acordarem, veem o céu.','A carpideira não chora por maldade. Ela chora porque alguém tem que.']},
+ {id:'iara',n:'Urraca, a Caçadora',k:'$v41',g:['valente','sombria'],pt:'trilha',f:['Bicho pequeno foge de luz. Os grandes atravessam. Aprenda qual é qual.','Se um deles parar quando você olha, não pisque.']},
+ {id:'teo',n:'Telo',k:'$v90',g:['alegre','calma'],pt:'pipa',f:['Eu não estou perdido. Eu só não sei onde é aqui.','Você tem pão? Tudo bem se não tiver. Tem música?']},
+ {id:'balt',n:'Baltasar, o Mascate',k:'$v61',g:['alegre','valente'],pt:'feira',f:['Já vendi de tudo. Menos silêncio, que ninguém mais quer comprar.','Fogo bom é o que tem alguém tocando do lado.'],loja:1},
+ {id:'quit',n:'Dona Quitéria',k:'$v00',g:['calma','alegre'],pt:'rede',f:['Senta direito, criança. Quem toca torto fica torto.','Na minha terra a chuva vinha no compasso.']},
+ {id:'ans',n:'Frei Anselmo',k:'$v10',g:['saudade','valente'],pt:'anselmo',f:['Toquei vinte anos na Caravana. A plateia vai embora, a música não.','O segredo não é a nota certa. É o que você faz depois da errada.']},
+ {id:'rute',n:'Capitã Berengária',k:'$v40',g:['valente','saudade'],pt:'mare',f:['Meu barco está no fundo do brejo. Às vezes ouço o sino.','Vento não assusta. O que assusta é quando ele para.']}];
 let viaj=null,viajT=30;
 const esperanca=n=>{const m=WM.data;m.esp=Math.min(9999,(m.esp||0)+n);Net.send('esp',n)};Net.on('esp',n=>{if(WM)WM.data.esp=Math.min(9999,(WM.data.esp||0)+clamp(+n||0,0,50))});
 function achaPart(de,id){const d=P.d;d.part??={};const L=Object.keys(PART).filter(k=>d.part[k]==null&&(id?k==id:!PART[k].de));if(!L.length)return false;const k=id&&L.includes(id)?id:pick(L);d.part[k]=0;Au.fx('lvl');UI.toast('Partitura '+(de?'de '+de:'encontrada')+': “'+PART[k].n+'”. Está no seu repertório.','#ffcf6b');addXp(30);save();return true}

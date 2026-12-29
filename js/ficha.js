@@ -13,33 +13,33 @@ Object.assign(BAL,{duelo:{
  // atributos de quem se esconde
  furt:{ver:118,luz:205,escuro:86,agacha:.5,mato:.3,costas:.35,olho:1.25,cai:.3,corre:112,anda:58,agachaRuido:0,cheiro:240}});
 /* ---------- classes: o que cada estilo de musico faz pela sobrevivencia ---------- */
-Object.assign(CLS.guerreiro,{d:'Bate forte e aguenta o tranco.',rn:'Solo: Quebra-osso',rd:'o maior dano de todos.',br:['Golpe','Couro','Fúria'],tr:[
+Object.assign(CLS.guerreiro,{d:'Bate forte e aguenta o tranco.',rn:'Poder: Quebra-osso',rd:'o maior dano de todos.',br:['Golpe','Couro','Fúria'],tr:[
  [['Mão pesada','dmg',.06,4],['Ponto fraco','crit',.03,3],['Nota que corta','critd',.15,3],['Clímax','solop',.25,2]],
  [['Couro grosso','hpp',.06,4],['Postura','def',3,4],['Pele de tambor','dr',.04,3],['Segundo fôlego','last',1,1]],
  [['Sangue quente','solo',.1,4],['Cadência','comb',.15,3],['Bote','amb',.1,2],['Sede','leech',.03,2]]]});
-Object.assign(CLS.curandeiro,{d:'Mantém o grupo de pé até o sol nascer.',rn:'Solo: Alento',rd:'fere e cura a banda inteira.',br:['Cura','Fôlego','Coro'],tr:[
+Object.assign(CLS.curandeiro,{d:'Mantém o grupo de pé até o sol nascer.',rn:'Poder: Alento',rd:'fere e cura a banda inteira.',br:['Cura','Fôlego','Coro'],tr:[
  [['Mãos leves','heal',.12,4],['Seiva','sregen',.01,3],['Sutura','sang',.25,3],['Milagre','last',1,1]],
  [['Corpo são','hpp',.06,4],['Pulmão','folego',.25,3],['Cabeça fria','san',.12,3],['Casca','dr',.04,3]],
  [['Voz larga','coro',.15,3],['Entrega','solo',.1,4],['Refrão cheio','solop',.25,2],['Fogo bom','fogo',.12,3]]]});
-Object.assign(CLS.paladino,{d:'Carrega a luz e fica na frente.',rn:'Solo: Muralha',rd:'fere e protege a banda por 3 ataques.',br:['Escudo','Chama','Guarda'],tr:[
+Object.assign(CLS.paladino,{d:'Carrega a luz e fica na frente.',rn:'Poder: Muralha',rd:'fere e protege a banda por 3 ataques.',br:['Escudo','Chama','Guarda'],tr:[
  [['Bronze','def',3,4],['Aço polido','dr',.04,3],['Espelho','refl',.08,3],['Bastião','last',1,1]],
  [['Pavio longo','luz',.2,4],['Chama alta','luzr',.12,3],['Fé','san',.12,3],['Não teme o escuro','escuro',.4,2]],
  [['Corpo firme','hpp',.06,4],['Lado a lado','coro',.15,3],['Prontidão','solo',.1,3],['Juramento','solop',.25,2]]]});
-Object.assign(CLS.assassino,{d:'Ninguém vê chegar. Ninguém vê sair.',rn:'Solo: Degola',rd:'fere e deixa o monstro sangrando.',br:['Sombra','Lâmina','Passo'],tr:[
+Object.assign(CLS.assassino,{d:'Ninguém vê chegar. Ninguém vê sair.',rn:'Poder: Degola',rd:'fere e deixa o monstro sangrando.',br:['Sombra','Lâmina','Passo'],tr:[
  [['Vulto','furt',.07,4],['Bote','amb',.1,3],['Pulmão','folego',.25,3],['Sumiço','esc',.35,2]],
  [['Fio','crit',.03,4],['Artéria','critd',.15,3],['Ferida aberta','poc',.08,3],['Golpe certo','dmg',.06,3]],
  [['Passo leve','passo',.15,4],['Braço bom','pedra',.25,2],['Isca forte','isca',.3,3],['Pés rápidos','vel',.04,3]]]});
-Object.assign(CLS.bardo,{d:'Toca melhor e faz todos tocarem melhor.',rn:'Solo: Crescendo',rd:'fere e aumenta o dano da banda.',br:['Ritmo','Palco','Banda'],tr:[
+Object.assign(CLS.bardo,{d:'Toca melhor e faz todos tocarem melhor.',rn:'Poder: Crescendo',rd:'fere e aumenta o dano da banda.',br:['Ritmo','Palco','Banda'],tr:[
  [['Ouvido','tol',.06,3],['Cadência','comb',.15,3],['Nota limpa','perf',.06,4],['Bis','solo',.1,3]],
  [['Crescendo','solop',.25,2],['Ponto alto','crit',.03,3],['Peso','dmg',.06,3],['Eco vital','leech',.03,2]],
  [['Harmonia','coro',.15,4],['Fogo bom','fogo',.12,4],['Cabeça fria','san',.12,3],['Alento','heal',.12,2]]]});
-Object.assign(CLS.druida,{d:'Lê o rastro, o vento e a ferida.',rn:'Solo: Raiz',rd:'fere, envenena e limpa suas feridas.',br:['Seiva','Praga','Trilha'],tr:[
+Object.assign(CLS.druida,{d:'Lê o rastro, o vento e a ferida.',rn:'Poder: Raiz',rd:'fere, envenena e limpa suas feridas.',br:['Seiva','Praga','Trilha'],tr:[
  [['Orvalho','sregen',.01,3],['Unguento','heal',.12,3],['Coágulo','sang',.25,3],['Tronco','hpp',.06,4]],
  [['Espinho','poc',.08,4],['Toxina','dotp',.2,3],['Florada','solop',.25,2],['Garra','dmg',.06,3]],
  [['Colheita','forage',.1,3],['Lama e folha','cheiro',.25,3],['Passo leve','passo',.15,3],['Isca forte','isca',.3,2]]]});
-const KTX2={dmg:'+% dano',crit:'+% crítico',critd:'+% dano crítico',solop:'+% força do Solo',hpp:'+% vida',def:'+ Defesa',dr:'−% dano recebido',last:'Uma vez por batalha, fica de pé com 25% da vida',solo:'+% carga do Solo',comb:'+% bônus de combo',amb:'+% dano de emboscada',leech:'% do dano vira vida',heal:'+% cura de itens e do Solo',sregen:'% de vida por compasso',sang:'−% tempo sangrando',folego:'+% fôlego preso',san:'−% perda de lucidez',coro:'+% bônus quando a banda acerta junto',fogo:'+% força dos bônus da fogueira',refl:'% do ataque volta ao defender bem',luz:'+% duração da tocha',luzr:'+% alcance da tocha',escuro:'+% tempo até o escuro atacar',furt:'−% distância em que é visto',esc:'−% dano ao fugir',poc:'% de o acerto abrir ferida no monstro',passo:'−% barulho dos passos',pedra:'+% alcance da pedra',isca:'+% duração das iscas',vel:'+% velocidade a pé',tol:'+% folga no tempo das notas',perf:'+% dano da nota perfeita',dotp:'+% dano das feridas que você abre',forage:'+% sorte e coleta',cheiro:'−% alcance do seu cheiro'};
+const KTX2={dmg:'+% dano',crit:'+% crítico',critd:'+% dano crítico',solop:'+% força dos poderes',hpp:'+% vida',def:'+ Defesa',dr:'−% dano recebido',last:'Uma vez por batalha, fica de pé com 25% da vida',solo:'+% carga dos poderes',comb:'+% bônus de combo',amb:'+% dano de emboscada',leech:'% do dano vira vida',heal:'+% cura de itens e poderes',sregen:'% de vida por compasso',sang:'−% tempo sangrando',folego:'+% fôlego preso',san:'−% perda de lucidez',coro:'+% bônus quando a banda acerta junto',fogo:'+% força dos bônus da fogueira',refl:'% do ataque volta ao defender bem',luz:'+% duração da tocha',luzr:'+% alcance da tocha',escuro:'+% tempo até o escuro atacar',furt:'−% distância em que é visto',esc:'−% dano ao fugir',poc:'% de o acerto abrir ferida no monstro',passo:'−% barulho dos passos',pedra:'+% alcance da pedra',isca:'+% duração das iscas',vel:'+% velocidade a pé',tol:'+% folga no tempo das notas',perf:'+% dano da nota perfeita',dotp:'+% dano das feridas que você abre',forage:'+% sorte e coleta',cheiro:'−% alcance do seu cheiro'};
 Object.assign(KTX,KTX2);
-const RUNAS={eco:{n:'Eco',d:'20% das notas batem duas vezes, a segunda com 40% da força',c:'cristal'},peso:{n:'Peso',d:'+20% de dano; errar na defesa dói 10% mais',c:'ferro'},muro:{n:'Muralha',d:'Defender sem erro dá escudo de 5% da vida',c:'pedra'},fluxo:{n:'Fluxo',d:'O Solo carrega 25% mais rápido',c:'fibra'},praga:{n:'Praga',d:'Compasso de ataque limpo: 30% de abrir ferida',c:'cogumelo'},alma:{n:'Alma',d:'Compasso sem erro cura 2% da vida',c:'osso'},sede:{n:'Sede',d:'6% do dano vira vida',c:'carne'}};
+const RUNAS={eco:{n:'Eco',d:'20% das notas batem duas vezes, a segunda com 40% da força',c:'cristal'},peso:{n:'Peso',d:'+20% de dano; errar na defesa dói 10% mais',c:'ferro'},muro:{n:'Muralha',d:'Defender sem erro dá escudo de 5% da vida',c:'pedra'},fluxo:{n:'Fluxo',d:'Os poderes carregam 25% mais rápido',c:'fibra'},praga:{n:'Praga',d:'Compasso de ataque limpo: 30% de abrir ferida',c:'cogumelo'},alma:{n:'Alma',d:'Compasso sem erro cura 2% da vida',c:'osso'},sede:{n:'Sede',d:'6% do dano vira vida',c:'carne'}};
 /* ---------- monstros que faltavam na natureza: formas adultas e novas caras ---------- */
 const NOVAS={
  fagulim:{n:'Cão de Brasa',r:0,b:[3,7],h:24,m:[.8,1.05,.85,1.3,.9],el:'F',bh:'bando',v:'osso',bpm:84,mo:'menor',mel:'0.4 2.4 4.4 2.4|4.4 2.4 0.8',d:'O couro abriu e o fogo ficou. Caça em círculo.'},

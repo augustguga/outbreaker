@@ -1,0 +1,10 @@
+'use strict';
+/* ================= FALA: a caixa de conversa, com retrato vivo, e os rostos de quem anda na estrada ================= */
+for(const k of['v0','v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13'])for(const c of[0,1]){const b={v0:'n4',v1:'n1',v2:'n6',v3:'n7',v4:'n9',v5:'n5',v6:'n3',v8:'n8',v9:'g2',v10:'d3',v11:'d1',v12:'g0',v13:'g3'}[k];CHR['$'+k+c]={...CHR[b],n:'',hs:1.18,lk:1.06,base:b}}
+function falaUI(o){UI.fo=o;UI.open=='fala'?UI.p_fala($('#panel')):UI.show('fala')}
+UI.act.fa=i=>{const f=UI.fo&&UI.fo.ops[+i];if(f)f[1]()};
+UI.p_fala=function(e){const o=this.fo;if(!o)return this.close();const q=o.q,nv=null;e.className='small fala';this.frame(e,o.tit||q.n,`<div class="cvs"><div class="ret">${q?'<canvas width="300" height="330"></canvas>':''}${q&&!o.tit?`<small>${q.of}</small>${nv?`<span class="afe" data-tip="${nv[0]}|Muda com o que você faz por essa pessoa, e com o que contam de você.">${[1,2,3,4,5].map(i=>`<i class="${i<=nv[1]?'y':''}"></i>`).join('')}</span>`:''}`:''}</div><div class="fl"><p>${esc(o.t)}</p>${o.p?`<p class="dim">${esc(o.p)}</p>`:''}<div class="ops">${o.ops.map((f,i)=>`<button data-a="fa|${i}" class="${f[2]||''}" ${f[3]?'disabled':''}>${esc(f[0])}</button>`).join('')}</div></div></div>`);
+ clearInterval(this.iv3);const c=e.querySelector('.ret canvas');if(!c||!q)return;const f=folhaG(q.k,'g'),t0=performance.now(),dr=()=>{if(!c.isConnected)return clearInterval(this.iv3);if(!f.ok)return;const t=(performance.now()-t0)/1000,fl=!o.mudo&&t*28<o.t.length,n=0?'dchora'+Math.floor(t*1.3)%2:fl?'dfala'+Math.floor(t*5)%2:'didle'+Math.floor(t*2)%4,r=f.ix[n]||f.ix.didle0,x=c.getContext('2d'),z=4.4;x.imageSmoothingEnabled=false;x.clearRect(0,0,300,330);x.drawImage(f.im,r[0],r[1],r[2],r[3],150-r[4]*z,12+(f.ix.didle0[5]-r[5])*z,r[2]*z,r[3]*z)};dr();this.iv3=setInterval(dr,90)};
+{const f=faceIn;faceIn=(e,k,i,h)=>k&&k[0]=='$'?f(e,'#'+k,i,h):f(e,k,i,h);const g=folhaG;folhaG=(k,i)=>g(k[1]=='$'?k.slice(1):k,i)}
+/* nao ha casas para entrar: quem ainda pergunta recebe 'nao' */
+const naCasa=()=>-1,camV=()=>null,casaNome=()=>'',CAS0=-1e6;function saiCasa(){}

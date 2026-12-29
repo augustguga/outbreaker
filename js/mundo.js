@@ -1,9 +1,9 @@
 'use strict';
-/* ================= DESAFIOS MUSICAIS DO MUNDO e a estrada ate a cidade. Tudo sai da semente do mundo ================= */
+/* ================= DESAFIOS MUSICAIS DO MUNDO e a estrada velha ate o Portao. Tudo sai da semente do mundo ================= */
 Object.assign(OBJ,{110:{s:1,mudo:1,n:'Fachada'},111:{s:1,cid:1,n:'Porta'},117:{s:1,cid:1,n:'Fonte',l:[96,'#8fd8ff']},118:{s:1,mudo:1,n:'Árvore da praça'},119:{s:1,mudo:1,n:'Lampião da rua',l:[112,'#ffc06a']},
 120:{s:1,des:1,n:'Flor-sino',l:[34,'#c9a0ff']},121:{s:1,des:1,n:'Pedra ressonante',l:[36,'#8fd8ff']},122:{s:1,des:1,n:'Totem de Vésper',l:[70,'#ffd89a']},123:{s:1,des:1,n:'Porta cantante',l:[70,'#ffd89a']},124:{s:1,w:1,mudo:1,n:'Muralha antiga'}});
 Object.assign(SP,{72:[['v_berry2'],[27]],118:[['oak'],[58]],119:[['o_lamp'],[44]]});LY[119]=-34;LY[117]=-14;LY[122]=-26;LY[123]=-16;
-const CIDW=26,CIDH=18;
+const CIDW=8,CIDH=7; // a ruina onde fica o Portao
 /* cidade e desafios nunca nascem em cima do que o jogador ja construiu: vel guarda os pedacos do mundo ja mexidos */
 function fundaMundo(m){const lim=()=>{W.vs=new Set(m.vel||[]);W.dc=new Map();W.ch.clear()};if(!Array.isArray(m.vel))m.vel=Object.keys(W.edits).filter(k=>/^-?\d+,-?\d+$/.test(k));lim();
  if(!m.cid){const a0=hash2(3,9,W.seed)*TAU;let b=null;for(let q=0;q<48&&!b;q++){const a=a0+q*TAU/12+(q/12|0)*.26,r=96+(q/12|0)*26,x=Math.round(Math.cos(a)*r),y=Math.round(Math.sin(a)*r);let ok=W.biome(x,y)!=5;for(let j=-2;ok&&j<=2;j++)for(let i=-2;i<=2;i++)if(W.vs.has(((x>>4)+i)+','+((y>>4)+j)))ok=false;for(let j=-1;ok&&j<=1;j++)for(let i=-1;i<=1;i++){const e=W.entrance(Math.floor(x/RC)+i,Math.floor(y/RC)+j);if(Math.abs(e[0]-x)<CIDW+7&&Math.abs(e[1]-y)<CIDH+7)ok=false}if(ok)b=[x,y]}m.cid=b||[Math.round(Math.cos(a0)*230),Math.round(Math.sin(a0)*230)];m.novo=1}
@@ -24,7 +24,7 @@ World.prototype.desTile=function(x,y){const q=this.desafio(Math.floor(x/62),Math
 MELC.dm_calma={n:'Canção de ninar',bpm:58,r:62,m:'maior',mel:['4.4 2.4 0.8','3.4 1.4 0.8'],v:'sino',ch:[0,3]};
 const base0=World.prototype.base,solid0=World.prototype.solid,plague0=World.prototype.plague;
 World.prototype.base=function(x,y){if(this.dc&&!inDun(y)){if(naCid(x,y,1))return cidTile(x,y);if(!this.vs.has((x>>4)+','+(y>>4))&&semCripta(this,x,y,6)){const r=this.ruaEm(x,y);if(r<1.35)return[11,0];if(r<2.5){const d=x*this.rua.ux+y*this.rua.uy;return[1,r>1.7&&Math.round(d)%19==9&&y*this.rua.ux-x*this.rua.uy>curva(d,this.rua.l)?119:0]}}const q=this.desTile(x,y);if(q)return q}return base0.call(this,x,y)};
-World.prototype.solid=function(x,y,who){if(who=='mob'&&naCid(x,y))return true;return solid0.call(this,x,y,who)};
+World.prototype.solid=function(x,y,who){return solid0.call(this,x,y,who)};
 World.prototype.plague=function(c,cx,cy){const p=[];if(!inDun(cy*16))for(let i=0;i<256;i++){const x=cx*16+(i&15),y=cy*16+(i>>4);if(naCid(x,y,1)||c.o[i]>=118)p.push([i,c.g[i],c.o[i]])}plague0.call(this,c,cx,cy);for(const[i,g,o]of p){c.g[i]=g;c.o[i]=o}};
 /* ---------- porta cantante: ouvir duas vezes, repetir de memoria ---------- */
 const FRASE=[['0.4 2.4 4.4 2.4','4.4 2.4 0.8'],['0.4 0.4 3.4 2.4','1.4 2.4 0.8'],['4.4 5.4 4.4 2.4','0.4 2.4 0.8'],['2.4 0.4 2.4 4.4','6.4 4.4 2.8'],['0.8 4.8','5.4 4.4 0.8'],['4.4 4.4 2.4 2.4','1.4 1.4 0.8']];

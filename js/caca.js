@@ -15,7 +15,7 @@ if(typeof module!='undefined')module.exports={SENTIDO,SENTE,sentDe};
 if(typeof document!='undefined'&&typeof furtivoTick=='function'){
 if(PF.caca==null)PF.caca=typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:2;
 /* ---------- quem nao respeita luz comum ----------
-   Criaturas comuns fogem de tocha, lampiao e fogueira. Epicas em plena caçada so param num Refúgio, numa casa ou na cidade. */
+   Criaturas comuns fogem de tocha, lampiao e fogueira. Epicas em plena caçada so param num Refúgio. */
 const epica=q=>!!(BST[q.k]&&BST[q.k].r>=2);
 const refugio=()=>{if(!inDun(P.y>>4)&&LT.some(l=>l[4]==71&&Math.hypot(l[0]-P.x,l[1]-P.y)<86))return true;const c=inDun(P.y>>4)?null:campo();return!!(vale(c)&&c.n>=3&&Math.hypot(c.x-P.x,c.y-P.y)<c.r-10)};
 const seguraDe=q=>q.ev||epica(q)&&q.viu?(P.safe&&!blood()||refugio()):protegido();
@@ -56,7 +56,7 @@ function cacaTick(dt){sentidos(dt);const c=D||R.on||Cut.on?null:quemCaca();if(c)
  const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);cacaTick(dt)}}
 /* ---------- a condição, com nome, motivo e saída ---------- */
 ESTD.garra='...........|.#...#...#.|.#...#...#.|.##..##..##|.##..##..##|..#...#...#|..##..##..#|...#...#...|...#...##..|....#...#..|...........';
-{const e=estados;estados=function(){const L=e(),S=SENTIDO[CAC.s]||SENTIDO.ve,n=CAC.n?CAC.n:CAC.f>.4&&PF.caca?2:0;if(n==2)L.unshift({k:'caca',i:'garra',c:'#ff3a4a',bad:1,n:'Sendo caçado',d:S.v+'. '+(CAC.k=='regente'?'O Rei Quieto':(BST[CAC.k]||{n:'Alguma coisa'}).n)+' vem atrás de você.',r:S.s+(BST[CAC.k]&&(BST[CAC.k].r>=2)?' Tocha e fogueira simples não seguram: só refúgio completo, torre de luz, casa fechada ou cidade.':' Ou corra para uma luz.'),f:clamp(1.2-CAC.d/330,.1,1)});else if(n==1)L.unshift({k:'pista',i:'olho',c:'#ffb45a',bad:1,n:'Alguém segue sua pista',d:S.v+'. Ainda não sabe onde você está.',r:S.s,f:clamp(1.2-CAC.d/240,.1,1)});
+{const e=estados;estados=function(){const L=e(),S=SENTIDO[CAC.s]||SENTIDO.ve,n=CAC.n?CAC.n:CAC.f>.4&&PF.caca?2:0;if(n==2)L.unshift({k:'caca',i:'garra',c:'#ff3a4a',bad:1,n:'Sendo caçado',d:S.v+'. '+(CAC.k=='regente'?'O Rei Quieto':(BST[CAC.k]||{n:'Alguma coisa'}).n)+' vem atrás de você.',r:S.s+(BST[CAC.k]&&(BST[CAC.k].r>=2)?' Tocha e fogueira simples não seguram: só um Refúgio, com cinco peças em volta do fogo.':' Ou corra para uma luz.'),f:clamp(1.2-CAC.d/330,.1,1)});else if(n==1)L.unshift({k:'pista',i:'olho',c:'#ffb45a',bad:1,n:'Alguém segue sua pista',d:S.v+'. Ainda não sabe onde você está.',r:S.s,f:clamp(1.2-CAC.d/240,.1,1)});
   if(P.fol0>tick)L.push({k:'manto',i:'folh',c:'#8fd06a',n:'Manto de folhas',d:'Parado, você some. Andando, só veem de perto. O cheiro também fica fraco.',r:'Correr arranca as folhas.',s:P.fol0-tick,f:clamp((P.fol0-tick)/150,0,1)});return L}}
 /* ---------- O Velador: acha cabeças cansadas ---------- */
 EVS.velador={n:2,l:3,d:70,p:.8,nome:'O Velador',c:'#d0a0ff',r:'Ele não vê e não ouve: procura cabeças cansadas. Deixe a lucidez acima de 50 com luz, tônico ou música, e ele passa reto.'};

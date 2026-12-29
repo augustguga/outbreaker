@@ -1,22 +1,11 @@
 'use strict';
-/* ================= CIDADE PINTADA: casas, portais, muro, calcamento e objetos (assets/cidade.webp, feito por ferramentas/cidade/atlas.py) =================
+/* ================= PORTAO PINTADO, muro, calcamento e objetos (assets/cidade.webp, feito por ferramentas/cidade/atlas.py) =================
    Mesma base, mesma porta e mesma colisao dos desenhos antigos. Enquanto a imagem nao chega, ou se faltar, vale o desenho de codigo.
    O que se mexe (agua, brilho, fumaca, notas) fica em camadas pequenas por cima da arte parada */
-/* casa: [peca, px da tela onde a parede comeca, largura da parede, largura total, altura total, espelha] nas medidas da peca */
-const FACH={cura:['cura',32,531],ofi:['ofi',34,455],merc:['merc',34,455],pous:['pous',34,455],arena:['arena',26,850],c0:['casa1',33,443],c1:['casa2c',34,455],c2:['casa1a',33,443],c3:['casa2v',34,455],c4:['casa1r',33,443,1],c5:['casa2',34,455,1]};
-if(typeof module!='undefined')module.exports={FACH};
 if(typeof document!='undefined'){
 Object.assign(OBJ,{171:{s:1,mudo:1,n:'Vaso de flores'},172:{s:1,mudo:1,n:'Carroça'},173:{s:1,mudo:1,n:'Caixas'}});
 const liga2=()=>{const im=IMG.cidade;for(const k in ATC)ATLAS['k_'+k]=[...ATC[k],im];Object.assign(SP,{119:[['k_poste'],[52]],43:[['k_poco'],[40]],59:[['k_banco'],[21]],66:[['k_barril'],[20]],171:[['k_vaso'],[19]],172:[['k_carroca'],[24]],173:[['k_caixas'],[23]]});LY[119]=-41;if(IMG.cidadeP)IMG.cidadeP();A.c.clear();if(W)W.ch.forEach(c=>c.suja=1)};
 {const a=new Image(),b=new Image();a.onload=()=>{IMG.cidade=a;liga2()};b.onload=()=>{IMG.calc=b;if(W)W.ch.forEach(c=>c.suja=1)};a.src='assets/cidade.webp?'+VERS;b.src='assets/calcada.webp?'+VERS}
-/* objetos nos vaos entre as casas, onde ninguem passa */
-const VAOS={'-8,-6':171,'-7,-6':173,'6,-6':171,'7,-6':66,'14,-6':172,'-15,-6':171,'-17,11':171,'17,11':171,'-7,11':173,'6,11':66};
-{const ct=cidTile;cidTile=function(x,y){const r=ct(x,y);if(r[1])return r;const c=cidDe(),o=VAOS[(x-c[0])+','+(y-c[1])];return o?[r[0],o]:r}}
-/* ---------- casas ---------- */
-{const f0=fachada;fachada=function(k,w,s){const F=FACH[k];if(!F||!ATLAS.k_arena)return f0(k,w,s);const key='fp'+k+Math.round(s*4),h0=A.c.get(key);if(h0)return h0;const L=w*16,[n,x0,lw,fl]=F,a=ATLAS['k_'+n],e=L/lw,W2=a[2]*e,H2=a[3]*e,H=Math.ceil(H2+7),c=mk((L+16)*s,H*s),x=c.getContext('2d');x.scale(s,s);x.imageSmoothingQuality='high';
-  // sombra de contato assada no chao, em volta da parede
-  const g=x.createLinearGradient(0,H-9,0,H);g.addColorStop(0,'rgba(8,4,18,.5)');g.addColorStop(1,'rgba(8,4,18,0)');x.fillStyle=g;x.beginPath();x.moveTo(6,H-9);x.lineTo(L+10,H-9);x.lineTo(L+15,H);x.lineTo(1,H);x.fill();
-  if(fl){x.translate(L+16,0);x.scale(-1,1)}x.drawImage(IMG.cidade,a[0],a[1],a[2],a[3],8-x0*e,H-4-H2,W2,H2);c.L=L+16;c.H0=H;A.c.set(key,c);return c}}
 /* ---------- pecas soltas ---------- */
 const pinta2=(x,n,X,Y,larg)=>{const a=ATLAS['k_'+n],h=larg*a[3]/a[2],im=A.px('k_'+n,h*SC*cam.z);x.drawImage(im,X-larg/2,Y-h,larg,h);return h},brilha=(x,c,X,Y,rx,ry,al)=>{if(al<=0)return;x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,al);x.drawImage(A.glow(c),X-rx,Y-ry,rx*2,ry*2);x.globalAlpha=1;x.globalCompositeOperation='source-over'},
  chao2=(x,X,Y,r)=>{x.globalAlpha=.5;x.drawImage(A.glow('#07030f'),X-r,Y-r*.26,r*2,r*.52);x.globalAlpha=1},
