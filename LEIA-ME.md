@@ -16,7 +16,7 @@ Sobrevivência e terror em mundo aberto. Você se esconde dos monstros e os venc
 O mundo foi calado e os monstros ficaram com o silêncio. Eles veem, ouvem e farejam.
 - Noite: sem luz, o escuro ataca. A tocha (F) segura os monstros na beirada por alguns segundos, mas mostra onde você está. Na luz da fogueira eles não entram.
 - Esconder: Shift agacha. No mato, parado e agachado, você quase some. Shift + Espaço prende o ar. O olho no pé da tela mostra o quanto você aparece; as ondas ao lado, o quanto se ouve.
-- Enganar: R joga pedra onde o mouse aponta e o barulho chama quem ouvir. Isca de carne atrai quem tem fome, caixinha de música toca sozinha, fumaça corta a visão, estrepe prende por 6 segundos.
+- Enganar: R joga pedra onde o mouse aponta e o barulho chama quem ouvir. Isca de carne atrai quem tem fome, caixinha de música toca sozinha, fumaça corta a visão, estaca prende por 6 segundos.
 - Esconderijo: Z entra em toco, tronco oco, barril ou camuflagem (você constrói). Quem viu você entrar vem tirar. O ar acaba em 16 segundos.
 - Fuga: solte carne com o monstro perto e ele para para comer. Coração batendo e seta laranja querem dizer que alguém quase viu você.
 - Sustos: no escuro o medo cresce, e às vezes algo aparece. Na engrenagem dá para escolher Desligados, Leves (sem rostos) ou Completos.
@@ -24,30 +24,38 @@ O mundo foi calado e os monstros ficaram com o silêncio. Eles veem, ouvem e far
 - Ferida: defender mal pode abrir uma ferida. O cheiro de sangue atrai. Bandagem, fogueira ou flor-sino fecham.
 
 ## Batalha
-Cada monstro tem uma melodia, e ela não para até alguém cair. ATAQUE: cada nota certa fere. DEFENDA: cada nota perdida dói. FÚRIA: a defesa mais difícil. As notas certas enchem a barra de Solo. O monstro acelera quando está ferido, e a música dele muda.
-- Solos (V): até quatro equipados, com vagas nos níveis 1, 4, 8 e 12. Em luta, 5 a 8 escolhem qual sai. Chefes soltam Solos com a chance escrita no Caderno; cópias viram fusão ou essência.
+Cada monstro tem uma melodia, e ela não para até alguém cair. ATAQUE: cada nota certa fere. DEFENDA: cada nota perdida dói. FÚRIA: a defesa mais difícil. As notas certas carregam a fila de poderes. O monstro acelera quando está ferido, e a música dele muda.
+- Poderes (V): até três em fila (vagas nos níveis 1, 3 e 6). Você toca a música do monstro; cada compasso bem tocado carrega o próximo poder, que sai sozinho. Leve carrega em 4 compassos, médio em 8, pesado em 12. A ordem faz combinações: veneno e fogo explodem, gelo e golpe puro estilhaçam.
 - Chefes: cada um tem uma regra musical própria, avisada um compasso antes.
 - Guarda: a barra cinza. Quebrada, abre três ataques com 25% a mais.
 1 a 4 usam itens, Esc foge (e leva um golpe).
 Em banda, quem está perto entra na mesma música, cada um no seu instrumento. Todos com 65% ou mais no mesmo compasso de ataque fazem Sintonia, com dano extra. Dois instrumentos diferentes com 85% na mesma defesa fazem Contraponto: dois ataques com 20% a mais.
-Quem cai tem 26 segundos. Um colega aperta R e acerta 70% do próximo compasso para levantar. Custa Solo, um golpe e muito barulho.
+Quem cai tem 26 segundos. Um colega aperta R e acerta 70% do próximo compasso para levantar. Custa carga, um golpe e muito barulho.
 Elementos: Brasa vence Praga, Praga vence Maré, Maré vence Brasa, Trovão vence Maré, Sombra e Luz se machucam.
 
 ## Fogueira
-Tocar à noite, sentado na fogueira, dá um bônus que vale até o fim do dia seguinte. Com 2, 3 ou 4 pessoas na roda o bônus vale 1,4, 1,7 e 1,9 vez.
+Não há cidade nem casa. O acampamento é a sua fogueira e o que você põe em volta dela.
+- **Melodia vira poder:** encarou um monstro, já pode treinar; venceu, capturou a melodia; tocou inteira na fogueira com 70% ou mais, ela entra no repertório e vira poder. Treinar de novo sobe até o nível 5. O treino nunca atrai monstros.
+- **Peças (B):** Panela de pedra, Saco de dormir, Bigorna de campo e Baú viajam com você. Fogueira, Bancos, Estacas e Palco ficam. Três peças fazem um Acampamento (dormir sem emboscada); cinco, um Refúgio.
+- **O que fica para trás:** em 1 dia vira brasa, em 3 o mato cobre, em 6 é ruína. Antes disso, reacender custa 3 madeiras.
+- **Visitas:** no máximo uma por noite, com o fogo aceso. Primeiro um som, depois você decide: receber ou apagar o fogo. Mercador, luthier, ferreira, bardo, gente ferida, moradores de cada bioma e quem só finge ser gente.
+- **Luthier:** guitarras, violões, ukuleles e baterias com timbre e pintura próprios.
+- **Caravana:** com um Palco montado, às vezes ela para e pede três músicas.
+- **Canções:** tocadas à noite viram bênção para o dia seguinte. Com 2, 3 ou 4 na roda valem 1,4, 1,7 e 1,9 vez.
+- Três músicas inteiras no mesmo fogo limpam a terra doente em volta, e isso não volta atrás.
 
 ## Eventos
 Aparecem de surpresa, com a regra na tela: Wendigo, O Cego, O Sopro, Procissão, Névoa, Horda, Alguém toca ao longe, O Regente, Chuva Negra, Caixa caída e Eclipse. Além deles, a Noite Muda e a Lua de Sangue. As regras ficam no Caderno (N).
 
 ## Mundo
-- A cidade (o nome é sorteado): siga a estrada de pedra. Cura, mercado, pousada, luthier, mural com três trabalhos por dia e a Madre Aldara, que conta qual evento vem à noite. Depois da primeira visita, a carroça do mapa (M) leva você por 15 moedas.
+- Outros acampamentos aparecem pelo mapa: uns com gente viva (mercado, mural com três trabalhos por dia, abrigo), outros vazios, com saque e perigo.
 - Portas cantantes: ouça dois compassos e repita de memória. Círculos de pedras: o totem mostra a ordem. Flores-sino: pedem música calma, uma vez por dia.
 
 ## Criptas, relíquias e o fim
 - Guardas fazem ronda entre as salas e dão alarme. O selo do chefe pede uma frase, uma frase de memória ou duas cordas afinadas antes.
 - Em banda, escolha um papel (O): Escudo, Batedor, Voz ou Alento.
 - Cada chefe entrega uma relíquia nova, até cinco. Todas servem fora dali: tocha que não apaga, passos mudos, andar sobre a água, selos mais fáceis, feridas que fecham.
-- O Portão de Vésper, na praça da cidade, abre com os cinco cristais (veja As cinco casas). Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
+- O Portão de Vésper, nas ruínas no fim da estrada de pedra, abre com os cinco cristais (veja As cinco casas). Do outro lado o fogo não acende, e quando ela para de cantar, ninguém pode se mexer. No fim há um trono e uma escolha que muda o mundo.
 
 ## As cinco casas
 
@@ -72,12 +80,22 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 ## Versão 25: a caçada
 - História nova: Vésper dorme no fundo do mundo e tudo adoeceu. Ulric Stein ensina bardos novatos. Abertura em 8 cenas com trilha própria (`ferramentas/musica/abertura.py`).
 - Quatro sentidos: cada criatura acha você por audição, faro, mente ou visão. O Caderno (N) diz qual e como despistar. Dados em `js/caca.js`.
-- Luz segura as criaturas comuns. As épicas, quando estão caçando, só param em refúgio completo, torre de luz, casa fechada ou cidade.
+- Luz segura as criaturas comuns. As épicas, quando estão caçando, só param num Refúgio (cinco peças em volta do fogo).
 - "Sendo caçado" aparece nas condições, com coração, bordas da tela e som abafado. Regulável nos Ajustes.
 - Z esconde na moita e mergulha na água (com ar contado). Manto de folhas: 6 fibras.
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v37
+- Saíram a cidade, as casas e a construção. História, abertura, Ulric Stein, monstros, lutas, as cinco casas de portal e os finais são os mesmos.
+- Entrou o acampamento: peças que viajam, treino, abandono em três estágios, visitas da noite, luthier, Caravana e outros acampamentos.
+- Os Solos viraram poderes: 68 melodias de monstro mais as de classe e de chefe, em fila de até três, com sete combinações. Só um poder de chefe por vez.
+- Versões raras e malditas dos monstros: mais fortes, com melodia melhor. A chance cresce a cada monstro comum.
+- As seis classes têm 30% a mais nos próprios elementos e um benefício no acampamento.
+- 19 instrumentos do luthier, com som calculado no navegador.
+- Saves antigos: solos mantêm o nível, monstros já dominados viram poder, peças de construção voltam como material. O que já estava construído fica de pé.
+- Arquivos: `js/regras.js` (contas, testadas por `testes/regras.js`), `js/poder.js`, `js/acampa.js`, `js/encontros.js`, `js/timbres.js`, `js/caravana.js`, `js/fala.js`, `estrada.css`. Saíram `povo.js`, `vila.js` e `taverna.js`.
 
 ## O que mudou na v36
 
@@ -162,7 +180,7 @@ Menos coisas repetidas (`js/junta.js` converte os saves antigos sem perder nada)
 
 ## Teclas
 WASD anda, Shift agacha, F tocha, R pedra, E interage e embosca, Z se esconde ou mergulha, Espaço pula, Q corre de susto, J pulso, 1 a 9 barra rápida, X pega peças de volta,
-I mochila, C criar, B construir, G personagem, K habilidades, V Solos, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
+I mochila, C criar, B acampamento, G personagem, K habilidades, V repertório, N caderno, L lições, U canções, M mapa, O banda, H ajuda, vírgula ou a engrenagem abrem os ajustes.
 
 ## Trilha sonora
 A trilha é original. As músicas do mundo são gravadas pelos programas de `ferramentas/musica`; as das lutas são tocadas na hora. Quatro estilos: rock (perseguição e combate, com orquestra nos chefes), horror (noite, criptas, praga), medieval (vila, cidade, campos) e lo-fi (fogueira, neve, cogumelos). Cada tema é uma linha de `musicas/lista.js`; `est` escolhe o estilo. Os arranjos ficam em `js/estilos.js`; a orquestra dos chefes e os quatro temas de vitória, em `js/epico.js`. Os instrumentos são sintetizados ao abrir o jogo (`js/dsp.js` e `js/banco.js`), sem gravação de ninguém. Os grunhidos vêm do mesmo lugar e têm posição: com fone, dá para ouvir quem está atrás. No ajuste de nitidez Leve o jogo usa sons mais simples.
