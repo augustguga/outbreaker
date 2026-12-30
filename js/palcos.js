@@ -8,7 +8,7 @@ for(const k in SHOW){const S=SHOW[k];BST[k]={n:S.n,r:2,casa:S.casa?1:0,b:S.b,sho
  for(const p in S.canc){const C=S.canc[p];MELC[k+'_'+p]={n:S.peca,bpm:S.bpm,r:S.r+(C.tom||0),m:C.esc||S.m,mel:C.m,ch:C.ch,v:'sopro'}}
  MELC[k]={...MELC[k+'_verso'],get bpm(){return S.bpm*balancoS(S,(R.bi||0)+(D?D.i0||0:0),D&&D.tr)}}}
 /* cenario de cada lugar: [arquivo, onde comeca o chao, cores do ar] */
-const CEN={floresta:[.7,['#a8c8ff','#6a5a9a']],pantano:[.655,['#d8e07a','#5a7a2a']],ossario:[.64,['#ffe0a0','#b07ae0']],neve:[.6,['#ffffff','#a8d0ff']],carmesim:[.665,['#ff7a6a','#a01830']],fungos:[.65,['#7affe0','#c07aff']],cripta:[.635,['#ffb060','#8a7aa8']],cortume:[.62,['#ffb08a','#d8301a']],espiral:[.73,['#ff5a7a','#5affd8']],orgao:[.645,['#5affd8','#ffb060']],barriga:[.655,['#d8e07a','#ff7a5a']],sotao:[.655,['#ffb04a','#ff6a3a']]},IMF={};
+const CEN={floresta:[.636,['#a8c8ff','#6a5a9a']],pantano:[.729,['#d8e07a','#5a7a2a']],ossario:[.618,['#ffe0a0','#b07ae0']],neve:[.682,['#ffffff','#a8d0ff']],carmesim:[.609,['#ff7a6a','#a01830']],fungos:[.664,['#7affe0','#c07aff']],cripta:[.682,['#ffb060','#8a7aa8']],cortume:[.627,['#ffb08a','#d8301a']],espiral:[.73,['#ff5a7a','#5affd8']],orgao:[.719,['#5affd8','#ffb060']],barriga:[.636,['#d8e07a','#ff7a5a']],sotao:[.646,['#ffb04a','#ff6a3a']]},IMF={};
 const fundoIm=k=>IMF[k]||(IMF[k]=Object.assign(new Image(),{src:'assets/fundos/'+k+'.webp?'+VERS}));
 const cenaDe=()=>{if(D&&D.m.dread)return'orgao';if(D&&D.m.cova=='goela')return'barriga';const S=meu();if(S)return S.fundo;if(naVesp())return'espiral';if(inDun(P.y>>4))return'cripta';return['floresta','floresta','pantano','ossario','neve',W.evil=='cor'?'fungos':'carmesim','fungos','ossario','floresta','fungos'][W.biome(P.x>>4,P.y>>4)]||'floresta'};
 const noPalco=()=>!!D;
