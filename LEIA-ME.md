@@ -87,6 +87,17 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v38 (repaginação gráfica)
+
+Só a pintura mudou. Regras, história, colisões, saves e salas de dupla são os mesmos da v37.
+
+- **Onze cenários de luta novos**, pintados no Magnific: floresta, pântano, ossário, neve, terra de carne, fungos, cripta, curtume, órgão, barriga e sótão. O do HYPNOGOAT continua o de antes, de propósito.
+- **Caravana:** o show acontece numa clareira pintada, com carroças, lanternas e tablado. As três carroças do mapa também são novas.
+- **Acampamento:** fogueira, brasas, panela, saco de dormir, bigorna, baú, banco, estacas, palco, lampião, mural e ruína. Os acampamentos de sobreviventes ganharam barracas (não bloqueiam o caminho).
+- **Itens:** 61 dos 106 ícones são novos, e aço, faca, saco de dormir, óleo e folhas deixaram de ser desenho de código.
+- **Luthier:** cada um dos 19 instrumentos tem pintura própria na vitrine.
+- Folhas originais, recorte e montagem em `ferramentas/repagina` (`python3 montar.py`). Peças em `assets/acampamento.webp`, instrumentos em `assets/ui/instrumentos.webp`, ligação em `js/repagina.js`.
+
 ## O que mudou na v37
 - Saíram a cidade, as casas e a construção. História, abertura, Ulric Stein, monstros, lutas, as cinco casas de portal e os finais são os mesmos.
 - Entrou o acampamento: peças que viajam, treino, abandono em três estágios, visitas da noite, luthier, Caravana e outros acampamentos.
