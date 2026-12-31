@@ -9,7 +9,7 @@ button.mal{background:linear-gradient(#c8402e,#8a1c18);box-shadow:inset 0 2px 0 
 :focus-visible{outline:3px solid #ffe09a}input:not([type=range]):not([type=checkbox]),select{background:#1a0d07;border:2px solid #0e0603;border-radius:4px;box-shadow:inset 0 3px 6px #000a,0 1px 0 #8a5c34;color:var(--bone)}input::placeholder{color:#a08466}
 kbd{font-family:inherit}.chip{background:#1a0d07;border-radius:4px}.meter{border-radius:4px;background:#1a0d07}
 /* janelas */
-.card,#panel,#panel.small,#panel.side{border:28px solid transparent;border-image:url(assets/ui/moldura.png) 44 / 44px / 0 round;border-radius:0;background:linear-gradient(#2c190fd0,#1e100ae0),url(assets/ui/tabua.webp);background-clip:border-box;background-origin:padding-box;padding:0;box-shadow:0 26px 60px #000b}
+.card,#panel,#panel.small,#panel.side{border:33px solid transparent;border-image:url(assets/ui/moldura.webp) 61 / 34px / 0 round;border-radius:0;background:linear-gradient(#2c190fd0,#1e100ae0),url(assets/ui/tabua.webp),linear-gradient(#0d0606,#0d0606);background-clip:padding-box,padding-box,border-box;background-origin:padding-box;padding:0;box-shadow:0 26px 60px #000b}
 #panel{box-shadow:0 0 0 100vmax #0c0506b8,0 26px 60px #000}#panel.side{box-shadow:0 20px 50px #000b}body:has(#panel:not([hidden]):not(.side)) #eng{display:none}
 #mp{border-radius:4px;background:radial-gradient(ellipse at 50% 50%,#d8bc8a,#b8935c 60%,#7a5630)!important;box-shadow:inset 0 0 0 3px #4a2c14}
 #panel::before,#panel::after{display:none}.card{padding:12px 16px}#panel{width:min(1240px,97vw);height:min(760px,95vh)}#panel.small{height:fit-content;max-height:94vh}
@@ -59,7 +59,7 @@ kbd{font-family:inherit}.chip{background:#1a0d07;border-radius:4px}.meter{border
 /* sala de prova */
 .prova #hudui,.prova #screen,.prova #evt,.prova #tim,.prova #toasts:empty{display:none!important}
 #pv{position:fixed;inset:0;z-index:20;pointer-events:none;color:#f8e8c8;font:20px/1.25 "Jersey 15",monospace}#pv[hidden]{display:none}#pv>*{pointer-events:auto}
-#pv .mad{border:28px solid transparent;border-image:url(assets/ui/moldura.png) 44 / 44px / 0 round;background:url(assets/ui/tabua.webp) #4a2d1b;background-origin:padding-box;background-clip:border-box;filter:drop-shadow(0 14px 30px #000c)}
+#pv .mad{border:33px solid transparent;border-image:url(assets/ui/moldura.webp) 61 / 34px / 0 round;background:url(assets/ui/tabua.webp) #4a2d1b;background-origin:padding-box;background-clip:padding-box;filter:drop-shadow(0 14px 30px #000c)}
 #pv h1,#pv h2{font-weight:400;font-family:"Jersey 10",monospace;margin:0;color:#ffe2a0;text-shadow:0 3px 0 #1c0d06;line-height:1}#pv h1{font-size:46px}#pv h2{font-size:32px}#pv p{margin:6px 0;color:#f0d8b4;text-shadow:0 2px 0 #1c0d06}#pv b{font-weight:400;color:#ffe2a0}
 #pv button{font:inherit;color:#f8e8c8;background:#2c180dee;border:3px solid #17090488;box-shadow:inset 0 2px 0 #7a4e2c,inset 0 -3px 0 #170904;padding:8px 12px;cursor:pointer;border-radius:3px;text-shadow:0 2px 0 #170904}#pv button:hover{background:#45281a}#pv button:focus-visible{outline:3px solid #ffd87a;outline-offset:2px}#pv button.on{background:#7a4420;box-shadow:inset 0 2px 0 #d89a50,inset 0 -3px 0 #3a1c0a;color:#fff4d8}#pv button:disabled{opacity:.45;cursor:default}
 #pv button.ouro{background:#b0701c;box-shadow:inset 0 3px 0 #ffd070,inset 0 -4px 0 #6a3a08;color:#fff8e0;font-size:24px}#pv button.ouro:hover:not(:disabled){background:#c98426}

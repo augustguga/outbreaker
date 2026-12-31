@@ -87,6 +87,30 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v40 (ouvido novo e "Ensinar meu instrumento")
+
+- **Ouvido novo** (`js/ouvido.js`): acha o toque pela mudança do som em cada faixa, não pelo volume. Nota certa confirmada em cerca de 40 ms (eram 88) e acorde em 90 ms (eram 196), medido com violões simulados. Notas rápidas deixaram de se perder.
+- **Fila própria de áudio** (`js/gravador.js`): o som do instrumento é gravado fora do desenho. Se a tela engasga, nenhuma nota se perde.
+- **Ensinar meu instrumento** (`js/escuta.js`, tecla P): vale para microfone, cabo e USB. Uma corda por vez (ou uma peça por vez na bateria), com dica na tela quando algo não vai bem. Guarda afinação, volume e timbre, um perfil por instrumento e por jeito de ligar.
+- **Achar sozinho:** abre todas as entradas e fica com a que melhor ouviu você tocar.
+- **Violão desafinado:** o jogo aprende a diferença (até quase dois semitons) e se ajusta.
+- **Avisos:** entrada muda, fone Bluetooth e supressão de ruído cortando as notas.
+- **Pista no tempo do som:** agora desconta todo o atraso da saída, não só metade.
+- Testes: `node testes/ouvido.js` (violões simulados em `testes/violao.js`).
+
+## O que mudou na v39 (repaginação gráfica, segunda rodada)
+
+Só a pintura mudou, como na v38.
+
+- **Criptas:** piso de laje com ossos e runas, paredes com caveiras em nichos e correntes.
+- **Casas dos donos:** tubos de órgão (DIRGEPIPE), garganta com dentes (ECHOMAW), couros pendurados (DRUMHIDE) e madeira com cera (CARNIPTERA). A do HYPNOGOAT continua como era.
+- **Mapa:** 33 enfeites novos espalhados pelas regiões (caveiras, corvos, cruzes, gelo, olhos, tentáculos). Nenhum bloqueia o caminho.
+- **Móveis:** bancadas, baú trancado, cofre, espantalho, porta de ferro, mesa, estante, canteiro, alquimia, oficina e torre deixaram de ser desenho de código.
+- **Ícones:** mais 26, incluindo a vara de pesca. Os 20 que sobraram ficaram por serem melhores que os novos ou por não terem versão nova.
+- **Janelas:** moldura entalhada com caveiras e tábua nova.
+- O chão do mapa foi testado e ficou o de antes: os novos repetiam o desenho.
+- Montagem: `ferramentas/repagina/montar.py` e `texturas.py`. Pisos e paredes em `assets/masmorra.webp`.
+
 ## O que mudou na v38 (repaginação gráfica)
 
 Só a pintura mudou. Regras, história, colisões, saves e salas de dupla são os mesmos da v37.
