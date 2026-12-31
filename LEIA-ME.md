@@ -87,6 +87,9 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v41 (música do menu)
+Trilha nova e original no menu: medieval sombrio em dó grave. Um riff de alaúde que rola de três em três (a corda grave anda, duas soltas ficam soando), com violoncelo, contrabaixo, coro de monges, viela, órgão, sino e tambores de couro. Feita por `ferramentas/musica/menu.py`.
+
 ## O que mudou na v40 (ouvido novo e "Ensinar meu instrumento")
 
 - **Ouvido novo** (`js/ouvido.js`): acha o toque pela mudança do som em cada faixa, não pelo volume. Nota certa confirmada em cerca de 40 ms (eram 88) e acorde em 90 ms (eram 196), medido com violões simulados. Notas rápidas deixaram de se perder.
