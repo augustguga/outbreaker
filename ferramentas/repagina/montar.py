@@ -67,7 +67,19 @@ if __name__=='__main__':
     M['seca']=galho(M['seca'])
     # a poca de luz rosa do lampiao nao existe de dia
     M['lampiao']=tira(M['lampiao'],lambda x,y,a:(y>138)&(x>34))
-    im,PM=prateleira(M,1200);im.save(f'{R}/assets/acampamento.webp',quality=92,method=6);print(im.size)
+    # ---- segunda rodada: moveis que eram desenho de codigo e enfeites do chao
+    m1,m2,e1,e2=[[justa(p) for p in pecas(n)] for n in('moveis','moveis2','enfeites','enfeites2')]
+    def solta(p):
+        a,h=hsv(p);q=(h[...,0]>196)&(h[...,0]<242)&(h[...,1]>85);cl=q&(h[...,2]>105);es=q&~cl;a[cl]=0;a[es,:3]=(22,14,28);return justa(Image.fromarray(a.astype(np.uint8),'RGBA'))
+    print('pecas',len(m1),len(m2),len(e1),len(e2))
+    def linha(p): # a linha da vara saiu rosa: vira fio de verdade
+        a,h=hsv(p);q=((h[...,0]>196)|(h[...,0]<3))&(h[...,1]>85)&(h[...,2]>60);a[q]=0;x=np.arange(a.shape[1])[None];y=np.arange(a.shape[0])[:,None]
+        q=(x>=17)&(x<20)&(y>4)&(y<101);a[q]=(214,208,196,255);return justa(tom(Image.fromarray(a.astype(np.uint8),'RGBA'),0,1,1.3))
+    mv={i:solta(p) for i,p in enumerate(m1)};mw={i:(p if i==6 else linha(p) if i==0 else solta(p)) for i,p in enumerate(m2)}
+    M.update({'m26':mv[4],'m50':mv[10],'m51':mv[11],'m53':mv[12],'m55':mv[13],'m56':mv[14],'m58':mv[15],'m62':mv[16],'m64':mv[17],'m65':mv[18],'m68':mw[5],'m69':mw[6],'m70':mw[7],'m71':mw[8]})
+    E1=dict(flor=0,sino=1,samamb=2,cranfungo=3,espinho=4,costela=5,espada=6,cranio=7,ossos=8,roda=9,olho=10,tentac=11,dentes=12,mao=13,gelo=14,junco=16,corvo=18);E2=dict(vela=0,tora=1,pedras=2,luz=3,gelocr=4,arbneve=5,maoesp=6,rocneve=7,ovo=8,olhos=9,coracao=10,florboca=11,chifre=12,cruz=13,urna=14,gaiola=15)
+    M.update({'e_'+k:solta(e1[i]) for k,i in E1.items()});M.update({'e_'+k:solta(e2[i]) for k,i in E2.items()})
+    im,PM=prateleira(M,1600);im.save(f'{R}/assets/acampamento.webp',quality=92,method=6);print(im.size)
     open(f'{R}/js/atlas3.js','w').write("'use strict';\n// feito por ferramentas/repagina/montar.py: [x, y, largura, altura]\nconst ATQ="+json.dumps(PM,separators=(',',':'))+",ATI="+json.dumps(PI,separators=(',',':'))+";\n")
     # ---- icones
     js=open(f'{R}/js/telas.js').read();K=json.loads(re.search(r'const ICN=(\[.*?\])',js).group(1))
@@ -79,9 +91,10 @@ if __name__=='__main__':
      'o54':cp[0],'o59':cp[1],'o57':cp[2],'o61':cp[3],'o23':M['lampiao'],'o24':cp[8],'o52':cp[9],'o191':cp[10],'o27':cp[11],
      'guitarra':gira(INST['g0']),'violao':gira(INST['a0']),'ukulele':gira(INST['u0'])}
     NI['oleo']=tom(it[6],-32,1,1.25);NI['folhas']=ex[3]
+    NI.update({'o20':mv[0],'o21':mv[1],'o22':mv[2],'o26':mv[4],'o50':mv[10],'o51':mv[11],'o53':mv[12],'o55':mv[13],'o56':mv[14],'o58':mv[15],'o62':mv[16],'o64':mv[17],'o65':mv[18],'o68':mw[5],'o69':mw[6],'o70':mw[7],'o71':mw[8],'g7':mw[10],'g11':mw[11],'r1':mw[12],'r2':mw[13],'t:martelo':mw[1],'bandagem':mw[2],'assado':mw[3],'livro':mw[4],'vara':mw[0]})
     # no quadradinho escuro da mochila as pecas de ferro e madeira escura precisam de mais luz
-    for k,v in dict(o54=1.3,o59=1.45,o57=1.55,o61=1.35,o52=1.35,o27=1.4,o191=1.2,prego=1.7,barra_ferro=1.45,carvao=1.3,ferro=1.25,manto=1.35,fumaca=1.25).items(): NI[k]=tom(NI[k],0,.4 if k=='prego' else .9,v)
-    for k in('aco','t:faca','o191','oleo','folhas'):
+    for k,v in dict(o54=1.3,o59=1.45,o57=1.55,o61=1.35,o52=1.35,o27=1.4,o191=1.2,prego=1.7,barra_ferro=1.45,carvao=1.3,ferro=1.25,manto=1.35,fumaca=1.25,o20=1.3,o21=1.25,o22=1.25,o50=1.35,o51=1.35,o53=1.2,o26=1.2,o58=1.4,o64=1.25,o55=1.2,o56=1.25,o62=1.6,o65=1.2,o71=1.5).items(): NI[k]=tom(NI[k],0,.4 if k=='prego' else .9,v)
+    for k in('aco','t:faca','o191','oleo','folhas','vara'):
         if k not in K:K.append(k)
     F=Image.new('RGBA',(1152,96*((len(K)+11)//12)))
     for i,k in enumerate(K):
