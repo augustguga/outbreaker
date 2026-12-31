@@ -43,7 +43,7 @@ window.assaD=function(x,cx0,cy0,w){if(!inDun(cy0*16+8))return;const g0=w.slotAt(
   for(let k=-2;k<3;k++){x.save();x.translate(px+k*a*.34,py);x.rotate(Math.PI/4);const z=k?4:7;x.globalAlpha=.8;x.strokeRect(-z,-z,z*2,z*2);x.fillStyle=k%2?C[2]:C[1];x.fillRect(-z*.45,-z*.45,z*.9,z*.9);x.restore()}x.globalAlpha=.10;x.fillStyle='#000';for(let k=0;k<b*2;k+=1.5)x.fillRect(px-a+2,py-b+k,a*2-4,.5);x.globalAlpha=1}
  else{for(let j=Y0-1;j<Y0+17;j++)for(let i=X0-1;i<X0+17;i++){if(!ch(i,j))continue;const h=hash2(i,j,401),X=i*16,Y=j*16,u=hash2(i,j,402),v=hash2(i,j,403);// laje clara ou escura
    if(h<.3){x.fillStyle=h<.15?'rgba(170,160,200,.09)':'rgba(4,2,10,.22)';x.fillRect(X,Y,16,16)}
-   if(h>.93){// rachadura
+   if(h>.93&&MASM.naturalWidth);else if(h>.93){// rachadura (o piso pintado ja traz as dele)
     x.strokeStyle='rgba(6,3,12,.75)';x.lineWidth=.8;x.beginPath();let a=X+2+u*6,b=Y+2;x.moveTo(a,b);for(let k=0;k<4;k++){a+=(hash2(i+k,j,5)-.35)*7;b+=4;x.lineTo(a,b)}x.stroke()}
    else if(h>.87){// musgo
     for(let k=0;k<7;k++){x.fillStyle=['rgba(70,110,70,.5)','rgba(50,90,74,.5)','rgba(96,130,76,.4)'][k%3];x.beginPath();x.ellipse(X+hash2(i,j+k,6)*15,Y+hash2(i+k,j,7)*15,1+u*2.2,.8+v*1.4,0,0,TAU);x.fill()}}

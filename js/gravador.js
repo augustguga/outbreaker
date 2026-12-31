@@ -1,0 +1,3 @@
+// roda na fila de audio do navegador, longe do desenho: junta o som do instrumento e entrega em blocos com a hora certa
+registerProcessor('gravador',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(256);this.n=0;this.on=1;this.port.onmessage=()=>{this.on=0}}
+ process(I){const c=I[0];if(!this.on)return false;const n=c.length?c[0].length:128;for(let i=0;i<n;i++){let v=0;for(let k=0;k<c.length;k++)v+=c[k][i];this.b[this.n++]=v;if(this.n==256){this.port.postMessage({x:this.b,t:currentTime+(i+1)/sampleRate},[this.b.buffer]);this.b=new Float32Array(256);this.n=0}}return true}});
