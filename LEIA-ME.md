@@ -87,6 +87,10 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v46 (orquestra e coral)
+- Cinco músicas refeitas com orquestra e coral gravados: Terras do Carmesim, perto de uma vizinhança, sendo caçado, Lua de Sangue e uma segunda manhã para a Clareira, que reveza com a antiga, dia sim, dia não.
+- Partituras em `ferramentas/musica/epicas.py`, tocadas por `ferramentas/musica/grande.py`. Créditos dos instrumentos em `musicas/CREDITOS.md`.
+
 ## O que mudou na v45 (a noite de cada bioma)
 - **Noite:** cada bioma tem a sua música de noite, com a melodia do lugar mais grave e sombria. Antes era uma só para todos.
 - **Acampamento:** perto do fogo, a trilha vira um lo-fi bem leve e o ambiente baixa a voz.
