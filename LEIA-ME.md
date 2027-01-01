@@ -87,6 +87,11 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v44 (cada poder com a sua cara)
+- **82 poderes, 82 cenas:** cada um tem cores, desenhos, som e movimento próprios. Nos poderes capturados, o espectro do próprio monstro ataca com você. Antes todos abriam o mesmo eclipse e dividiam sete impactos.
+- **No Repertório (U)**, o poder escolhido aparece em ação num quadrinho.
+- Dano, tempo e combinações não mudaram. Código em `js/magias.js`; para mudar a cara de um poder, altere a linha dele em `MAGIA`. Teste: `node testes/magias.js`.
+
 ## O que mudou na v43 (regiões grandes, clima e memória da terra)
 - **Regiões:** nos mundos criados a partir desta versão, cada bioma é uma terra grande (antes a metade dos trechos tinha até 18 passos; agora passa de 50). Neve fica ao lado da mata fria, o pântano no lado úmido, o deserto no quente, e o Carmesim aparece em manchas. Perto da divisa as terras se misturam. Mundos antigos continuam iguais. Código em `js/regioes.js`, ligado em `js/world.js` (`gen` 3).
 - **Marcos:** cada região tem um, pintado no Magnific, ligado aos vizinhos por trilhas velhas. Ver um marco dá experiência, lucidez e um selo no mapa (`js/marcos.js`).
