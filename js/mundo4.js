@@ -22,9 +22,9 @@ const VARM={
  15:{'*':[.12,['tcruz',26,.8],['testela',28,.5],['telmo',27,.6],['tcapuz',25,.5],['tsarc',21,.45],['tcova',16,.35]]},
  42:{'*':[.7,['toco1',27,.6],['toco2',22,.5],['tora',17,.6]]},43:{'*':[1,['poco',30,1]]},
  63:{'*':[.5,['cri1',40,1],['cri2',24,.7],['cri3',46,.5],['cri4',46,.35],['cri5',46,.6]]}};
-const MUNV=new Map();let MUNW=null;
+const MUNV=new Map();let MUNW='';
 {const v0=window.tomN;
- window.tomN=function(a,i,j,o){const V=VARM[o];if(!V||!a||!ATLAS.w_carv1)return v0?v0(a,i,j,o):a;if(MUNW!=W||MUNV.size>9000){MUNV.clear();MUNW=W}
-  const k=i+','+j+','+o;let r=MUNV.get(k);if(r===undefined){r=null;const L=V[W.biome(i,j)]||V['*'];if(L){let s=L[0];for(let n=1;n<L.length;n++)s+=L[n][2];let q=hash2(i,j,441)*s-L[0];if(q>=0)for(let n=1;n<L.length;n++)if((q-=L[n][2])<0){const t=L[n],g=o==13?1:.88+Math.floor(hash2(i,j,442)*4)*.085;r=['w_'+t[0],t[1]*g,''];break}}MUNV.set(k,r)}
+ window.tomN=function(a,i,j,o){const V=VARM[o];if(!V||!a||!ATLAS.w_carv1)return v0?v0(a,i,j,o):a;const wk=W.seed+'|'+W.gen;if(MUNW!=wk||MUNV.size>9000){MUNV.clear();MUNW=wk}
+  const k=i+','+j+','+o;let r=MUNV.get(k);if(r===undefined){r=null;const L=V[W.bioO(i,j)]||V['*'];if(L){let s=L[0];for(let n=1;n<L.length;n++)s+=L[n][2];let q=hash2(i,j,441)*s-L[0];if(q>=0)for(let n=1;n<L.length;n++)if((q-=L[n][2])<0){const t=L[n],g=o==13?1:.88+Math.floor(hash2(i,j,442)*4)*.085;r=['w_'+t[0],t[1]*g,''];break}}MUNV.set(k,r)}
   return r||(v0?v0(a,i,j,o):a)}}
 {const aL=A.load;A.load=async function(...a){const i=new Image(),p=new Promise(r=>{i.onload=()=>r(1);i.onerror=()=>r(0);i.src='assets/mundo.webp?'+VERS}),[r,ok]=await Promise.all([aL.apply(this,a),p]);if(ok)for(const k in ATW)ATLAS['w_'+k]=[...ATW[k],i];return r}}

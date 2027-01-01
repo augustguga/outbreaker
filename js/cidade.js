@@ -22,7 +22,7 @@ function cidTick(dt,b){}
 function usaCid(x,y,o){}
 function cidDraw(x,o,i,j,t){}
 function usaDes(x,y,o){if(o==120)flor(x,y);if(o==121)pedra(x,y);if(o==122)totem(x,y);if(o==123)porta(x,y)}
-const verboM=f=>f.o>=125&&f.o<=170||f.o>=182&&f.o<=199?VERBV[f.o]:f.gen?'Falar com '+f.gen.n:f.o==120?(florAberta(f.x,f.y)?'Ver a flor-sino':'Tocar para a flor-sino'):f.o==121?'Tocar a pedra':f.o==122?'Ouvir o totem':'Tocar para a porta';
+const verboM=f=>f.o==200?'Ver '+(window.marcoN?marcoN(f.x,f.y):'o marco'):f.o>=125&&f.o<=170||f.o>=182&&f.o<=199?VERBV[f.o]:f.gen?'Falar com '+f.gen.n:f.o==120?(florAberta(f.x,f.y)?'Ver a flor-sino':'Tocar para a flor-sino'):f.o==121?'Tocar a pedra':f.o==122?'Ouvir o totem':'Tocar para a porta';
 function pertoM(){return null}
 function usaM(f){}
 function desenhaGente(ent,x,t){}
