@@ -1,0 +1,5 @@
+// node testes/magias.js: todo poder tem cena propria e nenhuma repete
+const fs=require('fs'),vm=require('vm'),R=__dirname+'/../js/',c={console,Math,clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),module:{}};vm.createContext(c);
+const s=fs.readFileSync(R+'magias.js','utf8');vm.runInContext(s.slice(0,s.indexOf('/* ---------- ferramentas'))+';this.M=MAGIA',c);const D=new Set([...s.matchAll(/^ ?(\w+)\(x,c(?:,n(?:=1)?)?\)\{/gm)].map(q=>q[1]).concat([...s.matchAll(/\},(\w+)\(x,c\)\{MGD_/g)].map(q=>q[1])));
+let ok=0,er=0;const t=(n,v)=>{v?ok++:(er++,console.log('FALHOU',n))},V={},P={};for(const k in c.M){const m=c.M[k];t(k+' tres cores',m.p.length==3&&m.p.every(q=>/^#[0-9a-f]{6}$/.test(q)));for(const d of m.m)t(k+' desenho '+d,D.has(d));const q=m.m.join()+m.g;t(k+' repete '+V[q],!V[q]);V[q]=k;t(k+' mesma cor de '+P[m.p[1]],!P[m.p[1]]||P[m.p[1]]!=k);P[m.p[1]]=k}
+const L=fs.readFileSync(__dirname+'/../js/poderes.js','utf8');for(const m of L.matchAll(/^ (\w+):P_\(/gm))t('falta m_'+m[1],c.M['m_'+m[1]]);console.log(`magias: ${ok} passaram, ${er} falharam, ${Object.keys(c.M).length} poderes`);process.exit(er?1:0);
