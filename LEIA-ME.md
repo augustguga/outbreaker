@@ -87,6 +87,15 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v42 (o mundo variado)
+Só a pintura mudou: colisões, coleta e saves são os mesmos. São 107 sprites novos pintados no Magnific, e cada região tem os seus.
+
+- **Árvores:** carvalhos, castanheiro, tília, bétula e macieira na Clareira; seis pinheiros na Floresta Petrificada; mangue, cipreste e chorão no Pântano; pinheiros congelados e quebrados na Serra Branca; árvores mortas com corvos, gaiolas e ossos no Ossário.
+- **Regiões raras:** cogumelos gigantes na Bioluminescente, cristais na do Deserto, copas douradas e estátuas nos Jardins, árvores de carne e de osso no Carmesim.
+- **Criptas:** seis entradas novas, uma por região. Clareira, Bioluminescente e Deserto de Cristal ficaram com a antiga.
+- **Também:** pedras, veios de cobre e ferro, moitas, lápides, tocos, poço e cristais ressonantes.
+- Escolha das peças em `js/mundo4.js`. Recorte em `ferramentas/repagina/mundo.py`. Folha em `assets/mundo.webp`.
+
 ## O que mudou na v41 (música do menu)
 Trilha nova e original no menu: medieval sombrio em dó grave. Um riff de alaúde que rola de três em três (a corda grave anda, duas soltas ficam soando), com violoncelo, contrabaixo, coro de monges, viela, órgão, sino e tambores de couro. Feita por `ferramentas/musica/menu.py`.
 
