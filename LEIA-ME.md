@@ -87,6 +87,11 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v45 (a noite de cada bioma)
+- **Noite:** cada bioma tem a sua música de noite, com a melodia do lugar mais grave e sombria. Antes era uma só para todos.
+- **Acampamento:** perto do fogo, a trilha vira um lo-fi bem leve e o ambiente baixa a voz.
+- **Pântano dos Sussurros** com a versão nova do dia. **Folhas** ao vento mais suaves, sem o chiado agudo.
+
 ## O que mudou na v44 (cada poder com a sua cara)
 - **82 poderes, 82 cenas:** cada um tem cores, desenhos, som e movimento próprios. Nos poderes capturados, o espectro do próprio monstro ataca com você. Antes todos abriam o mesmo eclipse e dividiam sete impactos.
 - **No Repertório (U)**, o poder escolhido aparece em ação num quadrinho.
