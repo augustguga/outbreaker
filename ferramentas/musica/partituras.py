@@ -48,6 +48,14 @@ def fogueira():
     P.sec(V,ro);P.sec(A,mel('nylon',84,0,.12,mol=.9),ro,bx,bat);P.sec(B,mel('vibra',66,0,.2),ro,bx,bat,vl);P.sec(A,mel('rhodes',74,0,.1),ro,bx,bat,vl,pad('quente',c=57,v=24));P.sec(B,mel('nylon',82,0,.12),mel('oohs',34,0,-.25),ro,bx,bat)
     return P
 @peca
+def acampamento():
+    "perto do fogo, em pe: tecla macia, violao com surdina e quase nenhuma batida. O espaco e da noite"
+    P=Peca('acampamento',8,132,sala=1.3,molhado=.2,semente=41);P.lofi=1;P.bumbos=[]
+    A=Frase(8,'DM9 Bm9 GM9 A9 DM9 F#m7 GM9 GM9','-.2 F#4.2 A4.4|-.2 D5.3 B4.3|-.8|-.2 E4.2 C#5.4|-.2 A4.2 F#5.4|-.2 E5.3 C#5.3|B4.5 -.3|-.8')
+    B=Frase(8,'Em9 A9 F#m7 Bm9 GM9 A9 DM9 DM9','-.2 G4.2 B4.4|-.4 E5.4|-.2 C#5.3 A4.3|B4.5 -.3|-.2 B4.2 D5.4|E5.3 C#5.5|A4.6 -.2|-.8')
+    ro=comp('rhodes',[[(0,5,.9)],[(0,3,.8),(5,2.6,.5)]],c=56,v=50,pan=-.1,arr=.07);bx=baixo('baixo',[(0,4.5,0,1),(6,1.6,5,.5)],v=62);su=perc('bateria',[(0,36,.8),(4.3,37,.5)],50,mol=.4)
+    P.sec(A,mel('nylon',70,0,.15),ro);P.sec(B,mel('vibra',52,0,.2),ro,bx);P.sec(A,mel('nylon',72,0,.15),ro,bx,su);P.sec(B,mel('rhodes',62,0,.1),ro,bx,su);return P
+@peca
 def cidade():
     P=Peca('cidade',6,318,sala=1.3,molhado=.2)
     A=MF('D','dor',6,'Dm Dm C Dm F C Dm+Am Dm','D5.2 E5.1 F5.2 G5.1|A5.2 F5.1 D5.3|E5.2 C5.1 G4.2 C5.1|D5.2 F5.1 A5.3|C6.2 A5.1 F5.2 A5.1|G5.2 E5.1 C5.2 E5.1|F5.1 E5.1 D5.1 E5.1 C5.1 A4.1|D5.3 D5.2 -.1')
@@ -95,9 +103,9 @@ def bioma_1():
     P.sec(A,mel('clarinete',74,-1,.1),m,bo);P.sec(B,mel('rabeca',74,-1,-.1),m,z,t,d);P.sec(A,mel('coro',56,0,-.3,de='org'),mel('fagote',80,-1,.1),mel('bandolim',50,1,.3),m,z,t,bo);P.sec(B,bordao('rabeca','E3 B3',34,.25,tag='z3'),mel('oboe',70,-1,.1),mel('nylon',58,0,-.2),m,z,t,d,rit=.1);return P
 @peca
 def bioma_2():
-    P=Peca('bioma-2',6,164,sala=2.8,molhado=.36)
-    A=MF('C','fri',6,'Cm Ab Fm G7 Cm Db Ab G7 Cm Eb Bb Cm Fm Db G7 Cm','C4.2 D4.1 Eb4.2 G4.1|Ab4.3 G4.2 Eb4.1|F4.2 Ab4.1 C5.3|B4.2 G4.1 D4.3|Eb4.2 G4.1 C5.2 Eb5.1|F5.2 Eb5.1 Db5.3|C5.2 Ab4.1 Eb4.2 F4.1|G4.6|C5.2 D5.1 Eb5.2 C5.1|Bb4.2 G4.1 Eb4.3|F4.2 Bb4.1 D5.2 F5.1|Eb5.1 D5.1 C5.1 G4.3|Ab4.2 C5.1 F5.3|Ab4.2 F4.1 Db4.3|D4.2 F4.1 B4.2 G4.1|C4.6')
-    B=MF('C','fri',6,'Ab Eb Fm Cm Db Ab G7 G7 Ab Eb Fm Cm Db Fm G7 Cm','C5.3 Eb5.3|G5.2 F5.1 Eb5.3|Ab4.2 C5.1 F5.3|Eb5.2 D5.1 C5.3|Db5.2 F5.1 Ab5.3|G5.2 Eb5.1 C5.3|B4.2 D5.1 F5.2 D5.1|G5.6|Ab5.3 Eb5.3|G5.2 Eb5.1 Bb4.3|C5.2 F5.1 Ab5.2 F5.1|Eb5.4 G4.2|F5.2 Db5.1 Ab4.3|C5.2 Ab4.1 F4.3|G4.2 B4.1 D5.2 F5.1|Eb5.1 D5.1 C5.4')
+    P=Peca('bioma-2',6,176,sala=2.8,molhado=.36)
+    A=MF('C','dor',6,'Cm Ab Fm G7 Cm Db Ab G7 Cm Eb Bb Cm Fm Db G7 Cm','C4.2 D4.1 Eb4.2 G4.1|Ab4.3 G4.2 Eb4.1|F4.2 Ab4.1 C5.3|B4.2 G4.1 D4.3|Eb4.2 G4.1 C5.2 Eb5.1|F5.2 Eb5.1 Db5.3|C5.2 Ab4.1 Eb4.2 F4.1|G4.6|C5.2 D5.1 Eb5.2 C5.1|Bb4.2 G4.1 Eb4.3|F4.2 Bb4.1 D5.2 F5.1|Eb5.1 D5.1 C5.1 G4.3|Ab4.2 C5.1 F5.3|Ab4.2 F4.1 Db4.3|D4.2 F4.1 B4.2 G4.1|C4.6')
+    B=MF('C','mix',6,'Ab Eb Fm Cm Db Ab G7 G7 Ab Eb Fm Cm Db Fm G7 Cm','C5.3 Eb5.3|G5.2 F5.1 Eb5.3|Ab4.2 C5.1 F5.3|Eb5.2 D5.1 C5.3|Db5.2 F5.1 Ab5.3|G5.2 Eb5.1 C5.3|B4.2 D5.1 F5.2 D5.1|G5.6|Ab5.3 Eb5.3|G5.2 Eb5.1 Bb4.3|C5.2 F5.1 Ab5.2 F5.1|Eb5.4 G4.2|F5.2 Db5.1 Ab4.3|C5.2 Ab4.1 F4.3|G4.2 B4.1 D5.2 F5.1|Eb5.1 D5.1 C5.4')
     n=arp('nylon',[9,-1,2,3,-1,2],c=52,v=50,pan=-.3,dur=2.4);k=arp('kalimba',[-1,3,-1,-1,4,-1],c=62,v=40,pan=.4,dur=2);b=baixo('contra',[(0,2.7,0,1),(3,2,5,.7)],v=70);t=perc('bumbo',[(0,38,1),(3,41,.5),(4.5,41,.3)],54);bo=bordao('acordeao','C3 G3',32,.2)
     P.sec(A,mel('fagote',80,0,.05),n,bo);P.sec(B,mel('rabeca',74,-1,-.1),n,k,b,t);P.sec(A,mel('coro',56,0,-.3,de='org'),mel('cello',84,0),mel('bandolim',46,1,.3),n,k,b,t);P.sec(B,mel('shaku',70,-1,.1),mel('acordeao',48,-1,-.2),n,k,b,t,bo,rit=.1);return P
 @peca
@@ -219,4 +227,4 @@ def cena_fim():
 if __name__=='__main__':
     out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../musicas/pecas');os.makedirs(out,exist_ok=True)
     for k in sys.argv[1:] or D:
-        grava(D[k](),os.path.join(out,k),laco=k!='desperta',lufs={'caca':-16,'lua':-16,'cripta':-20,'noite':-20,'fogueira':-18,'cena-medo':-19,'cena-sonho':-19}.get(k,-18 if k.startswith('bioma') else -17))
+        grava(D[k](),os.path.join(out,k),laco=k!='desperta',lufs={'caca':-16,'lua':-16,'cripta':-20,'noite':-20,'fogueira':-18,'acampamento':-21,'cena-medo':-19,'cena-sonho':-19}.get(k,-18 if k.startswith('bioma') else -17))
