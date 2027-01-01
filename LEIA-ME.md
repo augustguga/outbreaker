@@ -87,6 +87,14 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
 
+## O que mudou na v43 (regiões grandes, clima e memória da terra)
+- **Regiões:** nos mundos criados a partir desta versão, cada bioma é uma terra grande (antes a metade dos trechos tinha até 18 passos; agora passa de 50). Neve fica ao lado da mata fria, o pântano no lado úmido, o deserto no quente, e o Carmesim aparece em manchas. Perto da divisa as terras se misturam. Mundos antigos continuam iguais. Código em `js/regioes.js`, ligado em `js/world.js` (`gen` 3).
+- **Marcos:** cada região tem um, pintado no Magnific, ligado aos vizinhos por trilhas velhas. Ver um marco dá experiência, lucidez e um selo no mapa (`js/marcos.js`).
+- **Clima por bioma:** chuva, ventania, neblina, tempestade de areia, nevasca, chuva de sangue, esporos e garoa dourada. Avisa antes de chegar e muda visão, barulho, tocha, passo e lucidez. Sai do dia e da hora do mundo, igual para quem joga junto (`js/clima.js`).
+- **Memória da terra:** cortar e matar demais num lugar cala os bichos e traz mais monstros à noite. Em paz, a terra se recupera e parte das árvores brota de novo de manhã.
+- **Flores** fecham à noite e as pegadas ficam mais tempo na neve.
+- **Troca de mundo:** cada mundo guarda onde você estava e o que descobriu nele. Antes, trocar de mundo apagava isso.
+
 ## O que mudou na v42 (o mundo variado)
 Só a pintura mudou: colisões, coleta e saves são os mesmos. São 107 sprites novos pintados no Magnific, e cada região tem os seus.
 
