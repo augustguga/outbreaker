@@ -6,6 +6,8 @@ let trilha=[],brasas=[];
 /* ---------- acampamento: quanto mais completo, mais seguro ---------- */
 const CAMPO=[[52,'panela',69],[191,'saco de dormir',25],[27,'bigorna',26,50,51,53,70],[54,'baú',55,56],[59,'banco'],[57,'estacas'],[61,'palco'],[23,'lampião'],[20,'parede',21,36,62]],CAMPN=['','Fogueira','Acampamento','Refúgio'];
 const campC={};
+/* perto de um fogo, ao ar livre: a trilha e o ambiente mudam (js/tracks.js e js/natureza.js) */
+window.noCamp=()=>!inDun(P.y>>4)&&!!nearFire(P.x,P.y,120);
 function campo(x=P.x,y=P.y){const f=nearFire(x,y,150);if(!f)return null;const k=(f[0]>>4)+','+(f[1]>>4);let c=campC[k];if(!c||c.t<tick){const L=new Set;for(let j=-8;j<=8;j++)for(let i=-8;i<=8;i++){const o=W.o((f[0]>>4)+i,(f[1]>>4)+j);if(!o)continue;for(const q of CAMPO)if(q[0]==o||q.includes(o,2))L.add(q[1])}c=campC[k]={t:tick+2,x:f[0],y:f[1],L:[...L],n:Math.min(3,nivelAc(L.size)+(P.d.cls=='paladino'?1:0))};c.r=LUZ.fogo+(c.n-1)*18+(campT[k]>tick?26:0)}return c}
 // na Lua de Sangue so um refugio completo segura; a fogueira simples nao
 const vale=c=>c&&(!blood()||c.n>=3);

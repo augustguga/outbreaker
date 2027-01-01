@@ -4,7 +4,7 @@
    Tudo que tem nota (coruja, lobo, sapo, sino) canta no tom da musica que esta tocando. Sem os arquivos, vale o sintetizador de js/ambiente.js */
 const ESCN={dor:[0,2,3,5,7,9,10],fri:[0,1,3,5,7,8,10],eol:[0,2,3,5,7,8,10],mix:[0,2,4,5,7,9,10],lid:[0,2,4,6,7,9,11],jon:[0,2,4,5,7,9,11],hij:[0,1,4,5,7,8,10]};
 // tom e modo de cada peca da trilha
-const TOMP={intro:[0,'fri'],fogueira:[2,'jon'],cidade:[2,'dor'],'cidade-2':[7,'dor'],'cidade-noite':[9,'eol'],vila:[7,'mix'],'bioma-0':[9,'dor'],'bioma-1':[4,'fri'],'bioma-2':[0,'fri'],'bioma-3':[2,'hij'],'bioma-4':[4,'eol'],'bioma-5':[0,'fri'],'bioma-6':[2,'lid'],'bioma-7':[6,'eol'],'bioma-9':[2,'mix'],noite:[2,'dor'],cripta:[11,'fri'],lua:[4,'eol'],caca:[2,'fri'],dimensao:[2,'dor'],desperta:[2,'mix'],'cena-medo':[2,'fri'],'cena-queda':[7,'fri'],'cena-sonho':[2,'dor'],'cena-lar':[7,'mix'],'cena-fim':[2,'eol']};
+const TOMP={intro:[0,'fri'],fogueira:[2,'jon'],cidade:[2,'dor'],'cidade-2':[7,'dor'],'cidade-noite':[9,'eol'],vila:[7,'mix'],'bioma-0':[9,'dor'],'bioma-1':[4,'fri'],'bioma-2':[0,'dor'],'bioma-3':[2,'hij'],'bioma-4':[4,'eol'],'bioma-5':[0,'fri'],'bioma-6':[2,'lid'],'bioma-7':[6,'eol'],'bioma-9':[2,'mix'],'noite-0':[7,'eol'],'noite-1':[4,'fri'],'noite-2':[0,'fri'],'noite-3':[2,'hij'],'noite-4':[4,'eol'],'noite-5':[0,'fri'],'noite-6':[2,'fri'],'noite-7':[6,'eol'],'noite-9':[2,'eol'],acampamento:[2,'jon'],noite:[2,'dor'],cripta:[11,'fri'],lua:[4,'eol'],caca:[2,'fri'],dimensao:[2,'dor'],desperta:[2,'mix'],'cena-medo':[2,'fri'],'cena-queda':[7,'fri'],'cena-sonho':[2,'dor'],'cena-lar':[7,'mix'],'cena-fim':[2,'eol']};
 /* e: {b bioma, n noite 0..1, ch chuva, agua, mar, fogo, casa, lar, cid, gruta, vesp, raj, arv 0..1, luta, toca, lua, quieto, so (a musica descansa)} */
 function cenarioN(e){const o={vento:0,gelo:0,folhas:0,rio:0,margem:0,chuva:0,teto:0,fogo:0,grilos:0,manha:0,brejo:0,moscas:0,gruta:0},d=1-e.n,sec=Math.max(0,1-e.ch*1.6),r=e.raj||0,arv=e.arv??.5;
  if(e.vesp)Object.assign(o,{gruta:.35,gelo:.3});
@@ -18,6 +18,8 @@ function cenarioN(e){const o={vento:0,gelo:0,folhas:0,rio:0,margem:0,chuva:0,tet
   o.chuva=e.ch*.95;if(e.lua){o.grilos=o.manha=o.brejo=o.moscas=0;o.gelo+=.35}
   if(e.casa){for(const k in o)o[k]*=.28;o.teto=e.ch*.8}
   const m=e.mar||0;o.rio=(e.agua||0)*(1-m)*.85*(e.casa?.3:1);o.margem=(e.agua||0)*m*.9*(e.casa?.3:1)}
+ // no acampamento o mundo baixa a voz: menos vento, mais grilo e fogo
+ if(e.camp&&!e.lua){for(const q of['vento','folhas','gelo','rio','margem','moscas','brejo','gruta'])o[q]*=.45;o.grilos=Math.min(1,o.grilos*1.25+(e.b==4||e.b==5?0:.25*e.n*sec))}
  if(e.quieto)o.grilos=o.manha=o.brejo=o.moscas=0;
  o.fogo=(e.fogo||0)*.9;const k=(e.luta?.45:1)*(e.toca?.22:1)*(e.so?1.25:1);for(const q in o)o[q]=Math.min(1.3,o[q]*k);return o}
 // quem pode soar sozinho ali: [nome, peso, volume, distancia 0..1, velocidade]
@@ -67,7 +69,7 @@ const Nat=window.Nat={L:{},bi:null,off:0,pe:0,falta:new Set(),
   if((this.mb=(this.mb||0)-.05)<0){this.mb=.3;let n=0;for(const m of mobs){if(m.dead||n>1)continue;const w=Math.hypot(m.x-(m.nx0??m.x),m.y-(m.ny0??m.y));m.nx0=m.x;m.ny0=m.y;const d=Math.hypot(m.x-P.x,m.y-P.y);if(w<4||d>210||d<14)continue;const L=this.plantas(m.x,m.y,11).filter(q=>tick-(q.q||-9)>.8);if(!L.length)continue;for(const q of L){q.q=tick;q.qf=Math.sign(m.x-P.x)||1}n++;const q=PLAN[L[0][2]];if(this.bi)somEm(m.x,m.y,g=>this.bicho(q[0],{v:q[1]*.8,rate:q[2]*.88,out:g}),900,1)}}},
  // agua e arvores em volta, e de que lado
  volta(){const a=P.x>>4,b=P.y>>4;let d=99,n=0,px=0,ar=0;for(let j=-12;j<=12;j++)for(let i=-12;i<=12;i++){if(W.g(a+i,b+j)==0){n++;const q=Math.hypot(i,j);if(q<d){d=q;px=i}}if(Math.abs(i)<8&&Math.abs(j)<8){const o=W.o(a+i,b+j);if(o==1||o==10)ar++}}this.ag=d>12?0:clamp(1.05-d/12,0,1)*clamp(.45+n/200,0,1);this.mar=clamp((n-90)/160,0,1);this.pa=clamp(px/9,-.8,.8)*(d>1.5?1:0);this.arv=clamp(ar/26,0,1)},
- estado(){const dun=inDun(P.y>>4),v=dun&&naVesp(),lar=dun&&naCasa()>=0;return{b:dun?0:Math.max(0,W.biome(P.x>>4,P.y>>4)),n:night(),ch:dun&&!lar?0:rainA,gruta:dun&&!v&&!lar,vesp:!!v,lar,casa:!!P.safe&&!naCid(P.x>>4,P.y>>4)&&!dun,cid:!dun&&!!(window.pertoViz&&pertoViz(190)),raj:Amb.raj,agua:dun?0:this.ag,mar:this.mar,arv:this.arv,fogo:Amb.f||0,luta:!!D,toca:R.on||!!UI.hv,lua:!dun&&blood(),quieto:!!(window.Mesa&&Mesa.quieto),so:Trk.desc>Au.t}}};
+ estado(){const dun=inDun(P.y>>4),v=dun&&naVesp(),lar=dun&&naCasa()>=0;return{b:dun?0:Math.max(0,W.biome(P.x>>4,P.y>>4)),n:night(),ch:dun&&!lar?0:rainA,gruta:dun&&!v&&!lar,vesp:!!v,lar,casa:!!P.safe&&!naCid(P.x>>4,P.y>>4)&&!dun,cid:!dun&&!!(window.pertoViz&&pertoViz(190)),raj:Amb.raj,agua:dun?0:this.ag,mar:this.mar,arv:this.arv,fogo:Amb.f||0,luta:!!D,toca:R.on||!!UI.hv,lua:!dun&&blood(),quieto:!!(window.Mesa&&Mesa.quieto),so:Trk.desc>Au.t,camp:!!(window.noCamp&&noCamp())}}};
 /* ---------- o ambiente do jogo passa a sair daqui ---------- */
 const SINT={vento:'vento',gelo:'uivo',folhas:'folhas',rio:'rio',chuva:'chuva',teto:'pingo',fogo:'fogo',gruta:'caverna'},SG={vento:.3,gelo:.1,folhas:.05,rio:.34,chuva:.17,teto:.3,fogo:.5,gruta:.5};
 Amb.tick=function(dt){if(!Au.ctx||Au.ctx.state!='running')return;if(!this.L)this.liga();Nat.bus();Nat.banco();const jogo=running&&P&&W&&!Cut.on,ab=typeof Aber!='undefined'&&Aber.on;this.t-=dt;this.s-=dt;this.raj=Math.max(0,(this.raj||0)-dt*.16);if(Math.random()<dt*.09)this.raj=rnd(.5,1);
