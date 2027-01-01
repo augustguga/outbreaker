@@ -6,6 +6,7 @@ for(const b of B)for(const n of[0,.5,1])for(const ch of[0,1])for(const x of[{},{
 // lugares diferentes soam diferente
 const V=(b,n)=>Object.values(C({b,n}));for(const a of B)for(const b of B)if(a<b){const x=V(a,1).concat(V(a,0)),y=V(b,1).concat(V(b,0));t(`bioma ${a} e ${b} diferentes`,Math.hypot(...x.map((q,i)=>q-y[i]))>.22)}
 t('grilo so de noite',C({n:0}).grilos==0&&C({n:1}).grilos>.5);t('passaro so de dia',C({n:1}).manha==0&&C({n:0}).manha>.5);t('chuva cala bicho',C({n:1,ch:1}).grilos==0);t('caçada cala bicho',C({b:2,quieto:1}).brejo==0);t('lua cala grilo',C({n:1,lua:1}).grilos==0);t('dentro de casa abafa',C({n:1,casa:1}).grilos<C({n:1}).grilos*.4);t('tocar abre espaço',C({n:1,toca:1}).grilos<.25);t('mar ou rio',C({agua:1,mar:1}).rio==0&&C({agua:1,mar:0}).margem==0);t('cripta sem vento',C({gruta:1}).vento==0);
+for(const b of B){t('dia e noite '+b,['bioma-','noite-'].every(k=>fs.existsSync(R+'musicas/pecas/'+k+b+'.mp3')));t('noite tem tom '+b,Array.isArray(N.TOMP['noite-'+b]));t('acampamento quieto '+b,C({b,n:1,camp:1}).vento<C({b,n:1}).vento&&C({b,n:1,camp:1}).grilos>=C({b,n:1}).grilos)}
 for(const g in N.CHAON)t('chao '+g,AMO4[N.CHAON[g][0]].length>2);for(const p in N.PLAN)t('planta '+p,AMO4[N.PLAN[p][0]]);
 const P=fs.readdirSync(R+'musicas/pecas').map(f=>f.slice(0,-4)).filter(k=>k!='abertura');for(const k of P)t('peca tem tom '+k,N.TOMP[k]&&N.ESCN[N.TOMP[k][1]]);
 let fim=0;for(const k in AMO4)for(const q of AMO4[k]){t('ordem '+k,q[0]>=fim-1e-6);fim=q[0]+q[1]}
