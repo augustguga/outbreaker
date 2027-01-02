@@ -24,7 +24,7 @@ b1:{peca:'Ladainha de Cera',bpm:66,r:57,m:'frigio',marca:'0.4 0.4 1.4 0.4',cor:[
   ref:{m:['7.4 7.4 8.4 7.4','5.6 4.2 5.8','4.4 4.4 5.4 4.4','3.6 1.2 3.8','7.4 7.4 8.4 7.4','9.6 8.2 7.8','5.4 4.4 3.4 1.4','0.12 1.4'],ch:[0,5,0,1,0,5,1,0]},
   queb:{m:['0.2 0.2 0.2 0.2 1.8','0.2 0.2 0.2 0.2 3.8','4.2 4.2 4.2 4.2 5.8','5.4 4.4 1.8'],ch:[0,0,5,1]}},
  teor:[['O modo frígio','A segunda nota da escala fica colada na primeira, a uma casa de distância. É o som de reza e de ameaça.'],['Ladainha','Uma voz diz, o coro repete. Repetir igual parece fácil, mas pede ouvido e memória.']]},
-b2:{peca:'Fole de Osso',bpm:58,r:64,m:'menor',marca:'0.6 1.2 2.6 1.2',cor:['#8fd8ff','#2a4a6a'],
+b2:{peca:'Fôlego de Osso',bpm:58,r:64,m:'menor',marca:'0.6 1.2 2.6 1.2',cor:['#8fd8ff','#2a4a6a'],
  bt:{verso:[[0,'bd',0],[6,'tm',5],[8,'tm',0]],ref:[[0,'bd',0],[0,'cy',10],[6,'bd',6],[8,'sn',0],[4,'hh',5],[12,'hh',5]]},
  canc:{intro:{m:['0.12 2.4','1.12 0.4','4.12 5.4','4.8 1.8'],ch:[0,6,0,4]},
   verso:{m:['0.6 1.2 2.6 1.2','0.12 1.4','2.6 3.2 4.6 3.2','2.12 3.4','5.6 4.2 3.6 2.2','4.6 3.2 2.6 1.2','2.6 1.2 0.4 1.4','0.12 1.4'],ch:[0,0,2,2,5,0,5,0]},
@@ -90,7 +90,7 @@ reg:{peca:'Volte por Onde Veio',bpm:72,r:62,m:'menor',marca:'0.4 2.4 -.4 4.4',co
   ref:{m:['7.6 8.2 9.4 -.4','8.6 7.2 6.4 -.4','7.6 6.2 5.4 4.4','4.8 -.8','7.6 8.2 9.4 -.4','8.6 7.2 6.4 4.4','5.4 4.4 2.4 1.4','0.8 -.8'],ch:[0,6,5,4,0,6,3,0]},
   queb:{m:['0.4 -.12','2.4 -.12','4.4 -.4 3.4 -.4','2.4 1.4 0.4 -.4'],ch:[0,0,2,0]},
   // no trono: cada par de compassos e a musica de um dono de portal. DIRGEPIPE, ECHOMAW, DRUMHIDE, HYPNOGOAT, CARNIPTERA
-  cita:{m:['7.4 7.4 4.4 5.4','4.4 2.4 4.8','7.4 7.2 8.2 7.8','5.4 4.4 5.8','7.4 7.2 6.2 4.8','5.4 5.2 4.2 2.8','7.6 6.6 7.4','4.6 5.6 4.4','7.6 8.2 7.4 5.4','4.6 5.2 4.8'],ch:[0,0,0,5,0,3,0,3,0,3]}},
+  cita:{m:['7.4 7.4 4.4 5.4','4.4 2.4 4.8','7.4 7.2 8.2 7.8','5.4 4.4 5.8','7.4 7.2 6.2 4.8','5.4 5.2 4.2 2.8','7.6 6.6 7.4','4.6 5.6 4.4','4.4 7.4 9.8','8.6 7.2 6.8'],ch:[0,0,0,5,0,3,0,3,0,6]}},
  teor:[['A pausa é uma nota','A melodia dele sempre deixava o terceiro tempo vazio. Quem conta a pausa toca melhor o que vem depois.'],['Um aviso','A frase sobe e não resolve. Ele não queria vencer, queria que você voltasse.']]},
 insone:{peca:'A Última Lição',bpm:72,r:57,m:'frigio',marca:'0.4 1.4 2.4 1.4',cor:['#ff9ae0','#3a0a3a'],
  forma:[{k:'intro',n:'A primeira lição',b:4,pad:'AAAA',f:.8,chao:.93},{k:'verso',n:'Repita comigo',b:8,pad:'PAPASADA',f:1,chao:.76},{k:'pre',n:'Subida',b:4,pad:'AAFF',f:1.1,chao:.68},{k:'ref',n:'Refrão',b:8,pad:'AAADAASA',f:1.4,chao:.46},{k:'queb',n:'Ele abre os olhos',b:4,pad:'PSPS',f:1.2,chao:.4},{k:'cita',n:'Todas as lições',b:8,pad:'ASASASAD',f:1.3,chao:.24},{k:'fim',n:'A canção de Vésper',b:12,pad:'AAAAAADAAAAA',f:2,chao:0}],

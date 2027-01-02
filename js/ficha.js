@@ -46,14 +46,14 @@ const NOVAS={
  fagorro:{n:'Mastim da Forja',r:1,b:[3,7],h:34,m:[1.05,1.2,1,1.4,1],el:'F',bh:'cacador',v:'osso',bpm:88,mo:'frigio',mel:'0.4 1.4 4.4 5.4|4.4 1.4 0.8',d:'As pegadas continuam acesas. Siga na direção contrária.'},
  fagnarok:{n:'Lobo da Pira',r:2,b:[3],h:50,m:[1.45,1.4,1.15,1.35,1.1],el:'F',bh:'cacador',v:'grave',bpm:92,mo:'frigio',mel:'0.4 4.4 7.4 4.4|5.4 4.4 0.8',d:'Nove caudas. Cada uma foi alguém.'},
  brotim:{n:'Brotim Podre',r:0,b:[0,1],h:22,m:[.95,.85,1.1,.9,1.1],el:'N',bh:'presa',v:'corda',bpm:70,mo:'menor',mel:'0.4 4.4 2.4 4.4|3.4 1.4 0.8',d:'A casca anda sozinha. O que havia dentro já saiu.'},
- ramalude:{n:'O Enraizado',r:1,b:[0,1],h:36,m:[1.25,1.05,1.2,.95,1.2],el:'N',bh:'terr',v:'corda',bpm:72,mo:'dorico',mel:'0.4 4.4 5.4 4.4|3.4 1.4 0.8',d:'Os galhos têm cordas. Alguém ainda está preso nelas.'},
+ ramalude:{n:'O Enraizado',r:1,b:[0,1],h:36,m:[1.25,1.05,1.2,.95,1.2],el:'N',bh:'terr',v:'corda',bpm:72,mo:'dorico',mel:'0.4 4.4 5.4 4.4|3.4 1.4 0.8',d:'Uma mão ainda acena entre os galhos.'},
  carvalira:{n:'Forca Velha',r:2,b:[1],h:56,m:[1.7,1.25,1.45,.8,1.35],el:'N',bh:'terr',v:'corda',bpm:68,mo:'menor',mel:'0.4 4.4 7.8|5.4 4.4 0.8',d:'Uma floresta de pé. Ela conta as cabeças de quem entra.'},
  gotuba:{n:'Isca-Viva',r:0,b:[2],h:22,m:[.95,.95,1,1,1],el:'G',bh:'chuva',v:'sopro',bpm:66,mo:'dorico',mel:'0.4 3.4 4.8|3.4 1.4 0.8',d:'A luzinha no brejo não é um lampião.'},
  marulho:{n:'Marulho',r:1,b:[2],h:32,m:[1.2,1.1,1.15,1.2,1.1],el:'G',bh:'cacador',v:'sopro',bpm:70,mo:'dorico',mel:'0.4 3.4 4.4 5.4|4.4 1.4 0.8',d:'Nada no ar quando chove. Você ouve os dentes antes.'},
- baritono:{n:'Dom Afogado',r:2,b:[2],h:50,m:[1.55,1.35,1.3,1.1,1.15],el:'G',bh:'cacador',v:'grave',bpm:74,mo:'dorico',mel:'0.8 4.4 5.4|7.4 4.4 0.8',d:'A voz dele move a maré. A maré traz o que ele pediu.'},
+ baritono:{n:'Dom Afogado',r:2,b:[2],h:50,m:[1.55,1.35,1.3,1.1,1.15],el:'G',bh:'cacador',v:'grave',bpm:74,mo:'dorico',mel:'0.8 4.4 5.4|7.4 4.4 0.8',d:'Os que ele afogou saem pelas costas dele e ainda pedem ajuda.'},
  lebrumbo:{n:'Lebre do Cadafalso',r:1,b:[0],h:38,m:[1.1,1.15,1,1.4,1],el:'n',bh:'terr',v:'grave',bpm:84,mo:'menor',mel:'0.4 0.4 4.4 0.4|4.4 0.4 0.8',d:'Bate no próprio peito para chamar os outros.'},
  lumiaria:{n:'Mãe dos Círios',r:1,b:[6],h:42,m:[1.05,1.1,1,1.25,1.4],el:'L',bh:'noite',v:'sino',bpm:68,mo:'menor',mel:'2.4 4.4 5.4 7.4|4.4 2.4 0.8',d:'A luz mais bonita da mata. Ninguém voltou de perto dela.'},
- cogumestre:{n:'Prior do Mofo',r:1,b:[6],h:46,m:[1.4,1.05,1.35,.6,1.3],el:'N',bh:'calma',v:'sopro',bpm:60,mo:'dorico',mel:'0.4 2.4 4.8|3.4 2.4 0.8',d:'Rege um coral de corpos com esporos.'},
+ cogumestre:{n:'Prior do Mofo',r:1,b:[6],h:46,m:[1.4,1.05,1.35,.6,1.3],el:'N',bh:'calma',v:'sopro',bpm:60,mo:'dorico',mel:'0.4 2.4 4.8|3.4 2.4 0.8',d:'Cuida de um jardim de corpos. Alguns ainda se mexem.'},
  invernal:{n:'Invernal',r:1,b:[4],h:44,m:[1.15,1.3,1,1.45,1.1],el:'G',bh:'bando',v:'voz',bpm:76,mo:'menor',mel:'0.4 4.4 7.8|5.4 4.4 0.8',d:'Duas cabeças. Uma dorme, a outra vigia você.'},
  cronocoruja:{n:'A Vigia Cega',r:1,b:[4,1],h:44,m:[1.15,1.15,1.1,1.6,1.4],el:'n',bh:'noite',v:'sino',bpm:80,mo:'menor',mel:'0.4 4.4 0.4 7.4|4.4 0.4 0.8',d:'Sabe a hora em que cada um morre. Olha muito para você.'},
  vitralha:{n:'Santa de Vidro',r:1,b:[7],h:44,m:[1.05,1.3,.9,1.45,1.05],el:'N',bh:'terr',v:'vidro',bpm:76,mo:'frigio',mel:'0.4 1.4 4.4 5.4|4.4 1.4 0.8',d:'Três cabeças de vidro. Só concordam quando estão com fome.'},
@@ -63,7 +63,7 @@ const NOVAS={
  // criaturas de evento: nunca nascem sozinhas
  wendigo:{n:'Wendigo',r:3,b:[],ev2:1,h:66,m:[2.4,1.5,1.2,1.4,1.4],el:'S',bh:'cacador',v:'voz',bpm:84,mo:'frigio',mel:'0.4 1.4 4.4 1.4|5.4 4.4 1.4 0.4',d:'Já foi gente. Já foi cervo. Agora é só fome, e a fome sente cheiro de sangue.'},
  cego:{n:'O Cego',r:3,b:[],ev2:1,h:46,m:[1.8,1.35,1.1,1.5,1.2],el:'n',bh:'cacador',v:'osso',bpm:76,mo:'frigio',mel:'0.4 0.4 1.4 4.4|0.4 3.4 1.8',d:'Sem olhos. Cada passo seu é um clarão para ele.'},
- imitador:{n:'O Imitador',r:3,b:[],ev2:1,h:44,m:[2,1.3,1.2,1,1.2],el:'F',bh:'terr',v:'corda',bpm:80,mo:'dom',mel:'0.4 2.4 4.4 2.4|5.4 4.4 1.8',d:'Aprendeu a tocar ouvindo quem ele comeu.'}};
+ imitador:{n:'O Imitador',r:3,b:[],ev2:1,h:44,m:[2,1.3,1.2,1,1.2],el:'F',bh:'terr',v:'corda',bpm:80,mo:'dom',mel:'0.4 2.4 4.4 2.4|5.4 4.4 1.8',d:'Usa os rostos de quem comeu, um em cada mão. Decorou até a voz.'}};
 for(const k in NOVAS)BST[k]=NOVAS[k];
 const HORROR={murmurador:'Fala o nome de quem se perdeu. Às vezes, o seu.',rastejante:'Segue o calor dos passos.',enxame:'Muitos olhos, uma fome.',lebre:'Bate os pés para avisar os outros que achou carne.',lume:'Carrega a ninhada na luz. A ninhada come por baixo da pele.',medusa:'Desce das copas em silêncio e abraça.',chapeu:'Só canta quando pisam na raiz. É um aviso para os outros.',sapo:'Fez voto de silêncio. Mata quem faz barulho.',lobo:'A costela é aberta de nascença. Nunca vem sozinho.',coruja:'Vira a cabeça a cada tempo. No quarto, ela já viu você.',unicornio:'Não odeia você. Apenas julgou.',fada:'Conta seus erros em voz alta, para que os outros ouçam.',golem:'Acorda uma vez por século, com fome.'};
 for(const k in HORROR)BST[k].d=HORROR[k];

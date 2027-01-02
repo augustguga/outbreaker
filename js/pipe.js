@@ -23,8 +23,15 @@ const Ten={para(){},
   if(k=='ar')Au.nz(t,1.5,.5,'bandpass',rnd(500,900),g,1.2);
   if(k=='madeira')for(let i=0;i<rint(5,11);i++)Au.nz(t+i*rnd(.05,.09),.025,.5,'bandpass',rnd(500,900),g,12)},2600,1.5)},
 };
-function tuboD(x,X,Y,H,r,c,luz=0){const g=x.createLinearGradient(X-r,0,X+r,0);g.addColorStop(0,'#0b0d15');g.addColorStop(.35,c);g.addColorStop(.55,'#c4d4e0');g.addColorStop(1,'#141826');x.fillStyle='#0a0710';x.fillRect(X-r-1,Y-H-1,r*2+2,H+1);x.fillStyle=g;x.fillRect(X-r,Y-H,r*2,H);x.fillStyle='#07060c';x.beginPath();x.ellipse(X,Y-H,r,r*.45,0,0,TAU);x.fill();x.beginPath();x.ellipse(X,Y-H*.24,r*.62,r*.5,0,0,Math.PI,true);x.fill();x.fillStyle='#b8862e';x.fillRect(X-r-.6,Y-H*.24,r*2+1.2,1.2);if(luz>0){x.globalCompositeOperation='lighter';x.globalAlpha=luz;x.drawImage(A.glow('#5affd8'),X-r*4,Y-H-r*4,r*8,r*8);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
+/* a casa por fora e por dentro: pecas em 3D antigo (ferramentas/ps1/casa.js), em tres momentos da respiracao: vazio, meio, cheio */
+const PCASA={porta:[0,0,200,160,100,152],garg1:[0,161,67,123,34,119],garg2:[0,285,63,103,30,98],coluna:[0,389,57,116,31,112]},CASAI=new Image();CASAI.src='assets/casa.webp?'+(typeof VERS=='undefined'?'':VERS);
+const folegoC=(t,f=0)=>Math.round(1+.99*Math.sin(t*1.15+f));
+let CASAE=null;// a mesma folha na penumbra, para o que fica atras do monstro
+const casaEsc=()=>{if(!CASAE){CASAE=mk(CASAI.naturalWidth,CASAI.naturalHeight);const c=CASAE.getContext('2d');c.drawImage(CASAI,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(14,5,16,.56)';c.fillRect(0,0,CASAE.width,CASAE.height)}return CASAE};
+function pecaC(x,n,X,Y,h,ar=1,esc=0){if(!CASAI.complete||!CASAI.naturalWidth)return 0;const q=PCASA[n],z=h/q[5],s=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(esc?casaEsc():CASAI,q[0]+ar*q[2],q[1],q[2],q[3],X-q[4]*z,Y-q[5]*z,q[2]*z,q[3]*z);x.imageSmoothingEnabled=s;return h}
+// uma garganta que brota do chao. luz: o folego aceso na boca
+function gargD(x,X,Y,H,n,ar,luz=0,esc=0){pecaC(x,n,X,Y,H,ar,esc);if(luz>0){const r=H*.17;x.globalCompositeOperation='lighter';x.globalAlpha=luz;x.drawImage(A.glow('#5affd8'),X-r*1.4,Y-H-r,r*2.8,r*2.8);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
 function confessionario(x,X,Y){pg(x,[[X-10,Y+1],[X-10,Y-34],[X,Y-42],[X+10,Y-34],[X+10,Y+1]],'#2c1a18');pg(x,[[X-7.4,Y-1],[X-7.4,Y-32],[X+7.4,Y-32],[X+7.4,Y-1]],'#4a2c22');for(let k=0;k<6;k++){x.fillStyle='#120a0c';x.fillRect(X-5.4,Y-29+k*3.1,10.8,1.7)}x.fillStyle='#b8862e';x.fillRect(X-.7,Y-39.6,1.4,5);x.fillRect(X-2.2,Y-38.2,4.4,1.3);}
 {const dA=desDraw;desDraw=function(x,o,i,j,t){if(o!=130&&o!=140)return dA(x,o,i,j,t);const X=i*16+8,Y=j*16+15;x.lineCap=x.lineJoin='round';
- if(o==140){for(const[a,h]of[[-6,30],[-1.6,42],[2.6,36],[6.4,24]])tuboD(x,X+a,Y,h,2.1,'#3f4a5c');return}
- if(o==130){for(const[a,h]of[[-25,46],[-20,58],[20,58],[25,46]])tuboD(x,X+a,Y,h,2.7,'#3f4a5c',.12+.08*Math.sin(t*1.4+a));pg(x,[[X-18,Y+1],[X-18,Y-34],[X-10,Y-48],[X+10,Y-48],[X+18,Y-34],[X+18,Y+1]],'#4a4458');pg(x,[[X-13,Y],[X-13,Y-32],[X-7,Y-42],[X+7,Y-42],[X+13,Y-32],[X+13,Y]],'#1a0c10');x.fillStyle='#050308';x.fillRect(X-10,Y-32,20,32);x.strokeStyle='#5a2a24';x.lineWidth=1.1;for(let k=0;k<5;k++){x.beginPath();x.moveTo(X-8+k*4,Y-28+k%2*4);x.lineTo(X-10+k*4,Y-14-k%3*3);x.stroke()}const b=Math.sin(t*.9)*.5+.5;luzV(x,X,Y-18,'#5affd8',.18+.3*b,30);return}}}
+ if(o==140){pecaC(x,'coluna',X,Y,44,folegoC(t,i));return}
+ if(o==130){pecaC(x,'porta',X,Y+4,70,folegoC(t));luzV(x,X,Y-20,'#5affd8',.2+.2*(.5+.5*Math.sin(t*1.15)),30);return}}}

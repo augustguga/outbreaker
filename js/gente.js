@@ -1,8 +1,8 @@
 'use strict';
-/* ================= GENTE: os quatro musicos em sprites, quadro a quadro. As folhas saem de ferramentas/gente (python3 assa.py) =================
+/* ================= GENTE: os quatro musicos em sprites, quadro a quadro. As folhas saem de ferramentas/gente (python3 ps1.py assa pasta nomes) =================
    chave de um heroi: '#' + quem + cor, por exemplo '#mul0'. A folha e uma por instrumento: assets/gente/mul0g.webp e .json
    json: vista+quadro -> [x, y, largura, altura, meio, chao]. Vistas: d frente, r lado, u costas, p meio de lado (tocando) */
-const GNT={mul:{n:'Mullet e óculos',b:'gu',c:['#3a3244','#6a4028','#3e5444']},car:{n:'Careca barbudo',b:'n0',c:['#6e3e28','#4a4854','#3c5a44']},loi:{n:'Loiro',b:'d2',c:['#5c6844','#7a2a34','#34466c']},mor:{n:'Moreno',b:'d0',c:['#34507a','#7c3038','#4a6a48']}},GNK=Object.keys(GNT);
+const GNT={mul:{n:'Mullet e óculos',b:'gu',c:['#3a3244','#5e3c26','#3e5040']},car:{n:'Careca barbudo',b:'n0',c:['#5e3826','#3e3c48','#34493a']},loi:{n:'Loiro',b:'d2',c:['#4a5638','#64222c','#2c3a58']},mor:{n:'Moreno',b:'d0',c:['#2c4062','#642a30','#3c5438']}},GNK=Object.keys(GNT);
 // quem usava um rosto antigo cai no mais parecido
 const GNV={gu:'mul',n5:'mul',n4:'mul',d3:'mul',g1:'mul',manu:'loi',d2:'loi',n6:'loi',g3:'loi',n9:'loi',n0:'car',n1:'car',n3:'car',n8:'car',n2:'car'};
 const quemE=l=>l&&GNT[l.k]?[l.k,clamp(l.c|0,0,2)]:[GNV[l&&l.k]||'mor',0];
@@ -29,14 +29,14 @@ function poseV(s,o,v,t){const u=t+s.sd,a=o.pose,z=v=='u'?'u':v;if(o.st=='move')r
  hero=function(x,X,Y,o){const k=o.key;if(!k||k[0]!='#'&&k[0]!='$')return hA(x,X,Y,o);const I=iKey(o.inst),f=folhaG(k,I);if(!f.ok)return hA(x,X,Y,{...o,key:CHR[k]?CHR[k].base:'d0',id:o.id?'v'+o.id:null});
   const id=o.id||'x'+k,t=o.t;let s=RIG.get(id);if(!s||s.sp==null||t-s.t>2||t<s.t){s=novoS(t,k);RIG.set(id,s)}const dt=clamp(t-s.t,0,.06);s.t=t;const sp=Math.hypot(o.vx||0,o.vy||0);s.sp=lerp(s.sp,sp,Math.min(1,dt*14));
   // o passo avanca pela distancia andada: o pe que pisa nao desliza
-  const v=o.dir=='l'?'r':o.dir||'d',fl=o.dir=='l'?-1:1,L=(o.ag?14.8:34.6)*(v=='r'?1:.86),d0=s.ph;s.ph+=(o.dist!=null?o.dist:sp*dt)/L;if(Math.floor(d0*2)!=Math.floor(s.ph*2)&&o.onStep)o.onStep(Math.floor(s.ph*2)%2);if(s.ph>1e4)s.ph-=1e4;
+  const v=o.dir=='l'?'r':o.dir||'d',fl=o.dir=='l'?-1:1,L=(o.ag?16.6:38.7)*(v=='r'?1:.86),d0=s.ph;s.ph+=(o.dist!=null?o.dist:sp*dt)/L;if(Math.floor(d0*2)!=Math.floor(s.ph*2)&&o.onStep)o.onStep(Math.floor(s.ph*2)%2);if(s.ph>1e4)s.ph-=1e4;
   s.str=lerp(s.str,s.strT,Math.min(1,dt*22));s.strT*=Math.pow(.004,dt);s.neck=lerp(s.neck,s.neckT,Math.min(1,dt*12));for(const q in s.kh)s.kh[q]=Math.max(0,s.kh[q]-dt*4.4);
   const n=k[0]=='$'?poseV(s,o,v,t):poseG(s,o,v,t),r=f.ix[n]||f.ix[(v=='r'?'r':v)+'idle0'],c=quadroG(k+I,f,f.ix[n]?n:(v=='r'?'r':v)+'idle0');if(!c)return;const st=o.st||'',sink=(o.deep||0)*(st=='up'||st=='fall'?0:1);
   x.save();x.translate(X,Y);if(o.al!=null)x.globalAlpha=o.al;if(o.z)x.translate(0,-o.z);if(sink>.05){x.beginPath();x.rect(-40,-80,80,80.4);x.clip();x.translate(0,sink*3.4)}x.scale(fl*(1+(o.squash||0)*.12),1-(o.squash||0)*.12);const q=x.imageSmoothingQuality;x.imageSmoothingQuality='high';x.drawImage(c,-r[4]/GND,-r[5]/GND,r[2]/GND,r[3]/GND);x.imageSmoothingQuality=q;x.restore();
   if(sink>.05&&!(o.al<1)){x.save();x.translate(X,Y);const w=7+Math.sin(t*5+s.sd)*.7+Math.min(1,sp/92)*2;x.strokeStyle=o.wet?'rgba(190,240,240,.55)':'rgba(20,10,24,.35)';x.lineWidth=.7;x.beginPath();x.ellipse(0,.3,w,w*.34,0,0,TAU);x.stroke();x.restore()}};
  const pA=heroPic;heroPic=function(k,h,o={}){if(!k||k[0]!='#'&&k[0]!='$')return pA(k,h,o);const f=folhaG(k,iKey(o.inst||'g'));if(f.ok)return pA(k,h,o);const c=pA(k,h,o);f.cb.push(()=>{const n=pA(k,h,o),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.drawImage(n,0,0)});return c};
  // rosto redondo do painel: recorta a cabeca
- const fA=faceIn;faceIn=(e,k,i,h)=>{if(!k||k[0]!='#')return fA(e,k,i,h);const f=folhaG(k,iKey(i)),W=e.clientWidth||h*.6,d=Math.min(2,devicePixelRatio||1),c=mk(Math.round(W*d),Math.round(W*d)),dr=()=>{const r=f.ix.didle0,x=c.getContext('2d'),z=c.width/62;x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(f.im,r[0],r[1],r[2],Math.min(r[3],66),(31-r[4])*z,5*z,r[2]*z,Math.min(r[3],66)*z)};c.style.cssText='position:absolute;width:100%;height:100%;top:0;left:0;transform:none';e.replaceChildren(c);f.ok?dr():f.cb.push(dr)}}
+ const fA=faceIn;faceIn=(e,k,i,h)=>{if(!k||k[0]!='#')return fA(e,k,i,h);const f=folhaG(k,iKey(i)),W=e.clientWidth||h*.6,d=Math.min(2,devicePixelRatio||1),c=mk(Math.round(W*d),Math.round(W*d)),dr=()=>{const r=f.ix.didle0,x=c.getContext('2d'),z=c.width/46;x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(f.im,r[0],r[1],r[2],Math.min(r[3],46),(23-r[4])*z,4*z,r[2]*z,Math.min(r[3],46)*z)};c.style.cssText='position:absolute;width:100%;height:100%;top:0;left:0;transform:none';e.replaceChildren(c);f.ok?dr():f.cb.push(dr)}}
 /* ---------- escolher e trocar: quatro pessoas, tres cores cada ---------- */
 lookV=l=>{const[k,c]=l?quemE(l):['mul',0];return{k,c,v:[]}};
 editorA=s=>`<div class="op gente4">${GNK.map(k=>`<button type="button" data-lk="${k}" class="${s.k==k?'on':''}"><span class="gpv"></span><b>${GNT[k].n}</b></button>`).join('')}</div><h4>Roupa</h4><div class="roup">${GNT[s.k].c.map((c,i)=>`<button type="button" data-lc="${i}" class="${s.c==i?'on':''}" style="--c:${c}" aria-label="Roupa ${i+1}"><span class="gpc"></span></button>`).join('')}</div>`;

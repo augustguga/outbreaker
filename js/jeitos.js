@@ -41,7 +41,7 @@ const JEITO={
  baritono:['puxa',7,'Canta tão grave que o chão corre na direção dele.','Ande quando ele tomar fôlego.'],
  lebrumbo:['carga',5,'Bate no peito três vezes e vem.','Conte três batidas e saia do caminho.'],
  lumiaria:['leva',0,'Dança para longe, e quem segue não presta atenção no caminho.','Olhe o mapa, não a luz.'],
- cogumestre:['rege',0,'Não sai do lugar. Os outros monstros obedecem a ele.','Ele está sempre no meio do coral. Passe por fora.'],
+ cogumestre:['rege',0,'Não sai do lugar. Os outros monstros obedecem a ele.','Ele está sempre no meio dos corpos. Passe por fora.'],
  invernal:['pisca',9,'Duas cabeças se revezam. Há um instante em que as duas dormem.','Ande só nesse instante.'],
  cronocoruja:['relogio',10,'Olha e conta doze batidas. Se ainda vir você na última, vem buscar.','Saia da vista antes da décima segunda.'],
  vitralha:['hesita',9,'Três cabeças discutem no meio da perseguição.','Ganhe distância quando ela parar.'],
