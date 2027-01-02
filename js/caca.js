@@ -32,7 +32,7 @@ const seguraDe=q=>q.ev||epica(q)&&q.viu?(P.safe&&!blood()||refugio()):protegido(
 let SEN={t:0,fr:0};
 function sentidos(dt){if((SEN.t-=dt)>0)return;SEN.t=.6;if(D||R.on&&!P.som||Cut.on||P.safe||P.sub||P.paz>tick||inDun(P.y>>4)||naCid(P.x>>4,P.y>>4,3)||vale(campo()))return;
  let n=0;for(const q of mobs)if(q.pq&&(q.st=='susp'||q.viu))n++;if(n>1)return;const ch=cheira(),san=P.d.san;
- for(const q of mobs){if(q.dead||q.ev||q.viu||q.stun>0||q.st=='susp'||q.nojo>tick||q.fg>tick||!BST[q.k])continue;q.pq=0;const J=JEITO[q.k];if(!J||!J[1])continue;const s=sentDe(q.k),d=Math.hypot(q.x-P.x,q.y-P.y);if(d<44)continue;let e=0;
+ for(const q of mobs){if(q.dead||q.ap||q.ev||q.viu||q.stun>0||q.st=='susp'||q.nojo>tick||q.fg>tick||!BST[q.k])continue;q.pq=0;const J=JEITO[q.k];if(!J||!J[1])continue;const s=sentDe(q.k),d=Math.hypot(q.x-P.x,q.y-P.y);if(d<44)continue;let e=0;
   if(s=='ouve'&&P.som>70&&d<P.som*1.6)e=26;else if(s=='faro'&&ch>0&&d<ch*1.1)e=16;else if(s=='mente'&&san<50&&d<(56-san)*6)e=34;if(!e||Math.random()>.3)continue;
   q.pq=s;q.st='susp';q.alvo=[P.x+rnd(-e,e),P.y+rnd(-e,e)];q.tt=rnd(3.5,5.5);txt(q.x,q.y-MOBH(q.k)-4,'?',SENTIDO[s].c,1);grunhe(q,'duvida');if(++n>1)return}}
 /* ---------- estar sendo caçado ----------

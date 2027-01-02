@@ -67,7 +67,7 @@ window.motivo=function(S,x,y,v=.5){const A=MODE[S.m],s=60/S.bpm/4*1.15,N=NAIPE[S
 /* o motivo aparece tambem no grito de quem tem cancao */
 {const g0=grunhe;grunhe=function(q,st,o={}){const r=g0(q,st,o);if(r&&st=='viu'&&!D&&Au.ctx){const S=cancaoDe(q);if(S)motivo(S,q.x,q.y,.7)}return r}}
 // bichos do mato calam quando ha caca
-{const s0=Amb.solto;Amb.solto=function(b,n){if(PF.imer&&(Caca.CAC.f>.2||Mesa.nome=='procura'||Mesa.nome=='alivio'||P.sub))return;s0.call(this,b,n)};const k0=Amb.tick;Amb.tick=function(dt){Mesa.quieto=!!(PF.imer&&running&&P&&P.d&&(Caca.CAC.f>.2||P.sub||Mesa.nome=='procura'));k0.call(this,dt);Mesa.tick(dt)}}
+{const s0=Amb.solto;Amb.solto=function(b,n){if(PF.imer&&(Caca.CAC.f>.2||Mesa.nome=='procura'||Mesa.nome=='alivio'||P.sub))return;s0.call(this,b,n)};const k0=Amb.tick;Amb.tick=function(dt){Mesa.quieto=!!(running&&P&&P.d&&window.ESPIA&&ESPIA.q&&!ESPIA.fim||PF.imer&&running&&P&&P.d&&(Caca.CAC.f>.2||P.sub||Mesa.nome=='procura'));k0.call(this,dt);Mesa.tick(dt)}}
 /* sons da interface e avisos ficam fora do mundo: nao abafam */
 {const LIVRE=new Set(['ui','bad','lvl','win','open','coin','perf','heal','pick']),f0x=Au.fx;Au.fx=function(n){if(LIVRE.has(n)&&this.corpo){const s=this.sfx;this.sfx=this.corpo;try{f0x.call(this,n)}finally{this.sfx=s}}else f0x.call(this,n)}}
 /* ajustes */
