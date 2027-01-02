@@ -7,7 +7,7 @@ const GNT={mul:{n:'Mullet e óculos',b:'gu',c:['#3a3244','#5e3c26','#3e5040']},c
 const GNV={gu:'mul',n5:'mul',n4:'mul',d3:'mul',g1:'mul',manu:'loi',d2:'loi',n6:'loi',g3:'loi',n9:'loi',n0:'car',n1:'car',n3:'car',n8:'car',n2:'car'};
 /* quem salvou um corpo dos antigos ganha o mesmo rosto refeito no atelie novo (js/gente3c.js); um codigo '~' ja e a ficha nova */
 const GNA={mul:'~000021060*0',car:'~003000129*0',loi:'~000034004*0',mor:'~000011108*0',hua:'~010053000*0',elf:'~111025004*0',ano:'~200013031*0',sap:'~300010004*0',lag:'~400003002*0',due:'~500000000*0'},FIC={};
-const ficha=l=>{if(l&&typeof l.k=='string'&&GENTE3.vale(l.k))return regF(l.k);const k=l&&GNA[l.k]?l.k:GNV[l&&l.k]||'mor',c=l&&GNA[l.k]?clamp(l.c|0,0,2):0,g=GNA[k];return regF(g.replace('*',c))};
+const ficha=l=>{if(l&&typeof l.k=='string'&&GENTE3.vale(l.k)&&l.k[1]<'6')return regF(l.k);const k=l&&GNA[l.k]?l.k:GNV[l&&l.k]||'mor',c=l&&GNA[l.k]?clamp(l.c|0,0,2):0,g=GNA[k];return regF(g.replace('*',c))};
 const regF=k=>{if(!FIC[k]){FIC[k]=1;const q=GENTE3.abre(k),R=GENTE3.ROUPAS[q.ro],b=q.f?['g0','g1','g3'][q.cc%3]:q.r=='anao'||q.r=='sapo'?'n0':['d0','d2','d3'][q.cc%3],cor=R.c[q.cr].split(' ')[0],B=CHR[b]||CHR.d0;GNT[k]={n:GENTE3.CORPOS[q.b].n,b,r:q.r,f:q.f,c:[cor]};CHR['#'+k+'0']={...B,n:'',hs:1.18,lk:1.06,base:CHR[b]?b:'d0',top:cor}}return k};
 const quemE=l=>[ficha(l),0];
 for(const k of GNK)for(let c=0;c<3;c++){const B=CHR[GNT[k].b];CHR['#'+k+c]={...B,n:'',hs:1.18,lk:1.06,base:GNT[k].b,top:GNT[k].c[c]}}

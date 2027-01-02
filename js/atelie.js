@@ -5,7 +5,7 @@
 const G3P={},GIROQ={d:.3,r:1.26,u:Math.PI-.3,p:.7};
 function poseQ(I,n){const g=G3P[I]||(G3P[I]=GENTE3.grupos(I).reduce((a,o)=>Object.assign(a,o),{})),N=s=>+s[s.length-1];let m;
  if(n=='fala0'||n=='fala1'){const k=N(n),p=GENTE3.parado(k,I);return Object.assign(p,{h:k*.2,cab:.05*(1-2*k),mao:[[1.1,-10,.8],[.3,-4.6+k*1.6,5.2+k*.6]],cot:[null,[-1,-.5,-.4]],cur:[.5,.25]})}
- if(m=n.match(/^(machado|picareta|martelo|viva)(\d)$/))return g[m[1]][+m[2]];if(m=n.match(/^(idle|run|agi|agw|sit)(\d)$/))return g[{idle:'parado',run:'corre',agi:'agacha',agw:'espreita',sit:'descansa'}[m[1]]][+m[2]];
+ if(m=n.match(/^(danca|chora)(\d)$/))return g[m[1]][+m[2]*(m[1]=='danca'?2:1)%g[m[1]].length];if(m=n.match(/^(machado|picareta|martelo|viva)(\d)$/))return g[m[1]][+m[2]];if(m=n.match(/^(idle|run|agi|agw|sit)(\d)$/))return g[{idle:'parado',run:'corre',agi:'agacha',agw:'espreita',sit:'descansa'}[m[1]]][+m[2]];
  const S={up0:['pulo',0],fall0:['pulo',1],land0:['pulo',2],pick0:['pega',1],pick1:['pega',2],reach0:['aponta',0],hurt0:['ferido',0]}[n];if(S)return g[S[0]][S[1]];
  if(I=='d'){if(m=n.match(/^b(00|sn|hh|hs|tm|cy|cs)\d$/))return g.toca[['00','sn','hh','hs','tm','cy','cs'].indexOf(m[1])];if(m=n.match(/^c(00|sn|tm)\d$/))return g.toca_s[['00','sn','tm'].indexOf(m[1])]}
  else if(m=n.match(/^([ts])(\d)(\d)\d$/))return g[m[1]=='t'?'toca':'toca_s'][+m[3]*3+ +m[2]];return g.parado[0]}
