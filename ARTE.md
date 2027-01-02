@@ -103,3 +103,5 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - Fogueira: js/roda.js. Faixa de ícones embaixo; parado = câmera de cinema; mexeu o mouse = câmera é do jogador. O personagem senta de frente para o fogo.
 - Aprender melodia: barra de 0 a 100 (m.ap, regras.js). Cheia e capturada, vira magia.
 - Fluidez: nunca recalcular tudo no mesmo quadro. Figuras: poucas por quadro (DONO em m3d.js). Terreno: um pedaço por quadro (adianta). Voz dos monstros: segundo plano (vozw.js).
+
+- Escolha e criação de personagem: js/palco3.js, "A beira do lago". É um pedaço do mundo de verdade (M3.visita), sem recorte pintado. O Guga não quer silhueta desenhada nem deus no fundo.

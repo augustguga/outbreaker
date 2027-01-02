@@ -91,3 +91,10 @@ button.sm{min-height:34px;border-width:8px 13px;border-image-width:18px 34px;bor
 #tarja{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity 1.2s}#tarja::before,#tarja::after{content:'';position:absolute;left:0;right:0;height:7.5vh;background:#000}#tarja::before{top:0}#tarja::after{bottom:0}.filme #tarja{opacity:1}.cine #mini,.cine #hudui,.cine #roda,.cine #eng,.cine #toasts{opacity:0;transition:opacity .9s}#hudui{transition:opacity .4s}
 .apb{position:relative;display:block!important;min-width:120px;height:20px;background:#0a0708;border:1px solid #5d5862;box-shadow:inset 0 0 6px #000;overflow:hidden}.apb i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#fff6,#0000 40%,#0006),var(--c)}.apb em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff6dc;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 0 #000}
 @media(max-height:760px){#astro{display:none}}
+
+/* ---------- escolha de personagem: cartao baixo, para a cena aparecer. O equipamento abre quando voce aponta ---------- */
+#screen:has(.quatro){background:linear-gradient(#050408b0,#0000 16%,#0000 66%,#050408c8 97%)}
+.quatro{max-width:1340px;align-items:end}.quatro .pain{position:relative;padding:4px 10px 8px}.quatro .cab{background:none;padding:0 26px 0 0}.quatro .cab b{font-size:28px}.quatro .pain>p{margin:0 0 6px;text-align:left;font-size:18px;color:#c9b893}.quatro .ir{min-height:42px;font-size:22px}
+.quatro .eqs{position:absolute;right:12px;top:30px;margin:0;gap:4px;opacity:0;transition:opacity .25s;pointer-events:none}.quatro .eqs span{width:32px;height:32px}.quatro .eqs canvas,.quatro .eqs img{width:26px!important;height:26px!important}.quatro .pain:hover .eqs,.quatro .pain:focus-within .eqs{opacity:1;pointer-events:auto}.quatro .pain .moe{transition:opacity .2s}
+.quatro .lx{position:absolute;right:2px;top:2px;margin:0;width:30px;height:30px;min-height:0;padding:0;font-size:16px;opacity:.45}.quatro .lx:hover,.quatro .lx:focus{opacity:1}
+.quatro .vago{min-height:0;height:116px}.vago button{font-size:20px;gap:4px}.vago i{width:44px;height:44px;background-size:58px 58px}
