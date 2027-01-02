@@ -1,4 +1,6 @@
 'use strict';
+/* telas de rascunho (fora da pagina) ficam na memoria comum. Na placa, cada boneco copiado para o 3D fazia a placa de video esperar: medido no PC do Guga, engasgo andando de 22 para 15 ms e luta de 97 para 120 quadros */
+if(typeof HTMLCanvasElement!='undefined'){const g0=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return t=='2d'&&!this.isConnected?g0.call(this,t,{...(o||{}),willReadFrequently:true}):g0.call(this,t,o)}}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
