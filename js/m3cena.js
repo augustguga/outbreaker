@@ -17,7 +17,7 @@ const LUGAR={
 /* ---------- menu: toda vez um acampamento diferente ---------- */
 const MENU3={on:0,c:null,u:0,
  sorteia(o={}){const r=Math.random,pe=(L)=>L[Math.floor(r()*L.length)],b=o.b??pe([0,0,1,1,4,9,6,2]),et=o.et??pe([1,1,2,2,3,4]),hora=o.hora??pe([.57,.6,.66,.74,.8,.86,.9,.95]),chuva=o.chuva??(b!=4&&et>1&&r()<.22?1:0),c=LUGAR.faz({b,hora,chuva,clima:chuva?'chuva':'',dia:2,seed:o.seed});LUGAR.acampa(c,et);
-  const n=o.n??Math.min(4,1+Math.floor(r()*(et>1?4:2.4))),ks=[...GNK].sort(()=>r()-.5),an=[2.75,.38,3.75,5.65],gt=[];for(let i=0;i<n;i++)gt.push({look:{k:ks[i%ks.length],c:Math.floor(r()*3)},inst:pe(['g','a','u','a','g']),faz:i==0||r()<.3?'toca_s':'descansa',a:an[i]});LUGAR.roda(c,gt,1.9);
+  const n=o.n??Math.min(4,1+Math.floor(r()*(et>1?4:2.4))),an=[2.75,.38,3.75,5.65],gt=[];for(let i=0;i<n;i++)gt.push({look:{k:sorteiaF(r),c:0},inst:pe(['g','a','u','a','g']),faz:i==0||r()<.3?'toca_s':'descansa',a:an[i]});LUGAR.roda(c,gt,1.9);
   // de vez em quando, alguma coisa olha da beira da mata
   const B=['vulto','wendigo','espreita','figura','coruja','oco'].filter(k=>FRM[k]),k=o.k||pe(B.length?B:Object.keys(FRM)),T0=o.ja?0:9+r()*14,pz=pe([-1,1]);c.fotos.push({x:0,z:0,mx:t=>{const q=Math.floor((t-T0)/34);return c.x+(q%2?-1:1)*pz*(4.6+(q*7%3)*.7)},mz:()=>c.z-8.6,some:t=>t<T0||(t-T0)%34>7.5,d:(x,t)=>{const u=(t-T0)%34;x.globalAlpha=Math.min(1,u/1.6,(7.5-u)/1.1);mob(x,k,0,4,t,{mv:0})}});
   const a1=(r()-.5)*.5,hh=1.25+r()*.5;c.cam=t=>{const a=a1+.20*Math.sin(t*.055),d=5.9+.35*Math.sin(t*.09);return{x:c.x+Math.sin(a)*d,y:hh+.12*Math.sin(t*.13),z:c.z+Math.cos(a)*d,ax:c.x,ay:.95,az:c.z,fov:48,sobe:-.045}};const vao=(x,z)=>z>c.z+1.1&&Math.abs(x-c.x)<2.2+(z-c.z)*.38;c.limpo=(x,z)=>vao(x,z);c.raso=(x,z)=>Math.hypot(x-c.x,z-c.z)<1.7?.06:vao(x,z)?.3:1;
