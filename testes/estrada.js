@@ -1,0 +1,7 @@
+// duelo de estrada e quem passa perto dela
+const{BND,cordaB,venceB,estradaE}=require('../js/bandidos.js');let ok=0,mau=0;const t=(n,c)=>{if(c)ok++;else{mau++;console.log('FALHOU',n)}},h=s=>i=>{const x=Math.sin(s*12.9+i*78.2)*43758.5;return x-Math.floor(x)};
+t('quem acerta mais vence',venceB([[1,.5],[.8,.8]])==1&&venceB([[.2,.5],[.8,.8]])==-1&&venceB([[.5,.5]])==0);t('uma frase ruim nao decide',cordaB([[.0,.6],[1,.6],[1,.6]])>0);
+// com 70% de acerto o iniciante ganha da primeira bandida quase sempre, e sofre contra a ultima
+const sim=(ac,eu)=>{let v=0;for(let s=0;s<4000;s++){const L=[];for(let i=0;i<5;i++){const f=p=>{let c=0;for(let k=0;k<4;k++)c+=Math.random()<p;return c/4};L.push([f(eu),f(ac)])}v+=venceB(L)>0}return v/4000};const a=sim(BND[0].ac,.75),b=sim(BND[4].ac,.75);t('facil de verdade: '+a.toFixed(2),a>.7);t('dificil de verdade: '+b.toFixed(2),b<.35);
+let pb=0,pm=0,lm=0;for(let s=0;s<4000;s++){const c={h:h(s),noites:5},r=estradaE(c,{k:s%3?'mercador':''},5,6),l=estradaE(c,{k:s%3?'mercador':''},60,6);pb+=r.k=='bandidos';pm+=r.k=='mercador';lm+=l.k=='mercador';if(l.k=='bandidos')mau++}t('perto da estrada tem bandido: '+pb/4000,pb>600&&pb<1000);t('perto tem mais mercador que longe',pm>lm*1.5);t('nivel 1 nao e roubado',[...Array(200).keys()].every(s=>estradaE({h:h(s),noites:5},{k:''},5,1).k!='bandidos'));t('nas duas primeiras noites nao',[...Array(200).keys()].every(s=>estradaE({h:h(s),noites:1},{k:'bardo'},5,9).k=='bardo'));
+console.log(`estrada: ${ok} certos, ${mau} errados`);process.exit(mau?1:0);
