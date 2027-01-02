@@ -1,5 +1,5 @@
 'use strict';
-/* ================= TRILHA ORIGINAL DE OUTBREAKER: rock, horror, medieval e lo-fi, por contexto =================
+/* ================= TRILHA ORIGINAL DE OUTBREAK: rock, horror, medieval e lo-fi, por contexto =================
    Cada tema e uma partitura curta, composta para o jogo e tocada na hora pelo sintetizador.
    Para trocar um tema, mude so a linha dele. tom: nota MIDI; modo: menor, frigio, dorico, harm (menor harmonica) ou dom (frigio dominante);
    ac: graus dos acordes, um por compasso; mel: melodia de cada compasso em grau.duracao (em tempos), '-' e pausa;
