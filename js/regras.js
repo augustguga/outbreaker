@@ -103,4 +103,7 @@ function tamborT(kit,p,sr,rn=Math.random){const S={cru:{bd:[150,42,.28],sn:[210,
  let m=0;for(const v of o)m=Math.max(m,Math.abs(v));for(let i=0;i<L;i++)o[i]/=m||1;return o}
 /* ---------- fundir: duas pecas do mesmo tipo e raridade viram uma melhor ---------- */
 const podeF=(a,b)=>!!a&&!!b&&a!==b&&a.slot==b.slot&&a.rar==b.rar&&a.rar<4;
-if(typeof module!='undefined')module.exports={PESOS,pesoN,PODEL,podDe,CLSEL,AFINC,afinP,COMBO,comboDe,VAGASP,vagasP,encheP,CORTEP,NIVM,nivMel,tocouM,faltaM,raroDe,ESTAG,estagA,nivelAc,BIOE,ENC,CHANCE,sorteiaE,VIZ,vizinhoA,TIMB,timbDe,ondaT,tamborT,podeF,DONOS};
+/* ---------- aprender: cada rodada enche a barra pela parte que voce acertou. Duas rodadas boas bastam; o que ja encheu nao volta ---------- */
+const ganhoA=(f,mais=0)=>Math.max(0,Math.min(1,f))*(56+mais*8);
+function aprendeM(m,f,mais=0){m.b=Math.max(m.b||0,Math.round(f*100));const a=m.p>0?100:m.ap||0,g=ganhoA(f,mais);m.ap=Math.min(100,Math.round((a+g)*10)/10);if(m.p>0||!(m.v>0)||m.ap<100)return{entrou:false,ap:m.ap,ja:m.p>0};m.p=1;return{entrou:true,ap:100}}
+if(typeof module!='undefined')module.exports={ganhoA,aprendeM,PESOS,pesoN,PODEL,podDe,CLSEL,AFINC,afinP,COMBO,comboDe,VAGASP,vagasP,encheP,CORTEP,NIVM,nivMel,tocouM,faltaM,raroDe,ESTAG,estagA,nivelAc,BIOE,ENC,CHANCE,sorteiaE,VIZ,vizinhoA,TIMB,timbDe,ondaT,tamborT,podeF,DONOS};

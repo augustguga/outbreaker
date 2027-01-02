@@ -1,5 +1,5 @@
 'use strict';
-/* ---------- cancoes originais do OUTBREAKER. grau.duracao em 16 passos por compasso; - e pausa ---------- */
+/* ---------- cancoes originais do OUTBREAK. grau.duracao em 16 passos por compasso; - e pausa ---------- */
 const MODE={maior:[0,2,4,5,7,9,11],menor:[0,2,3,5,7,8,10],dorico:[0,2,3,5,7,9,10],frigio:[0,1,3,5,7,8,10],mixo:[0,2,4,5,7,9,10]};
 const BUFN={speed:['Pés leves','anda mais rápido'],def:['Couraça de som','mais defesa'],gather:['Mãos fartas','coleta rende mais'],luck:['Boa estrela','mais sorte nos achados'],san:['Mente quieta','medo pesa menos'],hp:['Peito aberto','mais vida'],crit:['Ouvido fino','mais críticos'],dmg:['Punho firme','mais dano'],leech:['Seiva','rouba vida']};
 const SONG={

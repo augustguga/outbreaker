@@ -1,0 +1,30 @@
+'use strict';
+/* ================= RODA: a fogueira como lugar de ficar =================
+   Sentar nao abre mais uma janela: so uma faixa de icones. Arrastar gira a camera; parado, ela passeia em planos de cinema e corta no compasso. */
+{const $r=document.createElement('nav');$r.id='roda';$r.hidden=true;$r.setAttribute('aria-label','Fogueira');document.body.append($r);const fr=document.createElement('div');fr.id='tarja';document.body.append(fr);
+const IT=[['treino','Melodias','partitura'],['musica','Canções','guitarra'],['panela','Panela','o52'],['dorme','Dormir','o191'],['pecas','Acampamento','t:martelo'],['solo','Repertório','livro']];let mm=-9,lx=0,ly=0,vis='';
+const fogo=()=>running&&P&&P.sit&&P.sit.fire&&!D&&!Cut.on;
+const sA=sitAt;sitAt=function(...a){UI.cab='';M3.mx=tick;const r=sA.apply(this,a);if(P.sit&&P.sit.fire&&!P.d.vroda){P.d.vroda=1;UI.toast('Arraste para girar a câmera. Parado, ela passeia sozinha.','#ffcf8a')}return r};
+const sh=UI.show;UI.show=function(p){if(p=='camp'&&fogo()&&!this.cab){if(this.open)this.close();return}return sh.call(this,p)};const cl0=UI.close;UI.close=function(...a){const k=this.open;cl0.apply(this,a);if(k=='camp'){this.cab='';M3.mx=tick}};
+$r.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();const k=b.dataset.r;if(k=='sai')return standUp();if(k=='and')return UI.act.wand&&UI.act.wand();if(k=='solo')return UI.show('solo');if(UI.open=='camp'&&UI.cab==k)return UI.close();UI.cab=k;UI.open=='camp'?UI.re():sh.call(UI,'camp')};
+addEventListener('mousemove',e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>4){lx=e.clientX;ly=e.clientY;mm=tick}},true);addEventListener('keydown',()=>{mm=tick},true);
+setInterval(()=>{const f=fogo(),on=f&&!R.on;$r.hidden=!on;document.body.classList.toggle('nofogo',!!f);const ci=f&&M3.cineOn&&tick-mm>2.6&&!UI.open;document.body.classList.toggle('cine',!!ci);document.body.classList.toggle('filme',!!ci&&!R.on);if(!on){vis='';return}const k=[UI.open=='camp'?UI.cab:'',visitor?1:0].join();if(k==vis)return;vis=k;$r.innerHTML=IT.map(i=>`<button data-r="${i[0]}" class="${UI.open=='camp'&&UI.cab==i[0]?'on':''}"><i data-ic="${i[2]}" data-sz="40"></i><span>${i[1]}</span></button>`).join('')+(visitor?'<button data-r="and" class="vis"><i data-ic="manto" data-sz="40"></i><span>Andarilho</span></button>':'')+'<button data-r="sai"><b aria-hidden="true">⤴</b><span>Levantar</span></button>';UI.icons($r)},160);
+/* ---------- planos ---------- */
+const{sin,cos,PI,hypot,min,max,atan2,floor,abs}=Math,T2=PI*2,sm=(a,b,v)=>{v=min(1,max(0,(v-a)/(b-a)));return v*v*(3-2*v)},mi=(a,b,k)=>a+(b-a)*k;let pl=null,ult=-1,t0=0,bar=-1,ini=0,de=null;
+// cada plano devolve onde a camera esta, para onde olha e a lente. F fogo, O voce, a angulo de voce em volta do fogo, h chao
+const PLANOS=[
+ {n:'volta',d:17,p:(u,c)=>{const a=c.a+c.v*(.95+u*1.15),r=4.5-.5*u;return[c.F[0]+cos(a)*r,c.h+1.75-.35*u,c.F[1]+sin(a)*r,mi(c.F[0],c.O[0],.5),c.h+.75,mi(c.F[1],c.O[1],.5),46]}},
+ {n:'maos',d:9,toca:1,p:(u,c)=>{const a=c.a+PI+c.v*(.62-.34*u),r=1.55;return[c.O[0]+cos(a)*r,c.h+.86+.10*u,c.O[1]+sin(a)*r,c.O[0],c.h+.62,c.O[1],38]}},
+ {n:'brasa',d:12,p:(u,c)=>{const a=c.a+PI+c.v*(.74-.26*u),r=2.7;return[c.F[0]+cos(a)*r,c.h+.5+.12*u,c.F[1]+sin(a)*r,mi(c.F[0],c.O[0],.62),c.h+.86,mi(c.F[1],c.O[1],.62),43]}},
+ {n:'rosto',d:9,toca:1,p:(u,c)=>{const a=c.a+PI-c.v*(.78-.22*u),r=1.28-.08*u;return[c.O[0]+cos(a)*r,c.h+1.12,c.O[1]+sin(a)*r,c.O[0],c.h+1.03,c.O[1],33]}},
+ {n:'costas',d:12,p:(u,c)=>{const a=c.a+c.v*(.66-.10*u),r=c.r+1.7-.2*u;return[c.F[0]+cos(a)*r,c.h+1.6-.15*u,c.F[1]+sin(a)*r,c.F[0],c.h+.55,c.F[1],44]}},
+ {n:'copa',d:11,so:1,p:(u,c)=>{const a=c.a+c.v*1.9,r=2.1,k=sm(.1,1,u);return[c.F[0]+cos(a)*r,c.h+.5,c.F[1]+sin(a)*r,mi(c.F[0]-cos(a)*3,mi(c.F[0],c.O[0],.5),k),c.h+mi(6.5,.8,k),mi(c.F[1]-sin(a)*3,mi(c.F[1],c.O[1],.5),k),50]}},
+ {n:'longe',d:14,p:(u,c)=>{const a=c.a+c.v*(1.55+.12*u),r=8.6-2.2*u;return[mi(c.F[0],c.O[0],.5)+cos(a)*r,c.h+2.7-.7*u,mi(c.F[1],c.O[1],.5)+sin(a)*r,mi(c.F[0],c.O[0],.5),c.h+.8,mi(c.F[1],c.O[1],.5),40]}}];
+// so vale o plano que enxerga: nada solido nem morro entre a lente e quem importa
+const limpo=(q,F)=>{const at=M3.K.altT,G=[visitor,...npcs,...(typeof MORA!='undefined'?MORA.L:[]),...Net.list(),...mobs].filter(Boolean);for(const g of G){const X=g.x/16,Z=g.y/16,dx=q[0]-q[3],dz=q[2]-q[5],l=dx*dx+dz*dz||1,k=min(1.15,max(0,((X-q[3])*dx+(Z-q[5])*dz)/l));if(k>.18&&hypot(q[3]+dx*k-X,q[5]+dz*k-Z)<.75)return 0}if(q[1]<at(q[0],q[2])+.22)q[1]=at(q[0],q[2])+.22;for(let i=1;i<=12;i++){const u=i/12,x=mi(q[3],q[0],u),y=mi(q[4],q[1],u),z=mi(q[5],q[2],u);if(y<at(x,z)+.05)return 0;const o=OBJ[W.o(floor(x),floor(z))];if(o&&o.s&&hypot(floor(x)+.5-F[0],floor(z)+.5-F[1])>.9&&hypot(floor(x)+.5-x,floor(z)+.5-z)<.5&&y<at(x,z)+2.6)return 0}return 1};
+M3.cineOn=0;M3.cine=(dt,t)=>{const f=P.sit&&P.sit.fire&&!D&&M3.ok,C=M3.K.cam();if(!f||UI.open||M3.arr||t-(M3.mx||-9)<(R.on?3.2:5)){if(M3.cineOn){M3.cineOn=0;M3.corte=0}return 0}
+ const F=[P.sit.fire[0]/16,P.sit.fire[1]/16],O=[P.x/16,P.y/16],a=atan2(O[1]-F[1],O[0]-F[0]),c={F,O,a,r:hypot(O[0]-F[0],O[1]-F[1]),h:M3.K.altT(...O),v:1};
+ const b=R.on&&R.now(),bi=b?b.i:-1,T=t-t0;let troca=!M3.cineOn||!pl||T>pl.d;if(b&&M3.cineOn&&pl){/* tocando: corta no comeco do compasso */troca=T>pl.d+6||bi!=bar&&bi%2==0&&T>pl.d*.62}bar=bi;
+ if(troca){const novo=!M3.cineOn;if(novo){ini=t;const q=C.position;de=[q.x,q.y,q.z]}M3.cineOn=1;let k=ult,g=0;do{k=novo&&g<2&&!M3.pl0?0:floor(Math.random()*PLANOS.length);c.v=Math.random()<.5?1:-1;pl=PLANOS[k];pl.v=c.v;g++}while(g<26&&(k==ult&&!novo||pl.so&&R.on||!limpo(pl.p(0,c),F)||!limpo(pl.p(.9,c),F)));if(g>=26){M3.cineOn=0;M3.mx=t;return 0}ult=k;t0=t}
+ c.v=pl.v;const u=min(1.15,(t-t0)/pl.d),q=pl.p(u,c),e=pl==PLANOS[0]&&t-ini<2.6&&t0-ini<.1?sm(0,2.6,t-ini):1,at=M3.K.altT,y=max(q[1],at(q[0],q[2])+.2);
+ C.position.set(mi(de[0],q[0],e)+.012*sin(t*.9),mi(de[1],y,e)+.010*sin(t*1.3),mi(de[2],q[2],e));C.lookAt(q[3],q[4],q[5]);const fo=mi(58,q[6],e);if(abs(C.fov-fo)>.01){C.fov=fo;C.updateProjectionMatrix()}return 1}}

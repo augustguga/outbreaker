@@ -3,17 +3,17 @@
    S no desenho do compasso e a vez do chefe. faz recebe as notas da frase e devolve as notas do compasso especial;
    vel muda o andamento daquele compasso; fim diz o que acontece conforme o acerto (a) e os toques fora de hora (fora). */
 const CHEFES=[
- {n:'Badalada',lab:'SÓ NO SINO',col:'#c08aff',pad:'AADASA',regra:'O sino bate duas vezes. Toque só com ele: nota fora de hora dói.',
+ {n:'Duas Batidas',lab:'SÓ NAS DUAS',col:'#c08aff',pad:'AADASA',regra:'O olho pendurado bate duas vezes. Toque só com ele: nota fora de hora dói.',
   faz:c=>{const f=c.frase(c.i);return pega(f,[0,8])},fim:(a,fora)=>({fere:fora*.12,quebra:a>=.99&&!fora})},
- {n:'Cânone',lab:'REPITA A FRASE',col:'#ffb45a',pad:'AASADA',regra:'O coro devolve o seu último compasso. Toque a mesma frase de novo.',
+ {n:'Cânone',lab:'REPITA A FRASE',col:'#ffb45a',pad:'AASADA',regra:'Os rostos devolvem o seu último compasso. Toque a mesma frase de novo.',
   faz:c=>copia(c.frase(c.i-1)),fim:a=>({quebra:a>=.9,para:a>=.9?1:0})},
- {n:'Fole',lab:'INSPIRE',col:'#8fd8ff',pad:'AADASF',regra:'O órgão respira: um compasso lento, outro rápido. Acompanhe o fôlego dele.',vel:i=>[1,1,.84,1.14][((i%4)+4)%4],
+ {n:'Fôlego',lab:'INSPIRE',col:'#8fd8ff',pad:'AADASF',regra:'O peito dele respira: um compasso lento, outro rápido. Acompanhe o fôlego dele.',vel:i=>[1,1,.84,1.14][((i%4)+4)%4],
   faz:c=>copia(c.frase(c.i)),fim:a=>({cura:a>=.85?.05:0,quebra:a>=.95})},
  {n:'Véu',lab:'DE MEMÓRIA',col:'#f0d8ff',pad:'AASDAA',regra:'O véu cobre as notas. É a frase que você acabou de tocar: repita de memória.',oculta:1,
   faz:c=>copia(c.frase(c.i-1)),fim:a=>({quebra:a>=.8,para:a>=.95?1:0})},
  {n:'Espelho',lab:'DE TRÁS PARA A FRENTE',col:'#fff0a8',pad:'AASADA',regra:'O serafim vira a frase ao contrário: a última nota vem primeiro.',
   faz:c=>espelho(c.frase(c.i-1)),fim:a=>({quebra:a>=.9})},
- {n:'Contratempo',lab:'NO CONTRATEMPO',col:'#ffe45c',pad:'AADASF',regra:'O tambor empurra tudo para o meio do tempo. Toque no "e", não no número.',
+ {n:'Contratempo',lab:'NO CONTRATEMPO',col:'#ffe45c',pad:'AADASF',regra:'O salto dele empurra tudo para o meio do tempo. Toque no "e", não no número.',
   faz:c=>desloca(c.frase(c.i),2),fim:a=>({quebra:a>=.85})}];
 const REGENTE={n:'Fermata',lab:'SILÊNCIO',col:'#c08aff',pad:'AADASF',regra:'Quando ele ergue o cetro, pare. Qualquer som nesse compasso dói.',
  faz:()=>[],fim:(a,fora)=>({fere:Math.min(1,fora*.3),quebra:!fora,cura:fora?0:.03})};
