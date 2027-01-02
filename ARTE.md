@@ -105,3 +105,10 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - Fluidez: nunca recalcular tudo no mesmo quadro. Figuras: poucas por quadro (DONO em m3d.js). Terreno: um pedaço por quadro (adianta). Voz dos monstros: segundo plano (vozw.js).
 
 - Escolha e criação de personagem: js/palco3.js, "A beira do lago". É um pedaço do mundo de verdade (M3.visita), sem recorte pintado. O Guga não quer silhueta desenhada nem deus no fundo.
+
+## Gente feita no jogo (ateliê)
+- `js/gente3.js` (contas, malha, poses, texturas, instrumentos) e `js/gente3c.js` (raças, corpos, rostos, cabelos, roupas, chapéus) geram o personagem na hora. Não há mais arquivo pronto por personagem.
+- A ficha salva é `look.k = '~' + 11 letras`: raça, sexo, corpo, rosto, cabelo, cor do cabelo, pele, enfeite, roupa, cor da roupa, chapéu. Os dez corpos antigos viram fichas em `GNA` (js/gente.js), então saves antigos continuam valendo.
+- 3D: `pessoa()` em `js/m3d.js`, calculado em `js/gentew.js`. 2D (retratos, rostos, cenas): `js/atelie.js`. Tela: `js/criar.js`.
+- Roupa nova: uma linha em `ROUPAS`, texturas em `TXR`, a peça dentro de `G.corpo` e o chapéu em `chapeu`. A ordem da lista não pode mudar. Teste: `node testes/atelie.js`.
+- `assets/m3/g` e as folhas `assets/gente/{mul,car,loi,mor,hua,elf,ano,sap,lag,due}*` ficaram sem uso.
