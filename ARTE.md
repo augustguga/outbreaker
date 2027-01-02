@@ -130,3 +130,9 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - Estrada velha: `M3.estrada(x,y)` em js/m3camp.js, mesma linha de `Regioes.trilha`; é só desenho, vale em mundo salvo.
 - Assento: `M3.assentos` e `M3.viraT`; poses `banco`, `toca_b`, `palma` em js/gente3.js. Desenho e lugar de sentar são a mesma lista.
 - Entrada sem relâmpago: `RAIO` (js/corrompe.js) devolve sempre zero.
+
+## O que sobrou (v68)
+- `js/estrut.js`: castelo, cemitério, capela, vila, torre e círculo. Um por casa de 96 passos, planta em letras (`PLANTA`, `LETRA`), teste em `testes/estrut.js` (todo baú e braseiro precisa ser alcançável). Objetos 210 a 229.
+- Três perguntas: por quê (HIST), o que ganha (baú, altar, cova), o que muda (braseiro 226 vira 227: luz segura para sempre).
+- Mundo antigo: `migraEst` guarda em `estN` e `estB` o que já foi pisado ou construído; ali nada aparece.
+- Beira da estrada: `World.beira` põe placa (218), carroça (217), ossada e cruz. Modelos em `js/m3estrut.js`; vultos ao longe em `js/m3longe.js`.
