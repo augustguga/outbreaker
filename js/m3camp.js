@@ -36,17 +36,25 @@ M3.campoInicia=()=>{const K=M3.K,X=K.X,por=(k,x,y,z,...r)=>M3.limpo&&M3.limpo(x,
  function fio(x,y,z,l,ry,rx){const o=K.IN.cordao[0],i=o.count;if(i>=90)return;E.set(rx,ry,0,'YXZ');o.setMatrixAt(i,m4.compose(V.set(x,y,z),Q.setFromEuler(E),S.set(.02,.02,l)));o.count=i+1}
 /* ---------- onde cada coisa fica ---------- */
  let C=[],TE=new Map();const BANC=[26,27,50,51,53,69,70,28],kk=(x,y)=>x*65537+y,livre=(x,y)=>!W.o(x,y)&&W.g(x,y)!=0&&!W.t(x,y)&&!(OBJ[W.o(x,y)]||{}).w;
+ /* troncos em volta do fogo: desenho e lugar de sentar sao a mesma lista */
+ const lugares=c=>{const L=[];if(c.n<2&&!M3.assentoF)return L;const g=M3.assentoF||Array.from({length:c.n+1},(_,i)=>i/(c.n+1)*T2+hash2(c.x,c.y,306)*6);for(const a of g){const x=c.x+.5+cos(a)*1.75,z=c.y+.5+sin(a)*1.75;if(M3.assentoF||livre(floor(x),floor(z)))L.push([x,z,a])}return L};
+ M3.assentos=(x,y)=>{const c=C.find(f=>hypot(f.x-x,f.y-y)<1.5);return c?lugares(c).map(q=>[q[0]*16,q[1]*16,q[2]]):[]};
+ /* tronco caido perto do fogo fica de lado para ele; quem senta olha para o fogo */
+ M3.viraT=(x,y)=>{let b=null,m=5.5;for(const c of C){const d=hypot(c.x-x,c.y-y);if(d<m){m=d;b=c}}return b?atan2(b.x-x,b.y-y):hash2(x,y,12)*T2};K.M(59,(x,y,z,g,a,b,c,o,i,j)=>por('tronco',x,y-.15,z,1,M3.viraT(i,j)));
+ M3.noBanco=(x,y)=>{if(W.o(x>>4,y>>4)==59)return 1;for(const c of C)if(hypot(c.x*16+8-x,c.y*16+8-y)<40)for(const q of lugares(c))if(hypot(q[0]*16-x,q[1]*16-y)<5)return 1;return 0};
  M3.antes=(cx0,cy0,r)=>{C=[];TE=new Map();for(let b=cy0-r;b<=cy0+r;b++)for(let a=cx0-r;a<=cx0+r;a++){const c=W.chunk(a,b);for(let i=0;i<256;i++)if(c.o[i]==24)C.push([a*16+i%16,b*16+(i>>4)])}
   C=C.filter((f,i)=>!C.slice(0,i).some(g=>hypot(g[0]-f[0],g[1]-f[1])<7)).map(f=>{if(M3.etapaF)return{x:f[0],y:f[1],n:M3.etapaF};const c=campo(f[0]*16+8,f[1]*16+8);return{x:f[0],y:f[1],n:c&&hypot((c.x>>4)-f[0],(c.y>>4)-f[1])<7?etapaC(c)||1:1}});
   for(const c of C){const R=[0,2.3,3.8,5.6,7.6][c.n];for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const x=c.x+i,y=c.y+j,g=W.g(x,y),d=hypot(i,j)+(vnoise(x/2.2,y/2.2,W.seed+77)-.5)*2.6;if(d<R&&![0,7,8,11].includes(g))TE.set(kk(x,y),c.n>3&&d<2.6?2:1)}
    // trilha batida ate cada coisa construida
    if(c.n>1)for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const o=OBJ[W.o(c.x+i,c.y+j)];if(!o||!o.b||o.w&&!o.door)continue;const n=max(Math.abs(i),Math.abs(j));for(let k=0;k<=n;k++){const x=round(c.x+i*k/n+(k&&k<n?sin(k*1.1+i)*.45:0)),y=round(c.y+j*k/n),g=W.g(x,y);if(![0,7,8,11].includes(g)&&!TE.has(kk(x,y)))TE.set(kk(x,y),c.n>3?2:1)}}}};
- M3.pisado=(x,y)=>TE.has(kk(x,y));M3.trilha=(x,y,t,q,D)=>{const v=TE.get(kk(x,y));if(v)D[q]=v};
+ /* estrada velha: terra batida com pedra solta, a mesma linha que liga os marcos. Guardada por pedaco, porque a conta e cara */
+ const ES=new Map();let esd=null;const estrada=M3.estrada=(x,y)=>{if(!W.reg||y>=DY0-12)return 0;if(esd!==W.seed){esd=W.seed;ES.clear()}const k=(x>>4)*65537+(y>>4);let c=ES.get(k);if(!c){c=new Uint8Array(256);const a=x>>4<<4,b=y>>4<<4;if(W.reg.trilha(a+8,b+8)<99||W.reg.trilha(a,b)<99||W.reg.trilha(a+15,b+15)<99||W.reg.trilha(a+15,b)<99||W.reg.trilha(a,b+15)<99)for(let i=0;i<256;i++){const d=W.reg.trilha(a+(i&15),b+(i>>4));c[i]=d<1.35?2:d<2.1&&hash2(a+(i&15),b+(i>>4),88)<.45?1:0}if(ES.size>900)ES.clear();ES.set(k,c)}return c[(y&15)*16+(x&15)]};
+ M3.pisado=(x,y)=>TE.has(kk(x,y))||estrada(x,y)==2;M3.trilha=(x,y,t,q,D)=>{const v=TE.get(kk(x,y));if(v){D[q]=v;return}if(t&&t!=7&&t!=8&&t!=11&&estrada(x,y))D[q]=t==4||t==5?2:1};
  const PR=[['lenhaP',1],['sacos',.95],['tocoM',1],['varal',1],['sacos',1],['lenhaP',.85],['varal',.95],['sacos',.9],['caixas',.9],['barril',.95],['lenhaP',1],['sacos',1.05],['caixas',1]];
  const pl=M3.plantas;M3.plantas=()=>{pl&&pl();for(const c of C){const h=(i,s)=>hash2(c.x+i*13,c.y-i*7,s),P2=(x,z)=>altT(x,z);
    // tralha: poucas coisas no pouso, muita no assentamento
    const us=new Set(),n=[0,1,4,8,13][c.n];for(let i=0;i<n;i++)for(let q=0;q<10;q++){const a=h(i*11+q,301)*T2,r=2.8+h(i*3+q,302)*(1.2+c.n*1.1),x=c.x+round(cos(a)*r),y=c.y+round(sin(a)*r);if(!livre(x,y)||us.has(kk(x,y)))continue;us.add(kk(x,y));const X1=x+.5+(h(i,303)-.5)*.3,Z1=y+.5+(h(i,304)-.5)*.3;por(PR[i][0],X1,P2(X1,Z1),Z1,PR[i][1],atan2(c.x+.5-X1,c.y+.5-Z1)+(h(i,305)-.5)*.9);break}
-   if(c.n>1)for(let i=0;i<c.n+1;i++){const a=i/(c.n+1)*T2+h(0,306)*6,x=c.x+.5+cos(a)*1.75,z=c.y+.5+sin(a)*1.75;if(livre(floor(x),floor(z)))por('assento',x,P2(x,z),z,.95,-a+PI/2)}
+   for(const[x,z,a]of lugares(c))por('assento',x,P2(x,z),z,.95,-a+PI/2)
    if(c.n>2){const R=c.n>3?8.8:6.8,N=c.n>3?26:18,ab=h(0,307)*T2;for(let i=0;i<N;i++){const a=i/N*T2,x=c.x+.5+cos(a)*R*(1+.05*sin(i*2.3)),z=c.y+.5+sin(a)*R*(1+.05*cos(i*1.7));let da=Math.abs(((a-ab)%T2+T2+PI)%T2-PI);if(da<.34||i%7==3||!livre(floor(x),floor(z)))continue;por('palica',x,P2(x,z),z,1+.1*(i%3),atan2(cos(a),sin(a)))}
     const x=c.x+.5+cos(ab)*R,z=c.y+.5+sin(ab)*R;if(c.n>3&&livre(floor(x),floor(z))){por('portaoA',x,P2(x,z),z,1,atan2(cos(ab),sin(ab)));K.halo(x,P2(x,z)+2.1,z,'#ffa040',2.4)}}
    if(c.n>3)for(let q=0;q<16;q++){const a=h(q,308)*T2,x=c.x+round(cos(a)*6.6),y=c.y+round(sin(a)*6.6);let ok=1;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(!livre(x+i,y+j))ok=0;if(!ok)continue;const X1=x+.5,Z1=y+.5,Y=P2(X1,Z1);por('torreV',X1,Y-.1,Z1,1,round(h(0,309)*4)*PI/2);K.halo(X1+.5,Y+5.4,Z1+.6,'#ffa040',3);break}

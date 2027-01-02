@@ -3,10 +3,10 @@
    assets/capa-verde.webp e assets/capa-sangue.webp sao o mesmo desenho, com o mesmo enquadramento. O logo troca junto (assets/ui/logo*.webp) */
 const RAIO={prox:4,t0:-9,n:0,dur:1.5,
  // 0 = verde, 1 = corrompido. Um corte seco, uma falha curta e a volta devagar. Sem piscar rapido, por causa de quem tem sensibilidade a luz
- k(t){const u=t-this.t0;if(u<0||u>this.dur)return 0;if(!this.forte())return Math.sin(u/this.dur*Math.PI);return u<.34?1:u<.44?.25:u<.95?1:1-(u-.95)/(this.dur-.95)},
+ k(){return 0},k0(t){const u=t-this.t0;if(u<0||u>this.dur)return 0;if(!this.forte())return Math.sin(u/this.dur*Math.PI);return u<.34?1:u<.44?.25:u<.95?1:1-(u-.95)/(this.dur-.95)},
  forte:()=>!!PF.clarao&&!matchMedia('(prefers-reduced-motion:reduce)').matches,
- luz(t){const u=t-this.t0;return !this.forte()||u<0||u>.3?0:Math.pow(1-u/.3,2)},
- passo(t){if(t<this.t0)this.t0=-9;if(this.t00===undefined){this.t00=t;this.prox=t+4}if(t>this.prox){this.t0=t;this.n++;this.sd=Math.random()*999|0;this.prox=t+9+Math.random()*7;try{Au.ctx&&Au.ctx.state=='running'&&Amb.trovao(.8,.25)}catch(e){}}const k=this.k(t);if(k!==this.u){this.u=k;document.documentElement.style.setProperty('--sangue',k.toFixed(3))}return k}};
+ luz(){return 0},luz0(t){const u=t-this.t0;return !this.forte()||u<0||u>.3?0:Math.pow(1-u/.3,2)},
+ /* a entrada e calma: logo parado, sem relampago e sem a troca para a versao corrompida */passo(){return 0},passo0(t){if(t<this.t0)this.t0=-9;if(this.t00===undefined){this.t00=t;this.prox=t+4}if(t>this.prox){this.t0=t;this.n++;this.sd=Math.random()*999|0;this.prox=t+9+Math.random()*7;try{Au.ctx&&Au.ctx.state=='running'&&Amb.trovao(.8,.25)}catch(e){}}const k=this.k(t);if(k!==this.u){this.u=k;document.documentElement.style.setProperty('--sangue',k.toFixed(3))}return k}};
 const CAPV=new Image(),CAPS=new Image();/* as duas pinturas da capa deram lugar ao acampamento em 3D (js/m3cena.js) */
 // o raio desce em galhos, diferente a cada vez
 function riscoCapa(x,w,h,sd,al){if(al<=0)return;const ramo=(a,b,c,l,e,n)=>{x.lineWidth=e;x.beginPath();x.moveTo(a,b);for(let i=0;i<n;i++){a+=Math.cos(c)*l+(hash2(i,sd+n,7)-.5)*l*1.5;b+=Math.sin(c)*l;x.lineTo(a,b);if(e>1.5&&hash2(i,sd,9)>.72){const A=a,B=b;x.stroke();ramo(A,B,c+(hash2(i,sd,11)-.5)*1.7,l*.62,e*.45,7);x.lineWidth=e;x.beginPath();x.moveTo(A,B)}}x.stroke()};
