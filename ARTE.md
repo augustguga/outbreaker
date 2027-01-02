@@ -112,3 +112,9 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - 3D: `pessoa()` em `js/m3d.js`, calculado em `js/gentew.js`. 2D (retratos, rostos, cenas): `js/atelie.js`. Tela: `js/criar.js`.
 - Roupa nova: uma linha em `ROUPAS`, texturas em `TXR`, a peça dentro de `G.corpo` e o chapéu em `chapeu`. A ordem da lista não pode mudar. Teste: `node testes/atelie.js`.
 - `assets/m3/g` e as folhas `assets/gente/{mul,car,loi,mor,hua,elf,ano,sap,lag,due}*` ficaram sem uso.
+
+## Céu, tempo, luz e gestos
+- `js/m3ceu.js`: o céu de cada dia sai de `ceuDia(dia, semente, bioma)`: 4 pores do sol (`PORES`), 5 noites (`NOITES`), fase da lua. Lua de Sangue vira redemoinho. Chuva em riscos, raio e arco-íris também moram aqui.
+- Feixes entre as árvores, sombra de nuvem, canto escuro e chão molhado ficam no acabamento (`js/m3luz.js`, bloco FEIXE). Na qualidade mais baixa esse bloco desliga sozinho.
+- Gestos: poses em `gestos()` e `luzes()` de `js/gente3.js` (`l_` = com luz na mão). O punho de cada quadro sai em `o.mao`; `js/m3mao.js` prende a tocha, o lampião, a vara, a garrafa e a pedra.
+- Testar um céu: `M3.ceuFixo={por:0,noi:1,cob:.45,fase:.5}` e `WM.data.time`.
