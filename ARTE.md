@@ -118,3 +118,8 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - Feixes entre as árvores, sombra de nuvem, canto escuro e chão molhado ficam no acabamento (`js/m3luz.js`, bloco FEIXE). Na qualidade mais baixa esse bloco desliga sozinho.
 - Gestos: poses em `gestos()` e `luzes()` de `js/gente3.js` (`l_` = com luz na mão). O punho de cada quadro sai em `o.mao`; `js/m3mao.js` prende a tocha, o lampião, a vara, a garrafa e a pedra.
 - Testar um céu: `M3.ceuFixo={por:0,noi:1,cob:.45,fase:.5}` e `WM.data.time`.
+
+## Rodada do medo (v66)
+- `js/rumo.js`: todo monstro contorna obstáculos (`caminhoB`, ligado em `mv`). ESPREITA: os donos das casas saíram do sorteio comum; aparecem um por vez, mudos, ao lado de um tronco (`q.ap`), no máximo uma vez por dia do jogo (duas com lucidez abaixo de 40%).
+- `js/m3delirio.js`: o delírio das lutas, dentro da película, só atrás do monstro. Cores em `M3.DELIRIO.cor`, desenho por `dm`.
+- A luta nunca usa o palco antigo quando há 3D: se falhar, `reserva()` segura o último quadro e o motivo fica em `localStorage.ob_falha3d`.
