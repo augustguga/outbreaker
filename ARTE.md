@@ -136,3 +136,11 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - Três perguntas: por quê (HIST), o que ganha (baú, altar, cova), o que muda (braseiro 226 vira 227: luz segura para sempre).
 - Mundo antigo: `migraEst` guarda em `estN` e `estB` o que já foi pisado ou construído; ali nada aparece.
 - Beira da estrada: `World.beira` põe placa (218), carroça (217), ossada e cruz. Modelos em `js/m3estrut.js`; vultos ao longe em `js/m3longe.js`.
+
+## Fogueira, barraca e estrada (v69)
+- `js/gente3c.js`: sete corpos de estrada (gnomo, gigante, fada, espírito, raposa, urso, coruja) no mesmo ateliê; nunca aparecem na criação de personagem.
+- `js/m3gente.js`: `FIG` diz quem é quem; todo mundo que `hero()` desenha fica em pé em 3D. Gestos extras: `p3`, `olha`, `i3`, `deit`, `alt`.
+- `js/visitas.js`: sete visitas raras, uma por noite. O que muda fica em `P.d.mar`.
+- `js/comercio.js`: `UI.p_comer`, a barraca única. Loja nova = `abreB({k,n,of,cor,fala,L})`.
+- `js/bandidos.js`: mascate, falso viajante e bando na estrada; `duelaB` é o duelo de frases. Conhecidos e perdas em `P.d.bnd`.
+- Testes: `testes/visitas.js`, `testes/estrada.js`.
