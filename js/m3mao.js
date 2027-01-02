@@ -1,0 +1,37 @@
+'use strict';
+/* ================= COISAS NA MAO E GESTOS =================
+   O ateliê diz onde esta o punho em cada quadro (o.mao). Aqui nascem a tocha, o lampiao, a vara, a garrafa e a pedra, e a escolha do gesto certo. */
+M3.lampiao=d=>typeof temR=='function'&&temR(d,'lanterna');
+M3.maoInicia=()=>{const K=M3.K,X=K.X,{sin,cos,PI,min,max,floor,hypot}=Math,v=new X.Vector3(),q0=new X.Quaternion(),e0=new X.Euler(),cima=new X.Vector3(0,1,0),PRO=new Map();
+ const mat=(c,o={})=>new X.MeshLambertMaterial({color:c,...o}),cil=(a,b,h,n=6)=>new X.CylinderGeometry(a,b,h,n),ME=(g,m,x=0,y=0,z=0)=>{const q=new X.Mesh(g,m);q.position.set(x,y,z);q.castShadow=true;return q};
+ const MAD=mat('#7a5230',{emissive:'#1c1006'}),FER=mat('#5a5a64',{emissive:'#121216'}),PAN=mat('#8a6a48',{emissive:'#3a1a06'}),BRA=new X.MeshBasicMaterial({color:'#ffb04a'}),VID=new X.MeshBasicMaterial({color:'#ffcf7a',transparent:true,opacity:.85}),OSS=mat('#c8b890'),LIQ=mat('#8a1c28',{emissive:'#4a0a10'}),PED=mat('#6a6a72');
+ const FAZ={tocha(g){g.add(ME(cil(.026,.019,.62),MAD,0,.1,0));const c=ME(cil(.062,.036,.15,7),PAN,0,.43,0);g.add(c);for(const y of[.37,.46])g.add(ME(new X.TorusGeometry(.055,.011,4,8).rotateX(PI/2),FER,0,y,0));g.add(ME(new X.IcosahedronGeometry(.05,0),BRA,0,.52,0));g.topo=.56},
+  lampiao(g){const c=new X.Group();c.add(ME(new X.TorusGeometry(.055,.008,4,9),FER,0,-.05,0),ME(cil(.03,.085,.06,6),FER,0,-.13,0),ME(cil(.08,.085,.03,6),FER,0,-.37,0),ME(cil(.055,.055,.19,6),VID,0,-.26,0));for(let i=0;i<4;i++){const a=i/4*PI*2+.4;c.add(ME(cil(.007,.007,.22,4),FER,sin(a)*.07,-.26,cos(a)*.07))}g.add(c);g.pend=c;g.topo=-.26},
+  vara(g){const c=new X.Group();c.add(ME(cil(.008,.022,2.3,5).translate(0,.95,0),MAD),ME(cil(.03,.03,.24,6),PAN,0,0,0),ME(cil(.045,.045,.03,8).rotateZ(PI/2),FER,.04,.2,0));g.add(c);g.ponta=new X.Vector3(0,2.1,0)},
+  garrafa(g){g.add(ME(cil(.05,.06,.13,7),LIQ,0,.06,0),ME(cil(.02,.045,.05,7),LIQ,0,.15,0),ME(cil(.018,.018,.04,6),PAN,0,.19,0))},comida(g){g.add(ME(new X.IcosahedronGeometry(.07,0).scale(1.2,.8,1),mat('#7a4526'),0,.05,0),ME(cil(.014,.014,.2,5).rotateZ(.5),OSS,.07,.1,0))},pedra(g){g.add(ME(new X.IcosahedronGeometry(.065,0),PED))},faixa(g){g.add(ME(cil(.05,.05,.07,8).rotateX(PI/2),mat('#c8bca4')))}};
+ // linha e boia da pesca
+ const lg=new X.BufferGeometry();lg.setAttribute('position',new X.BufferAttribute(new Float32Array(14*3),3));const LIN=new X.Line(lg,new X.LineBasicMaterial({color:'#d8d4c8',transparent:true,opacity:.7}));LIN.frustumCulled=false;LIN.visible=false;const BOI=new X.Group();BOI.add(ME(new X.SphereGeometry(.055,8,6),mat('#b8242a',{emissive:'#3a0808'}),0,.02,0),ME(new X.SphereGeometry(.05,8,6),OSS,0,-.01,0),ME(cil(.008,.008,.12,4),MAD,0,.09,0));BOI.visible=false;K.cena().add(LIN,BOI);
+ const pega=(id,k)=>{let p=PRO.get(id);if(!p)PRO.set(id,p={g:new X.Group(),o:{},sw:0,vw:0});if(!p.o[k]){const g=p.o[k]=new X.Group();FAZ[k](g);p.g.add(g)}return p};
+ const ali=new X.Vector3();
+ M3.segura=(b,t,id,k)=>{const p0=PRO.get(id);if(!k){if(p0){p0.g.visible=false;p0.k=''}if(id=='me')LIN.visible=BOI.visible=false;return}const p=pega(id,k);if(p.g.parent!=b.g)b.g.add(p.g);p.g.visible=true;for(const n in p.o)p.o[n].visible=n==k;p.k=k;const g=p.o[k],h=b.mao||[0,1,0,0,1,0];g.position.set(h[3],h[4],h[5]);g.rotation.set(0,0,0);
+  if(k=='tocha')g.rotation.set(.26+.03*sin(t*3.1),0,.1+.03*sin(t*2.3));
+  if(k=='lampiao'){/* pendulo: balanca com o passo */const vx=hypot(P.rvx||0,P.rvy||0)/90;p.vw+=(-p.sw*38-p.vw*2.2+sin(t*7)*vx*9)*.016;p.sw+=p.vw*.016;g.pend.rotation.set(p.sw,0,p.sw*.5)}
+  if(k=='garrafa'||k=='comida'){const u=P.act?min(1,P.act.t/P.act.d):0;g.rotation.set(-max(0,sin(u*PI))*1.5,0,.2)}
+  if(k=='vara'){v.set(h[0]-h[3],h[1]-h[4],h[2]-h[5]);const f=M3.pescaF||0;v.normalize();v.y+=.42+f*.5;v.normalize();g.quaternion.setFromUnitVectors(cima,v);b.g.updateMatrixWorld(true);ali.copy(g.ponta);g.localToWorld(ali);const s=typeof PSC!='undefined'&&PSC;LIN.visible=BOI.visible=!!s;if(s){const X0=s.x/16,Z0=s.y/16,an=s.st=='fisga'||s.st=='puxa',lan=s.st=='lanca'?min(1,max(0,1-s.t/.5)):1,y=-.1+.02*sin(t*2)-(an?.1+.05*sin(t*19):0)-(s.toq>0?.06:0),B=[ali.x+(X0-ali.x)*lan,(ali.y+(y-ali.y)*lan)+sin(lan*PI)*1.2,ali.z+(Z0-ali.z)*lan],a=LIN.geometry.attributes.position;for(let i=0;i<14;i++){const u=i/13,ba=an?.02:.35;a.setXYZ(i,ali.x+(B[0]-ali.x)*u,ali.y+(B[1]-ali.y)*u-sin(u*PI)*ba*lan,ali.z+(B[2]-ali.z)*u)}a.needsUpdate=true;BOI.position.set(...B)}}else if(id=='me')LIN.visible=BOI.visible=false};
+ /* ponto da chama no mundo, para a luz sair da tocha e nao do peito */
+ M3.chamaDe=id=>{const p=PRO.get(id);if(!p||!p.g.visible||!p.g.parent||p.k!='tocha'&&p.k!='lampiao')return null;const g=p.o[p.k];p.g.parent.updateMatrixWorld(true);v.set(0,g.topo,0);g.localToWorld(v);return[v.x,v.y,v.z]};
+ M3.coisa=(st,lu)=>{if(lu||P.hid||P.sub||P.nado||R.on)return'';const a=P.act;if(typeof PSC!='undefined'&&PSC)return'vara';if(a&&a.g=='bebe')return a.it=='c'?'comida':'garrafa';if(a&&a.g=='ata')return'faixa';if(a&&a.g=='joga')return a.t/a.d<.45?'pedra':'';if(P.toc&&!['swing','build','pick','sit','play','hurt','cheer'].includes(st)&&!(a&&a.g))return M3.lampiao(P.d)?'lampiao':'tocha';return''};
+ /* gestos com comeco e fim; devolve 1 se ja pos o corpo */
+ const vai=(p,z,n,u)=>{const q=min(n-1,max(0,u)*(n-1)),i=floor(q);p.poe(z,i,min(n-1,i+1),q-i);return 1};
+ M3.gesto=(p,dt,t,st,u,vel,ag)=>{const a=P.act,s=typeof PSC!='undefined'&&PSC;if(P.nado||P.sub)return 0;M3.pescaF=0;
+  if(s&&vel<14){const f=s.st;M3.pescaF=f=='lanca'?1-min(1,(1-s.t/.5)*1.4):f=='fisga'?.25:f=='puxa'||f=='pergunta'?.9:0;K.ea.ro=ang2(K.ea.ro,Math.atan2(s.x-P.x,s.y-P.y),1-Math.exp(-dt*10));if(f=='lanca'){const k=min(1,1-s.t/.5);p.poe('pesca',3,0,k*k);return 1}if(f=='fisga'||f=='puxa'||f=='pergunta'){const k=.55+.45*sin(t*6);p.poe('pesca',0,2,f=='fisga'?.35*k:k);return 1}p.roda2=0;p.poe('pesca',0,1,.5+.5*sin(t*1.6));return 1}
+  if(a&&a.g=='bebe')return vai(p,'bebe',3,sin(min(1,u*1.15)*PI)**.6);if(a&&a.g=='ata'){p.poe('ata',0,1,.5+.5*sin(u*PI*6));return 1}
+  if(a&&a.g=='joga'){K.ea.ro=ang2(K.ea.ro,a.ro,1-Math.exp(-dt*24));return vai(p,'joga',3,u<.3?0:(u-.3)/.45)}
+  if(st=='reach'){if(near)K.ea.ro=ang2(K.ea.ro,Math.atan2(near.x*16+8-P.x,near.y*16+8-P.y),1-Math.exp(-dt*14));p.poe('aponta',0,0,0);return 1}
+  if(P.toc&&(st=='up'||st=='fall')){p.poe('l_pulo',0,0,0);return 1}return 0};
+ const ang2=(a,b,k)=>{let d=((b-a+PI)%(2*PI)+2*PI)%(2*PI)-PI;return a+d*k};
+ /* parado: respira, olha em volta de tempos em tempos, e treme no frio ou com a lucidez no fim */
+ let t0=0,px=0,py=0;M3.ocio=(p,t,l)=>{if(hypot(P.x-px,P.y-py)>1){px=P.x;py=P.y;t0=t}const d=t-t0,fora=!inDun(P.y>>4),fr=!l&&(fora&&CLI.a>.4&&CLI.k=='nevasca'&&!P.safe||P.d.san<22);if(fr&&d>1.2)return p.roda('frio',t*9);const c=(d-5)%13;if(d>5&&c<4.4){const q=c/4.4*6,i=floor(q);return p.poe(l+'olha',i%6,(i+1)%6,Math.min(1,(q-i)*2.2))}p.roda(l+'parado',t*.9)}};
+/* quem chama os gestos */
+{const ge=(g,d,o={})=>{if(!P||P.act||D||R.on||P.sit||P.sub||P.nado)return;P.act={k:'gesto',g,t:0,d,...o}},d0=drink;drink=function(k){const a=P.d.inv[k]||0;d0(k);if((P.d.inv[k]||0)>=a)return;if(k=='bandagem')ge('ata',1);else if(['pocao','tonico','cha','sopa','ensopado','antidoto'].includes(k))ge('bebe',1);else if(['assado','peixe_a','baga'].includes(k))ge('bebe',1,{it:'c'})};
+ const j0=jogaPedra;jogaPedra=function(){const n=pedras.length;j0();if(pedras.length>n&&P.act){const q=pedras[pedras.length-1];P.act={k:'gesto',g:'joga',t:0,d:.5,ro:Math.atan2(q.x-P.x,q.y-P.y)}}}}

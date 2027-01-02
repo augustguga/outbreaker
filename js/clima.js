@@ -2,8 +2,9 @@
 /* ================= CLIMA E MEMORIA DA TERRA =================
    Cada bioma tem o seu tempo. Ele sai do dia e da hora do mundo: quem joga junto ve a mesma coisa no mesmo lugar.
    Chega com aviso, muda o que voce ve, ouve e gasta, e vai embora. A terra tambem guarda o que voce fez nela (WM.data.nat) */
-const HORAS=6,CLIT={0:[['chuva',.24],['vento',.12]],1:[['neblina',.26],['chuva',.16]],2:[['neblina',.27],['chuva',.2]],3:[['areia',.3],['vento',.1]],4:[['nevasca',.32],['vento',.1]],5:[['sangue',.3],['neblina',.1]],6:[['esporos',.3],['chuva',.14]],7:[['areia',.26]],9:[['dourada',.26],['chuva',.12]]};
+const HORAS=6,CLIT={0:[['chuva',.16],['temporal',.09],['vento',.12]],1:[['neblina',.24],['chuva',.1],['temporal',.08]],2:[['neblina',.26],['chuva',.13],['temporal',.08]],3:[['areia',.3],['vento',.1]],4:[['nevasca',.32],['vento',.1]],5:[['sangue',.3],['neblina',.1]],6:[['esporos',.3],['chuva',.14]],7:[['areia',.26]],9:[['dourada',.26],['chuva',.12]]};
 const CLIN={chuva:{n:'Chuva',i:'nuvem',c:'#9ac8f0',av:'O ar pesou. Vem chuva.',d:'Abafa seus passos e o seu cheiro. Apaga tocha sem abrigo.',r:'Fique embaixo de uma árvore ou perto do fogo para a tocha não apagar.'},
+ temporal:{n:'Temporal',i:'nuvem',c:'#8ab0ff',av:'O céu fechou. Vem temporal.',d:'Raio, vento e muita água. Ninguém ouve você, e a tocha não dura sem abrigo.',r:'Procure uma copa ou um fogo. Entre um clarão e outro, é a melhor hora para se mover.'},
  vento:{n:'Ventania',i:'sopro',c:'#cfd8c8',av:'O vento virou.',d:'Abafa seus passos.',r:'Bom momento para passar perto de quem caça pelo som.'},
  neblina:{n:'Neblina',i:'sopro',c:'#c8d0e0',av:'A neblina está subindo do chão.',d:'Esconde você. E esconde o que está lá fora.',r:'Ande devagar e escute.'},
  areia:{n:'Tempestade de areia',i:'sopro',c:'#e8c890',av:'O horizonte sumiu. Vem areia.',d:'Você anda mais devagar, mas ninguém vê nem ouve você direito.',r:'Espere atrás de um fogo ou aproveite para atravessar.'},
@@ -23,7 +24,7 @@ function climaTick(dt){const m=WM.data,dun=inDun(P.y>>4);if((CLI.t-=dt)<0){CLI.t
  if(!CLI.k||CLI.a<.5||dun||D||R.on){CLI.to=Math.max(0,CLI.to-dt);return}const d=P.d,ab=abrigo();
  if(!ab){if(CLI.k=='nevasca'&&d.san>25)d.san-=dt*.9*CLI.a;if(CLI.k=='sangue'&&d.san>25)d.san-=dt*.5*CLI.a}
  if(CLI.k=='esporos')d.san=Math.min(100,d.san+dt*.7);if(CLI.k=='dourada')d.hp=Math.min(stats().hp,d.hp+dt*.6);
- if(P.toc&&!ab&&(CLI.k=='chuva'||CLI.k=='nevasca'||CLI.k=='sangue')&&!temR(d,'lanterna')){const o=CLI.to;CLI.to+=dt;if(o<7&&CLI.to>=7)UI.toast('A tocha está cedendo. Procure uma árvore ou um fogo.','#ffb45a');if(CLI.to>18){CLI.to=0;apaga(CLI.k=='nevasca'?'O vento levou a chama':'A chuva apagou a tocha')}}else CLI.to=Math.max(0,CLI.to-dt*2)}
+ if(P.toc&&!ab&&(CLI.k=='chuva'||CLI.k=='temporal'||CLI.k=='nevasca'||CLI.k=='sangue')&&!temR(d,'lanterna')){const o=CLI.to;CLI.to+=dt;if(o<7&&CLI.to>=7)UI.toast('A tocha está cedendo. Procure uma árvore ou um fogo.','#ffb45a');if(CLI.to>(CLI.k=='temporal'?12:18)){CLI.to=0;apaga(CLI.k=='nevasca'?'O vento levou a chama':'A chuva apagou a tocha')}}else CLI.to=Math.max(0,CLI.to-dt*2)}
 /* ---------- a memoria da terra: cortar e matar demais num lugar cala os bichos e chama coisa pior; em paz, a mata volta ---------- */
 const natK=(x,y)=>Math.floor(x/48)+','+Math.floor(y/48),natV=(x=P.x>>4,y=P.y>>4)=>{const m=WM&&WM.data.nat;return m&&m[natK(x,y)]||0};
 function natMexe(x,y,v){const m=WM.data.nat??={},k=natK(x,y),a=m[k]||0,b=clamp(a+v,0,1);if(b<.02)delete m[k];else m[k]=Math.round(b*1000)/1000;if(a<.55&&b>=.55)UI.toast('A mata ficou quieta. Nenhum pássaro. Alguma coisa reparou em você.','#c9b4ff')}
@@ -32,13 +33,13 @@ function natDia(){const m=WM.data.nat||{};for(const k in m){m[k]=Math.round((m[k
  const T=[1,2,7,10,11,9],L=[];for(const k in W.edits){if(!/^-?\d+,-?\d+$/.test(k))continue;const[cx,cy]=k.split(',').map(Number),e=W.edits[k];if(inDun(cy*16))continue;let mora=0,c=[];for(const i in e){const q=e[i];if(!q)continue;if(q[1]>0&&!T.includes(q[1])||q[2]||q[0]!=null)mora=1;else if(q[1]===0&&q[0]==null)c.push(+i)}if(mora||!c.length||Math.hypot(cx*16+8-(P.x>>4),cy*16+8-(P.y>>4))<30)continue;const v=natV(cx*16+8,cy*16+8);
   for(const i of c){const x=cx*16+(i&15),y=cy*16+(i>>4),o=W.base(x,y)[1];if(T.includes(o)&&Math.random()<.34*(1-v))L.push([x,y,o])}}
  for(const[x,y,o]of L.slice(0,60))W.set(x,y,null,o);return L.length}
-{const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);if(!P||!WM)return;climaTick(dt);const k=CLI.a>.4?CLI.k:'';if(k=='areia'||k=='nevasca')P.som*=.55;else if(k=='vento')P.som*=.7;if(CLI.dia==null||CLI.mu!=WM.id){CLI.dia=WM.data.day;CLI.mu=WM.id}else if(WM.data.day>CLI.dia){CLI.dia=WM.data.day;if(Net.host())natDia()}};
+{const fT=furtivoTick;furtivoTick=function(dt,b){fT(dt,b);if(!P||!WM)return;climaTick(dt);const k=CLI.a>.4?CLI.k:'';if(k=='areia'||k=='nevasca')P.som*=.55;else if(k=='vento'||k=='temporal')P.som*=k=='vento'?.7:.6;if(CLI.dia==null||CLI.mu!=WM.id){CLI.dia=WM.data.day;CLI.mu=WM.id}else if(WM.data.day>CLI.dia){CLI.dia=WM.data.day;if(Net.host())natDia()}};
  const e0=expo;expo=function(){const v=e0(),k=CLI.a>.4&&!inDun(P.y>>4)?CLI.k:'';return v*(k=='neblina'?.6:k=='areia'||k=='nevasca'?.65:1)};
  const c0=chop;chop=function(x,y,o,tr){const a=W.o(x,y);c0(x,y,o,tr);if(a==o&&W.o(x,y)!=o&&!inDun(y))natMexe(x,y,o==1||o==10||o==2?.035:.012)};
  const w0=endWin;endWin=function(m,...a){if(!inDun(P.y>>4)&&m&&!m.boss&&!m.cova)natMexe(P.x>>4,P.y>>4,.06);return w0(m,...a)};
  const s0=spawn;spawn=function(){s0();if(!inDun(P.y>>4)&&night()>.4&&natV()>.55&&Math.random()<.5)s0()};
  const E0=estados;estados=function(){const L=E0(),k=CLI.k;if(k&&CLI.a>.4&&!inDun(P.y>>4)){const C=CLIN[k];L.push({k:'clima',i:C.i,c:C.c,bad:k=='nevasca'||k=='sangue'?1:0,n:C.n,d:C.d,r:C.r})}if(natV()>.55&&!inDun(P.y>>4))L.push({k:'terra',i:'folh',c:'#b08a70',bad:1,n:'Terra ferida',d:'Você cortou e matou demais aqui. Os bichos sumiram, e à noite vem mais coisa.',r:'Saia e deixe a mata em paz por uns dias. Ela volta.'});return L};
- const C0=cenarioN;cenarioN=function(e){const o=C0(e);if(!running||e.gruta||e.vesp||e.lar)return o;const k=CLI.k,a=CLI.a*(e.casa?.3:1)*(e.camp?.6:1)*(e.toca?.25:1)*(e.luta?.5:1),s=(q,v)=>o[q]=Math.min(1.3,Math.max(o[q],v*a));if(k=='vento'){s('vento',1);s('folhas',.7)}if(k=='areia'){s('vento',1.2);s('gelo',.35)}if(k=='nevasca'){s('vento',1);s('gelo',1.2)}if(k=='neblina'){o.vento*=1-.6*a;o.folhas*=1-.7*a}
+ const C0=cenarioN;cenarioN=function(e){const o=C0(e);if(!running||e.gruta||e.vesp||e.lar)return o;const k=CLI.k,a=CLI.a*(e.casa?.3:1)*(e.camp?.6:1)*(e.toca?.25:1)*(e.luta?.5:1),s=(q,v)=>o[q]=Math.min(1.3,Math.max(o[q],v*a));if(k=='vento'||k=='temporal'){s('vento',1);s('folhas',.7)}if(k=='areia'){s('vento',1.2);s('gelo',.35)}if(k=='nevasca'){s('vento',1);s('gelo',1.2)}if(k=='neblina'){o.vento*=1-.6*a;o.folhas*=1-.7*a}
   // antes do tempo virar, e na terra ferida, os bichos se calam
   if(CLI.av>tick||k=='areia'||k=='nevasca'||natV()>.55)o.grilos=o.manha=0;return o};
  const S0=soltosN;soltosN=function(e){const L=S0(e);return running&&(CLI.av>tick||natV()>.55)&&!e.gruta&&!e.lar?L.filter(q=>['graveto','mato','range2','gota','gelo','seco','lobo'].includes(q[0])):L}}

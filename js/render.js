@@ -47,7 +47,7 @@ function thief(x,X,Y,m,t){if(!HEADS.gatd)for(const v of'dru'){HEADS['gat'+v]=HEA
 /* ---------- cena ---------- */
 // flores que se fecham quando escurece
 const FLORN={v_daisy:1,v_poppy:1,v_bells:1,q_e_flor:1,q_e_sino:1,q_e_florboca:1};
-const wx01=()=>EVT&&EVT.k=='chuva'||CLI.a>.15&&(CLI.k=='chuva'||CLI.k=='sangue')?1:0;let rainA=0,petals=[];
+const wx01=()=>EVT&&EVT.k=='chuva'||CLI.a>.15&&(CLI.k=='chuva'||CLI.k=='temporal'||CLI.k=='sangue')?1:0;let rainA=0,petals=[];
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 function ambient(){const t=WM.data.time;if(inDun(P.y>>4))return[116,104,146];const K=[[0,[150,122,150]],[.06,[206,180,172]],[.14,[232,222,212]],[.45,[230,212,198]],[.55,[226,140,112]],[.62,[112,64,108]],[.7,[52,62,108]],[.88,[46,56,102]],[.96,[118,106,152]],[1,[196,170,178]]];let i=0;while(i<K.length-2&&t>K[i+1][0])i++;let c=mix(K[i][1],K[i+1][1],clamp((t-K[i][0])/(K[i+1][0]-K[i][0]),0,1));if(muted())c=mix(c,[110,34,66],.55);if(blood())c=mix(c,[178,36,48],.62*night());if(EVT&&EVT.k=='eclipse')c=mix(c,[70,52,96],evAl()*.92);return mix(c,mix(c,[70,92,126],.45),rainA)}
 let bt=0;
