@@ -150,3 +150,11 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - `sombra(c)`: oclusão pintada nos vértices, só no primeiro quadro de cada movimento.
 - 12ª letra da ficha é o ofício: 1 avental, 2 mochila, 3 correio, 4 pá, 5 capa curta, 6 cesto, 7 capa comprida, 8 xale, 9 ombreira e cachecol.
 - Metal facetado: `Cena.duro`. Luz de contorno: `contorno()` e `RIM` em `js/m3d.js`, na cor do horizonte do bioma.
+
+## v72: o chão e a luz do mundo
+- Chão em duas escalas giradas, misturadas por ruído: o desenho não se repete à vista. A segunda escala some antes de cada divisa (canal alfa de `mapD`), senão aparece uma emenda reta.
+- Divisas por altura: areia, neve e terra entram nas frestas escuras da pedra primeiro.
+- Sombra de contato: objetos pelo canal azul de `mapD` (raio em passos, `RAIOS`), gente e bichos por `PES` (16 por quadro).
+- `FURO` escurece o meio metro de baixo de todo objeto; `raiz` pinta a base do capim com a cor do chão onde ele nasce.
+- `ponta`: cristal acende da base para a ponta e respira.
+- `VIV` em m3luz.js: quanto de cor cada terra conserva no filme final.
