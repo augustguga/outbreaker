@@ -144,3 +144,9 @@ Mundo inteiro em 3D de PC de 1999 a 2006. Mecânicas iguais; muda o gráfico. Ba
 - `js/comercio.js`: `UI.p_comer`, a barraca única. Loja nova = `abreB({k,n,of,cor,fala,L})`.
 - `js/bandidos.js`: mascate, falso viajante e bando na estrada; `duelaB` é o duelo de frases. Conhecidos e perdas em `P.d.bnd`.
 - Testes: `testes/visitas.js`, `testes/estrada.js`.
+
+## Acabamento dos personagens (v71)
+- Boca, sobrancelha e sombra do nariz seguem a curva da pele: `sup(x,y)` em `humano()`. Nada de placa reta no rosto.
+- `sombra(c)`: oclusão pintada nos vértices, só no primeiro quadro de cada movimento.
+- 12ª letra da ficha é o ofício: 1 avental, 2 mochila, 3 correio, 4 pá, 5 capa curta, 6 cesto, 7 capa comprida, 8 xale, 9 ombreira e cachecol.
+- Metal facetado: `Cena.duro`. Luz de contorno: `contorno()` e `RIM` em `js/m3d.js`, na cor do horizonte do bioma.
