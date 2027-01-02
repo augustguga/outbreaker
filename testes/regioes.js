@@ -1,6 +1,6 @@
 // node testes/regioes.js: regioes grandes, vizinhas com sentido, tudo perto de casa, e mundos antigos iguais
 const fs=require('fs'),vm=require('vm'),R=__dirname+'/../js/',c={console,Math,performance};vm.createContext(c);
-vm.runInContext(fs.readFileSync(R+'util.js','utf8').split('\n').slice(0,10).join('\n')+'\n;this.hash2=hash2;this.fbm=fbm;this.vnoise=vnoise',c);
+vm.runInContext(fs.readFileSync(R+'util.js','utf8').split('\n').slice(0,12).join('\n')+'\n;this.hash2=hash2;this.fbm=fbm;this.vnoise=vnoise',c);
 const{Regioes}=require('../js/regioes.js');let ok=0,er=0;const t=(n,v)=>{v?ok++:(er++,console.log('FALHOU',n))};
 const viz={},med=[];for(const sd of[11,77,4242,90210,123456789,3]){const r=new Regioes(sd,c.hash2,c.fbm,c.vnoise),L=[],A={};let n=0;
  for(let k=0;k<40;k++){const y=-600+k*30;let b=r.em(-600,y).b,m=0;for(let x=-600;x<600;x++){const q=r.em(x,y);A[q.b]=(A[q.b]||0)+1;n++;if(q.b==b)m++;else{const p=[b,q.b].sort().join('-');viz[p]=(viz[p]||0)+1;L.push(m);m=1;b=q.b}}}

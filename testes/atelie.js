@@ -1,0 +1,7 @@
+/* atelie de gente: toda combinacao fecha a malha, sem numero quebrado, e a ficha vai e volta. node testes/atelie.js */
+const{GENTE3:G}=require('../js/gente3.js');global.GENTE3=G;require('../js/gente3c.js');const ok=(c,m)=>{if(!c){console.error('FALHOU',m);process.exit(1)}};
+const r=G.sorte(7),ri=n=>Math.floor(r()*n);let mx=0,n=0,t0=Date.now();
+const C=[];for(let ra=0;ra<6;ra++)for(let ro=0;ro<10;ro++)for(const f of[0,1])C.push([ra,ro,f]);
+for(const[ra,ro,f]of C){const q=G.abre('~'+[ra,f,ri(5),ri(4),ri(8),ri(8),ri(6),ri(7),ro,ri(4),ri(2)].join('')),s=G.fecha(q);ok(G.vale(s)&&G.fecha(G.abre(s))==s,'ficha '+s);for(const I of ra*10+ro&1?['g','d']:['a','u']){let e;try{e=G.empacota(s,I,n%4?['toca','parado']:null)}catch(x){ok(0,s+I+x.message)}for(const g of e.g){ok(g.nv<65535,'vertices '+s);ok(g.uv.every(Number.isFinite),'uv '+s);mx=Math.max(mx,g.nv)}for(const p of[G.parado(0,I),G.grupos(I)[4].toca[2]]){const c=G.corpo(q,p);ok(c.P.every(Number.isFinite)&&c.N.every(Number.isFinite),'NaN '+s+I);for(let i=0;i<c.N.length;i+=3)ok(Math.hypot(c.N[i],c.N[i+1],c.N[i+2])>.9,'lado sem direcao '+s+I)}}n++}
+for(const h of['humano','sapo','lagarto','duende'])for(let b=0;b<8;b++)for(let e=0;e<7;e++)for(let t=0;t<4;t++){const q=G.abre('~'+[G.RC.indexOf(h),e&1,ri(5),t,b,0,0,e,ri(10),0,ri(2)].join('')),c=G.corpo(q,G.parado(0,null));ok(c.P.every(Number.isFinite),'NaN rosto '+G.fecha(q))}
+console.log('ok atelie:',n,'corpos, maior malha',mx,'vertices,',Date.now()-t0,'ms');

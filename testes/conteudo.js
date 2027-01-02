@@ -21,7 +21,7 @@ const J=G('JEITO'),JT=G('JT');t('todo monstro comum tem jeito',com.every(k=>J[k]
 const PT=G('PART');t('16 partituras',Object.keys(PT).length==16);for(const k in PT)t('partitura fecha 16 passos: '+k,PT[k].mel.every(b=>b.split(' ').reduce((a,w)=>a+ +w.split('.')[1],0)==16)&&PT[k].ch.length==PT[k].mel.length);
 const hum=G('humor'),V=G('VJ');t('8 viajantes com partitura propria',V.length==8&&V.every(v=>PT[v.pt]));t('todo humor tem musica',['alegre','calma','valente','saudade','sombria'].every(h=>h=='sombria'||Object.keys(PT).some(k=>hum('pt_'+k)==h)));
 const PC=G('PECAS');for(const k of PC)t('peca gravada existe: '+k,fs.existsSync(R+'musicas/pecas/'+k+'.mp3'));
-const HD=G('HEADS'),RS=G('ROSTOS');t('20 rostos com 3 vistas',RS.length==20&&RS.every(k=>['d','r','u'].every(v=>HD[k+v]&&HD[k+v].length==9)));t('look invalido nao quebra',G("heroKey({k:'zzz',v:[99,'x',null]},'g')")=='#mor0');t('rostos antigos viram os quatro novos',['gu','manu','n0','g2'].map(k=>G("heroKey({k:'"+k+"'})")).join()=='#mul0,#loi0,#car0,#mor0');
+const HD=G('HEADS'),RS=G('ROSTOS');t('20 rostos com 3 vistas',RS.length==20&&RS.every(k=>['d','r','u'].every(v=>HD[k+v]&&HD[k+v].length==9)));t('look invalido nao quebra',G("heroKey({k:'zzz',v:[99,'x',null]},'g')")==G("heroKey({k:'mor',c:0})"));t('rostos antigos viram os quatro novos',['gu','manu','n0','g2'].map(k=>G("heroKey({k:'"+k+"'})")).join()==['mul','loi','car','mor'].map(k=>G("heroKey({k:'"+k+"',c:0})")).join()&&G("GENTE3.vale(ficha({k:'mul',c:2}))"));
 // obras, cenas e treino
 
 // v37: poderes, pecas do acampamento e quem visita
