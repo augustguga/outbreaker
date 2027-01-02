@@ -16,7 +16,7 @@ const cordaB=L=>{let s=0;for(const[eu,ele]of L)s+=eu-ele;return s},venceB=L=>{co
 function estradaE(c,r,d,lvl){if(r.volta||c.noites<2||r.k=='caravana')return r;if(d<15){if(lvl>=2&&c.h(16)<.2)return{k:'bandidos'};if(!r.k&&c.h(17)<.6)return{k:'mercador'}}else if(d>40&&r.k=='mercador'&&c.h(18)<.5)return{k:''};return r}
 if(typeof module!='undefined')module.exports={BND,cordaB,venceB,estradaE};
 if(typeof document!='undefined'){
-Object.assign(FIG,{$vb0:'~51000410530',$vb1:'~00332320410',$vb2:'~30410010910',$vb3:'~11114403520',$vb4:'~41030010120',$mas:'~20403251801',$fal:'~00212410010'});for(const k of['$vb0','$vb1','$vb2','$vb3','$vb4','$mas','$fal'])CHR[k]=CHR.$v60;
+Object.assign(FIG,{$vb0:'~510004105309',$vb1:'~003323204109',$vb2:'~304100109107',$vb3:'~111144035205',$vb4:'~410300101207',$mas:'~204032518012',$fal:'~002124100103'});for(const k of['$vb0','$vb1','$vb2','$vb3','$vb4','$mas','$fal'])CHR[k]=CHR.$v60;
 ENC.bandidos={g:'ameaca',n:'Gente da estrada',of:'Bando',hero:'$vb1',s:'Três pares de passos. Param quando você para.',p:'Ninguém cumprimenta. Um deles conta as suas coisas com o dedo.'};
 const dEst=(x,y)=>W.reg&&y<DY0-12?W.reg.trilha(x,y):99;
 {const s=sorteiaE;sorteiaE=function(c){const r=s(c),f=campo();return P&&WM&&f?estradaE(c,r,dEst(f.x>>4,f.y>>4),P.d.lvl):r}}
