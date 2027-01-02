@@ -1,5 +1,6 @@
-@font-face{font-family:"Jersey 15";src:url(fonts/jersey-15-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jersey 10";src:url(fonts/jersey-10-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* as familias de antes ("Jersey") apontam para a letra nova: o texto do canvas e o da pagina mudam juntos */
+@font-face{font-family:"Jersey 15";src:url(fonts/grenze-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Jersey 15";src:url(fonts/grenze-latin-600-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Jersey 10";src:url(fonts/grenze-gotisch-latin-600-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#0d0716;--pan:#1c1330;--pan2:#2a1f45;--line:#5b4a86;--bone:#f6ead2;--dim:#b9add0;--amb:#ffcf6b;--red:#e0405a;--teal:#8fe3c8;--vio:#b99af5}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07040a;color:var(--bone);font:20px/1.3 "Jersey 15","VT323",ui-monospace,monospace;user-select:none}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;}
@@ -163,3 +164,5 @@ i[data-bs]{width:76px;height:76px;flex:none}.rep{margin-bottom:8px}
 #screen .abre{margin-top:46vh!important}#screen .abre .logo{text-shadow:0 0 40px rgba(255,40,30,.55),0 4px 0 #9a1f28,0 9px 0 #2c0a16;color:#ffe9cf}
 .abre .jogar{font-size:32px;padding:6px 44px 8px;background:#170a14d9;border:2px solid #e8582e;color:#ffd9a0;border-radius:4px;box-shadow:0 0 26px rgba(255,90,30,.35)}.abre .jogar:hover,.abre .jogar:focus-visible{background:#5a1a1a;color:#fff1d6;border-color:#ffb45a;outline:none}.abre p{margin:8px 0 0;color:#e8d4c0;text-shadow:0 2px 0 #0a0510,0 0 8px #0a0510}
 @media(max-height:560px){#screen .abre{margin-top:34vh!important}#screen .logo{font-size:44px;margin-bottom:8px}}
+
+body.retro #m3{image-rendering:pixelated}

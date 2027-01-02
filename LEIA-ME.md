@@ -1,5 +1,14 @@
-# OUTBREAKER
+# OUTBREAK
 Sobrevivência e terror em mundo aberto. Você se esconde dos monstros e os vence tocando guitarra, violão, ukulele ou bateria de verdade. Roda no Chrome ou Edge, sem instalar nada.
+
+
+## v52: OUTBREAK (ainda não publicada)
+- O jogo passa a se chamar **OUTBREAK**. O endereço e os saves continuam os mesmos.
+- **Capa viva** (`js/corrompe.js`): a cada 9 a 16 segundos um relâmpago revela a mata corrompida por 1,5 s, e o logo troca junto. Com o clarão desligado, a troca é suave e sem flash.
+- **Monstros em 3D antigo:** os 79 monstros e as 6 formas transformadas são modelos de poucos polígonos, fotografados em 27 quadros. Cada bicho é uma função em `ferramentas/ps1/m_*.js`; luz, texturas e peças em `kit.js`. Para refazer: `node assa.js folhas todos /tmp/folhas` e `python3 junta.py /tmp/folhas` (formas transformadas: nome com `+`, como `gorge+`).
+- **Gente em 3D antigo:** os 4 heróis, Ulric e os moradores saem de `ferramentas/gente/ps1.py` (mesmo esqueleto e poses de antes, corpo novo). Para refazer: `python3 ps1.py assa /tmp/g mul,car,loi,mor,v0,...,v14` e copie para `assets/gente/`.
+- **Casa do DIRGEPIPE:** salão de costelas e pulmões em 3 momentos da respiração (`assets/fundos/orgao*.webp`), peças em `assets/casa.webp`, parede em `assets/masmorra.webp`. Tudo sai de `ferramentas/ps1/casa.js` com `node casa_assa.js pasta`.
+- Faltam `assets/capa-verde.webp` e `assets/capa-sangue.webp` (mesmo enquadramento). Sem elas, aparece a capa antiga.
 
 ## Abrir
 - Online: https://augustguga.github.io/outbreaker/
@@ -86,6 +95,9 @@ Regras em `js/covas.js`, jogo em `js/covil.js`, desenho em `js/covil2.js`. Teste
 - Pesca: 3 madeiras e 2 cordas fazem a vara. 9 peixes, 9 criaturas e 3 chefes do fundo (`js/fundo.js`, `js/agua.js`).
 - As 14 histórias da cidade foram reescritas, com respostas no meio da conversa, fuga, vigília e finais tocados.
 - Teste novo: `node testes/aguas.js`.
+
+## O que mudou na v47 (música nova do CARNIPTERA)
+"Pó de Asa", original, em mi menor: um fio agudo com eco na introdução, verso quase vazio e refrão pesado em meio tempo. O fio volta por cima do refrão. Partitura em `js/shows.js`, arranjo em `js/palcos.js`.
 
 ## O que mudou na v46 (orquestra e coral)
 - Cinco músicas refeitas com orquestra e coral gravados: Terras do Carmesim, perto de uma vizinhança, sendo caçado, Lua de Sangue e uma segunda manhã para a Clareira, que reveza com a antiga, dia sim, dia não.
